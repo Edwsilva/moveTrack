@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { useAuth } from "@/components/auth-context"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import { useSidebar } from "@/components/sidebar-provider"
 
@@ -40,9 +40,27 @@ export function SidebarContent({
 }) {
   const pathname = usePathname()
   const { user, signOut } = useAuth()
-  const { collapsed, toggle } = useSidebar()
+  const { collapsed } = useSidebar()
 
-  const initials = user?.email?.charAt(0).toUpperCase() ?? "U"
+  const displayName =
+    user?.user_metadata?.full_name ??
+    user?.user_metadata?.name ??
+    user?.email ??
+    "Usuário"
+
+  const avatarUrl = user?.user_metadata?.avatar_url
+
+  console.log("[Sidebar] user:", user)
+  console.log("[Sidebar] metadata:", user?.user_metadata)
+  console.log("[Sidebar] displayName:", displayName)
+  console.log("[Sidebar] avatarUrl:", avatarUrl)
+
+  const initials = displayName
+    .split(" ")
+    .filter((w: string) => !["da", "de", "do", "das", "dos", "e"].includes(w.toLowerCase()))
+    .map((n: string) => n.charAt(0).toUpperCase())
+    .slice(0, 2)
+    .join("")
 
   return (
     <div className="flex h-full flex-col gap-2">
@@ -109,6 +127,7 @@ export function SidebarContent({
           )}
         >
           <Avatar className="h-9 w-9 shrink-0">
+            {avatarUrl && <AvatarImage src={avatarUrl} alt={displayName} />}
             <AvatarFallback className="text-sm bg-primary/10 text-primary">
               {initials}
             </AvatarFallback>
@@ -116,7 +135,10 @@ export function SidebarContent({
           {!collapsed && (
             <>
               <div className="flex-1 overflow-hidden">
-                <p className="text-sm font-medium truncate">
+                <p className="text-sm font-medium truncate leading-tight">
+                  {displayName}
+                </p>
+                <p className="text-xs text-muted-foreground truncate leading-tight">
                   {user?.email ?? "Usuário"}
                 </p>
               </div>
