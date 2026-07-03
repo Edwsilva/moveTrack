@@ -1,0 +1,99 @@
+import { MapPin, Hash, Navigation, Droplets, RefreshCw, AlertTriangle, Truck } from "lucide-react"
+import { cn } from "@/lib/utils"
+import type { PedidoCompleto } from "@/lib/types"
+
+interface PedidoCardProps {
+  pedido: PedidoCompleto
+}
+
+function BadgeMotorista({ nome, iniciais, cor }: { nome: string; iniciais: string; cor: string }) {
+  return (
+    <div
+      className="flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium text-white"
+      style={{ backgroundColor: cor }}
+    >
+      <span className="h-4 w-4 rounded-full bg-white/30 text-center text-[10px] leading-4">
+        {iniciais.charAt(0)}
+      </span>
+      {nome}
+    </div>
+  )
+}
+
+export function PedidoCard({ pedido }: PedidoCardProps) {
+  const totalLitros = pedido.volumeLitros.toLocaleString("pt-BR")
+
+  return (
+    <div className="rounded-lg border bg-card p-3 shadow-sm space-y-2">
+      {/* Linha 1: cliente + motorista */}
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-sm font-semibold leading-tight">{pedido.cliente}</span>
+        {pedido.motorista && (
+          <BadgeMotorista
+            nome={pedido.motorista.nome}
+            iniciais={pedido.motorista.iniciais}
+            cor={pedido.motorista.cor}
+          />
+        )}
+      </div>
+
+      {/* Linha 2: distância + número */}
+      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1">
+          <Navigation className="h-3 w-3" />
+          {pedido.distanciaKm}km
+        </span>
+        <span className="flex items-center gap-1">
+          <Hash className="h-3 w-3" />
+          {pedido.numero}
+        </span>
+      </div>
+
+      {/* Linha 3: endereço */}
+      <div className="flex items-start gap-1 text-xs text-muted-foreground">
+        <MapPin className="mt-0.5 h-3 w-3 shrink-0" />
+        <span className="leading-tight">{pedido.endereco}</span>
+      </div>
+
+      {/* Complemento ou observação */}
+      {pedido.complemento && (
+        <p className="text-xs font-medium text-foreground">{pedido.complemento}</p>
+      )}
+      {pedido.observacao && (
+        <div className="flex items-center gap-1 text-xs text-amber-600">
+          <AlertTriangle className="h-3 w-3 shrink-0" />
+          <span>{pedido.observacao}</span>
+        </div>
+      )}
+
+      {/* Reagendamentos */}
+      {pedido.reagendamentos && pedido.reagendamentos > 0 && (
+        <div className="flex items-center gap-1 rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+          <RefreshCw className="h-3 w-3" />
+          {pedido.reagendamentos} Reagendamento{pedido.reagendamentos > 1 ? "s" : ""}
+        </div>
+      )}
+
+      {/* Atualizado em */}
+      <p className="text-xs text-muted-foreground">Atualizado {pedido.atualizadoEm}</p>
+
+      {/* Volume */}
+      <div className="flex items-center gap-1 text-xs font-medium">
+        <Droplets className="h-3.5 w-3.5 text-orange-500" />
+        <span>{totalLitros} Ltrs</span>
+      </div>
+
+      {/* Itens de entrega */}
+      <div className="space-y-0.5">
+        {pedido.itens.map((item, i) => (
+          <div key={i} className="flex items-center gap-1 text-xs text-muted-foreground">
+            <Truck className="h-3 w-3 shrink-0 text-blue-500" />
+            <span>
+              {item.tipo} - {item.quantidade}x {item.volumeLitros.toLocaleString("pt-BR")}L
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}

@@ -18,6 +18,7 @@ const STATUS_CONFIG: Record<StatusPedido, { label: string; color: string }> = {
   em_andamento: { label: "Em Andamento", color: "var(--chart-em-andamento)" },
   finalizado: { label: "Finalizado", color: "var(--chart-finalizado)" },
   agendado: { label: "Agendado", color: "var(--chart-agendado)" },
+  cancelado: { label: "Cancelado", color: "var(--chart-cancelado, #ef4444)" },
 };
 
 // TODO: remover mock e descomentar query real
@@ -85,6 +86,7 @@ function buildChartData(pedidos: Pedido[]) {
     em_andamento: 0,
     finalizado: 0,
     agendado: 0,
+    cancelado: 0,
   };
 
   for (const pedido of pedidos) {
