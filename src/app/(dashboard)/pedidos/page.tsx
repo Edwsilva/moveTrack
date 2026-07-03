@@ -1,12 +1,16 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { CalendarX, Plus } from "lucide-react"
+import { CalendarX, Plus, Search, SlidersHorizontal, ShoppingCart, Truck } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
 import { KanbanColuna } from "./_components/kanban-coluna"
 import { NavDatas } from "./_components/nav-datas"
 import { PEDIDOS_MOCK } from "./_data/mock"
 import type { DiaNav } from "./_components/nav-datas"
+
+type AbaAtiva = "pedidos" | "motoristas"
 
 function toLocalDateStr(date: Date): string {
   return date.toISOString().split("T")[0]
@@ -36,6 +40,8 @@ function buildDias(pedidos: typeof PEDIDOS_MOCK): DiaNav[] {
 export default function PedidosPage() {
   const hoje = toLocalDateStr(new Date())
   const [dataSelecionada, setDataSelecionada] = useState(hoje)
+  const [abaAtiva, setAbaAtiva] = useState<AbaAtiva>("pedidos")
+  const [busca, setBusca] = useState("")
 
   const dias = useMemo(() => buildDias(PEDIDOS_MOCK), [])
 
@@ -57,8 +63,38 @@ export default function PedidosPage() {
 
   return (
     <div className="flex h-full flex-col gap-4">
-      {/* Barra de datas */}
+      {/* Barra superior */}
       <div className="flex items-center gap-2">
+
+        {/* Esquerda: abas Pedidos / Motoristas */}
+        <div className="flex shrink-0 items-center gap-1 rounded-lg border bg-muted/40 p-1">
+          <button
+            onClick={() => setAbaAtiva("pedidos")}
+            className={cn(
+              "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+              abaAtiva === "pedidos"
+                ? "bg-foreground text-background shadow-sm"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <ShoppingCart className="h-4 w-4" />
+            <span className="hidden sm:inline">Pedidos</span>
+          </button>
+          <button
+            onClick={() => setAbaAtiva("motoristas")}
+            className={cn(
+              "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+              abaAtiva === "motoristas"
+                ? "bg-foreground text-background shadow-sm"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <Truck className="h-4 w-4" />
+            <span className="hidden sm:inline">Motoristas</span>
+          </button>
+        </div>
+
+        {/* Centro: datas */}
         <div className="flex flex-1 justify-center">
           <NavDatas
             dias={dias}
@@ -66,10 +102,27 @@ export default function PedidosPage() {
             onSelect={setDataSelecionada}
           />
         </div>
-        <Button size="sm" className="shrink-0 gap-1.5">
-          <Plus className="h-4 w-4" />
-          <span className="hidden sm:inline">Novo Pedido</span>
-        </Button>
+
+        {/* Direita: busca + filtro + novo */}
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="relative hidden sm:block">
+            <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              placeholder="Buscar pedidos..."
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              className="h-8 w-44 pl-8 text-sm"
+            />
+          </div>
+          <Button size="icon" variant="outline" className="h-8 w-8 shrink-0" aria-label="Filtros">
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+          </Button>
+          <Button size="sm" className="shrink-0 gap-1.5">
+            <Plus className="h-4 w-4" />
+            <span className="hidden md:inline">Novo Pedido</span>
+          </Button>
+        </div>
+
       </div>
 
       {/* Kanban 4 colunas */}
