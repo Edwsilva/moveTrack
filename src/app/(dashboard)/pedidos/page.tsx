@@ -58,12 +58,14 @@ export default function PedidosPage() {
   return (
     <div className="flex h-full flex-col gap-4">
       {/* Barra de datas */}
-      <div className="flex items-center justify-between gap-2">
-        <NavDatas
-          dias={dias}
-          dataSelecionada={dataSelecionada}
-          onSelect={setDataSelecionada}
-        />
+      <div className="flex items-center gap-2">
+        <div className="flex flex-1 justify-center">
+          <NavDatas
+            dias={dias}
+            dataSelecionada={dataSelecionada}
+            onSelect={setDataSelecionada}
+          />
+        </div>
         <Button size="sm" className="shrink-0 gap-1.5">
           <Plus className="h-4 w-4" />
           <span className="hidden sm:inline">Novo Pedido</span>
