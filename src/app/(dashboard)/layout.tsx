@@ -1,12 +1,12 @@
-import { SidebarProvider } from "@/components/sidebar-provider"
-import { Sidebar } from "@/components/sidebar"
-import { MobileSidebar } from "@/components/mobile-sidebar"
-import { Header } from "@/components/header"
+import { SidebarProvider } from "@/components/sidebar-provider";
+import { Sidebar } from "@/components/sidebar";
+import { MobileSidebar } from "@/components/mobile-sidebar";
+import { Header } from "@/components/header";
 
 export default function DashboardLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <SidebarProvider>
@@ -26,5 +26,5 @@ export default function DashboardLayout({
         </div>
       </div>
     </SidebarProvider>
-  )
+  );
 }

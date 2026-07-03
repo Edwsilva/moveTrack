@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Package,
   Truck,
@@ -14,16 +14,17 @@ import {
   Droplets,
   ChevronLeft,
   PanelLeft,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { useAuth } from "@/components/auth-context"
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
-import { cn } from "@/lib/utils"
-import { useSidebar } from "@/components/sidebar-provider"
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { useAuth } from "@/components/auth-context";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
+import { useSidebar } from "@/components/sidebar-provider";
 
 const menuItems = [
+  { label: "Inicio", href: "/inicio", icon: Package },
   { label: "Pedidos", href: "/pedidos", icon: Package },
   { label: "Veículos", href: "/veiculos", icon: Truck },
   { label: "Rotas", href: "/rotas", icon: Route },
@@ -31,36 +32,35 @@ const menuItems = [
   { label: "Relatórios", href: "/relatorios", icon: BarChart3 },
   { label: "Chat", href: "/chat", icon: MessageSquare },
   { label: "Modo Admin", href: "/admin", icon: Shield },
-]
+];
 
-export function SidebarContent({
-  onNav,
-}: {
-  onNav?: () => void
-}) {
-  const pathname = usePathname()
-  const { user, signOut } = useAuth()
-  const { collapsed } = useSidebar()
+export function SidebarContent({ onNav }: { onNav?: () => void }) {
+  const pathname = usePathname();
+  const { user, signOut } = useAuth();
+  const { collapsed } = useSidebar();
 
   const displayName =
     user?.user_metadata?.full_name ??
     user?.user_metadata?.name ??
     user?.email ??
-    "Usuário"
+    "Usuário";
 
-  const avatarUrl = user?.user_metadata?.avatar_url
+  const avatarUrl = user?.user_metadata?.avatar_url;
 
-  console.log("[Sidebar] user:", user)
-  console.log("[Sidebar] metadata:", user?.user_metadata)
-  console.log("[Sidebar] displayName:", displayName)
-  console.log("[Sidebar] avatarUrl:", avatarUrl)
+  console.log("[Sidebar] user:", user);
+  console.log("[Sidebar] metadata:", user?.user_metadata);
+  console.log("[Sidebar] displayName:", displayName);
+  console.log("[Sidebar] avatarUrl:", avatarUrl);
 
   const initials = displayName
     .split(" ")
-    .filter((w: string) => !["da", "de", "do", "das", "dos", "e"].includes(w.toLowerCase()))
+    .filter(
+      (w: string) =>
+        !["da", "de", "do", "das", "dos", "e"].includes(w.toLowerCase()),
+    )
     .map((n: string) => n.charAt(0).toUpperCase())
     .slice(0, 2)
-    .join("")
+    .join("");
 
   return (
     <div className="flex h-full flex-col gap-2">
@@ -68,7 +68,7 @@ export function SidebarContent({
       <div
         className={cn(
           "flex h-16 items-center border-b gap-2",
-          collapsed ? "justify-center px-2" : "px-4"
+          collapsed ? "justify-center px-2" : "px-4",
         )}
       >
         <Droplets className="h-6 w-6 shrink-0 text-primary" />
@@ -79,8 +79,8 @@ export function SidebarContent({
       <ScrollArea className="flex-1 px-3 py-2">
         <nav className="flex flex-col gap-1">
           {menuItems.map((item) => {
-            const Icon = item.icon
-            const active = pathname === item.href
+            const Icon = item.icon;
+            const active = pathname === item.href;
             return collapsed ? (
               <Link
                 key={item.href}
@@ -90,7 +90,7 @@ export function SidebarContent({
                   "flex items-center justify-center rounded-lg p-2.5 text-sm font-medium transition-colors",
                   active
                     ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
                 )}
                 title={item.label}
               >
@@ -105,13 +105,13 @@ export function SidebarContent({
                   "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                   active
                     ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
                 )}
               >
                 <Icon className="h-5 w-5 shrink-0" />
                 {item.label}
               </Link>
-            )
+            );
           })}
         </nav>
       </ScrollArea>
@@ -120,12 +120,7 @@ export function SidebarContent({
 
       {/* User section */}
       <div className={cn("p-4", collapsed && "flex justify-center")}>
-        <div
-          className={cn(
-            "flex items-center gap-3",
-            collapsed && "flex-col"
-          )}
-        >
+        <div className={cn("flex items-center gap-3", collapsed && "flex-col")}>
           <Avatar className="h-9 w-9 shrink-0">
             {avatarUrl && <AvatarImage src={avatarUrl} alt={displayName} />}
             <AvatarFallback className="text-sm bg-primary/10 text-primary">
@@ -156,5 +151,5 @@ export function SidebarContent({
         </div>
       </div>
     </div>
-  )
+  );
 }
