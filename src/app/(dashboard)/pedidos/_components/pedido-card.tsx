@@ -1,5 +1,4 @@
 import { MapPin, Hash, Navigation, Droplets, RefreshCw, AlertTriangle, Truck } from "lucide-react"
-import { cn } from "@/lib/utils"
 import type { PedidoCompleto } from "@/lib/types"
 
 interface PedidoCardProps {

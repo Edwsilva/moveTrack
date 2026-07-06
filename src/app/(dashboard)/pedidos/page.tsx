@@ -1,24 +1,31 @@
-"use client"
+"use client";
 
-import { useState, useMemo } from "react"
-import { CalendarX, Plus, Search, SlidersHorizontal, ShoppingCart, Truck } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
-import { KanbanColuna } from "./_components/kanban-coluna"
-import { NavDatas } from "./_components/nav-datas"
-import { PEDIDOS_MOCK } from "./_data/mock"
-import type { DiaNav } from "./_components/nav-datas"
+import { useState, useMemo } from "react";
+import {
+  CalendarX,
+  Plus,
+  Search,
+  SlidersHorizontal,
+  ShoppingCart,
+  Truck,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { KanbanColuna } from "./_components/kanban-coluna";
+import { NavDatas } from "./_components/nav-datas";
+import { PEDIDOS_MOCK } from "./_data/mock";
+import type { DiaNav } from "./_components/nav-datas";
 
-type AbaAtiva = "pedidos" | "motoristas"
+type AbaAtiva = "pedidos" | "motoristas";
 
 function toLocalDateStr(date: Date): string {
-  return date.toISOString().split("T")[0]
+  return date.toISOString().split("T")[0];
 }
 
 function buildDias(pedidos: typeof PEDIDOS_MOCK): DiaNav[] {
-  const hoje = new Date()
-  const hojeStr = toLocalDateStr(hoje)
+  const hoje = new Date();
+  const hojeStr = toLocalDateStr(hoje);
 
   const dias: { offset: number; abrev: string }[] = [
     { offset: -1, abrev: "ONTEM" },
@@ -26,46 +33,49 @@ function buildDias(pedidos: typeof PEDIDOS_MOCK): DiaNav[] {
     { offset: 1, abrev: "AMANHÃ" },
     { offset: 2, abrev: "DOM" },
     { offset: 3, abrev: "SEG" },
-  ]
+  ];
 
   return dias.map(({ offset, abrev }) => {
-    const d = new Date(hoje)
-    d.setDate(d.getDate() + offset)
-    const data = toLocalDateStr(d)
-    const total = pedidos.filter((p) => p.dataEntrega === data).length
-    return { label: abrev, data, abrev, total, isHoje: data === hojeStr }
-  })
+    const d = new Date(hoje);
+    d.setDate(d.getDate() + offset);
+    const data = toLocalDateStr(d);
+    const total = pedidos.filter((p) => p.dataEntrega === data).length;
+    return { label: abrev, data, abrev, total, isHoje: data === hojeStr };
+  });
 }
 
 export default function PedidosPage() {
-  const hoje = toLocalDateStr(new Date())
-  const [dataSelecionada, setDataSelecionada] = useState(hoje)
-  const [abaAtiva, setAbaAtiva] = useState<AbaAtiva>("pedidos")
-  const [busca, setBusca] = useState("")
+  const hoje = toLocalDateStr(new Date());
+  const [dataSelecionada, setDataSelecionada] = useState(hoje);
+  const [abaAtiva, setAbaAtiva] = useState<AbaAtiva>("pedidos");
+  const [busca, setBusca] = useState("");
 
-  const dias = useMemo(() => buildDias(PEDIDOS_MOCK), [])
+  const dias = useMemo(() => buildDias(PEDIDOS_MOCK), []);
 
   const pedidosDia = useMemo(
     () => PEDIDOS_MOCK.filter((p) => p.dataEntrega === dataSelecionada),
     [dataSelecionada],
-  )
+  );
 
-  const agendados = pedidosDia.filter((p) => p.status === "agendado" || p.status === "novo")
-  const emAndamento = pedidosDia.filter((p) => p.status === "em_andamento")
-  const finalizados = pedidosDia.filter((p) => p.status === "finalizado")
-  const cancelados = pedidosDia.filter((p) => p.status === "cancelado")
+  const agendados = pedidosDia.filter(
+    (p) => p.status === "agendado" || p.status === "novo",
+  );
+  const emAndamento = pedidosDia.filter((p) => p.status === "em_andamento");
+  const finalizados = pedidosDia.filter((p) => p.status === "finalizado");
+  const cancelados = pedidosDia.filter((p) => p.status === "cancelado");
 
-  const dataFormatada = new Date(dataSelecionada + "T12:00:00").toLocaleDateString("pt-BR", {
+  const dataFormatada = new Date(
+    dataSelecionada + "T12:00:00",
+  ).toLocaleDateString("pt-BR", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
-  })
+  });
 
   return (
     <div className="flex h-full flex-col gap-4">
       {/* Barra superior */}
       <div className="flex items-center gap-2">
-
         {/* Esquerda: abas Pedidos / Motoristas */}
         <div className="flex shrink-0 items-center gap-1 rounded-lg border bg-muted/40 p-1">
           <button
@@ -114,7 +124,12 @@ export default function PedidosPage() {
               className="h-8 w-44 pl-8 text-sm"
             />
           </div>
-          <Button size="icon" variant="outline" className="h-8 w-8 shrink-0" aria-label="Filtros">
+          <Button
+            size="icon"
+            variant="outline"
+            className="h-8 w-8 shrink-0"
+            aria-label="Filtros"
+          >
             <SlidersHorizontal className="h-3.5 w-3.5" />
           </Button>
           <Button size="sm" className="shrink-0 gap-1.5">
@@ -122,7 +137,6 @@ export default function PedidosPage() {
             <span className="hidden md:inline">Novo Pedido</span>
           </Button>
         </div>
-
       </div>
 
       {/* Kanban 4 colunas */}
@@ -132,7 +146,9 @@ export default function PedidosPage() {
           pedidos={agendados}
           total={agendados.length}
           variant="agendado"
-          emptyIcon={<CalendarX className="h-10 w-10 text-muted-foreground/40" />}
+          emptyIcon={
+            <CalendarX className="h-10 w-10 text-muted-foreground/40" />
+          }
           emptyLabel="Nenhum pedido agendado"
           emptySubLabel={`Não há pedidos agendados para ${dataFormatada}`}
           emptyAction={
@@ -147,7 +163,9 @@ export default function PedidosPage() {
           pedidos={emAndamento}
           total={emAndamento.length}
           variant="em_andamento"
-          emptyIcon={<CalendarX className="h-10 w-10 text-muted-foreground/40" />}
+          emptyIcon={
+            <CalendarX className="h-10 w-10 text-muted-foreground/40" />
+          }
           emptyLabel="Nenhum pedido em andamento"
         />
 
@@ -156,7 +174,9 @@ export default function PedidosPage() {
           pedidos={finalizados}
           total={finalizados.length}
           variant="finalizado"
-          emptyIcon={<CalendarX className="h-10 w-10 text-muted-foreground/40" />}
+          emptyIcon={
+            <CalendarX className="h-10 w-10 text-muted-foreground/40" />
+          }
           emptyLabel="Nenhum pedido finalizado"
         />
 
@@ -165,10 +185,12 @@ export default function PedidosPage() {
           pedidos={cancelados}
           total={cancelados.length}
           variant="cancelado"
-          emptyIcon={<CalendarX className="h-10 w-10 text-muted-foreground/40" />}
+          emptyIcon={
+            <CalendarX className="h-10 w-10 text-muted-foreground/40" />
+          }
           emptyLabel="Nenhum pedido cancelado"
         />
       </div>
     </div>
-  )
+  );
 }

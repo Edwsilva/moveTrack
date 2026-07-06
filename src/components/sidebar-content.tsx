@@ -12,8 +12,7 @@ import {
   Shield,
   LogOut,
   Droplets,
-  ChevronLeft,
-  PanelLeft,
+  Map,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -28,6 +27,7 @@ const menuItems = [
   { label: "Pedidos", href: "/pedidos", icon: Package },
   { label: "Veículos", href: "/veiculos", icon: Truck },
   { label: "Rotas", href: "/rotas", icon: Route },
+  { label: "Rastreio", href: "/rastreio", icon: Map },
   { label: "Clientes", href: "/clientes", icon: Users },
   { label: "Relatórios", href: "/relatorios", icon: BarChart3 },
   { label: "Chat", href: "/chat", icon: MessageSquare },

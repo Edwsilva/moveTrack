@@ -1,0 +1,147 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { createClient } from "@/lib/supabase";
+import type { Localizacao, Motorista } from "@/lib/types";
+import type { MarcadorMapa } from "@/components/mapa";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils";
+
+const Mapa = dynamic(
+  () => import("@/components/mapa").then((mod) => ({ default: mod.Mapa })),
+  { ssr: false, loading: () => <p className="text-muted-foreground p-4">Carregando mapa...</p> },
+);
+
+interface MotoristaComLocalizacao extends Motorista {
+  localizacao: Localizacao | null
+}
+
+export default function RastreioPage() {
+  const supabase = createClient();
+  const [motoristas, setMotoristas] = useState<MotoristaComLocalizacao[]>([]);
+  const [agora, setAgora] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => setAgora(Date.now()), 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    function fetchMotoristas() {
+      supabase
+        .from("motoristas")
+        .select("*, localizacao:localizacoes(*)")
+        .then(({ data }) => {
+          if (data) {
+            setMotoristas(data as unknown as MotoristaComLocalizacao[]);
+          }
+        });
+    }
+
+    fetchMotoristas();
+
+    const canal = supabase
+      .channel("localizacoes-rt")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "localizacoes" },
+        () => fetchMotoristas(),
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(canal);
+    };
+  }, [supabase]);
+
+  function tempoRelativo(iso: string): string {
+    const diff = agora - new Date(iso).getTime();
+    const min = Math.floor(diff / 60000);
+    if (min < 1) return "agora";
+    if (min < 60) return `há ${min} min`;
+    const h = Math.floor(min / 60);
+    return `há ${h}h${min % 60 > 0 ? `${min % 60}min` : ""}`;
+  }
+
+  const marcadores: MarcadorMapa[] = motoristas
+    .filter((m) => m.localizacao)
+    .map((m) => ({
+      id: m.id,
+      latitude: m.localizacao!.latitude,
+      longitude: m.localizacao!.longitude,
+      titulo: m.nome,
+      subtitulo: `Atualizado ${tempoRelativo(m.localizacao!.updated_at)}`,
+      cor: m.cor,
+    }));
+
+  return (
+    <div className="flex h-full flex-col gap-4">
+      <div>
+        <h1 className="text-2xl font-bold">Rastreio</h1>
+        <p className="text-sm text-muted-foreground">
+          Acompanhe a localização dos motoristas em tempo real.
+        </p>
+      </div>
+
+      <div className="relative flex flex-1 gap-4 overflow-hidden">
+        <div className="relative flex-1 overflow-hidden rounded-xl border">
+          <Mapa marcadores={marcadores} />
+        </div>
+
+        <div className="hidden w-64 shrink-0 xl:block">
+          <ScrollArea className="h-full rounded-xl border">
+            <div className="p-3">
+              <h3 className="mb-2 px-1 text-xs font-semibold uppercase text-muted-foreground">
+                Motoristas ({motoristas.length})
+              </h3>
+              <div className="flex flex-col gap-1">
+                {motoristas.map((m) => (
+                  <div
+                    key={m.id}
+                    className={cn(
+                      "flex items-center gap-3 rounded-lg px-3 py-2 transition-colors",
+                      m.localizacao
+                        ? "hover:bg-muted/50"
+                        : "opacity-50",
+                    )}
+                  >
+                    <Avatar className="h-8 w-8">
+                      <AvatarFallback
+                        style={{ backgroundColor: m.cor }}
+                        className="text-xs text-white"
+                      >
+                        {m.iniciais}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium">{m.nome}</p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {m.localizacao
+                          ? tempoRelativo(m.localizacao.updated_at)
+                          : "Offline"}
+                      </p>
+                    </div>
+                    <span
+                      className={cn(
+                        "h-2 w-2 shrink-0 rounded-full",
+                        m.localizacao ? "bg-green-500" : "bg-muted-foreground/30",
+                      )}
+                    />
+                  </div>
+                ))}
+
+                {motoristas.length === 0 && (
+                  <p className="p-4 text-center text-sm text-muted-foreground">
+                    Nenhum motorista cadastrado.
+                  </p>
+                )}
+              </div>
+            </div>
+          </ScrollArea>
+        </div>
+      </div>
+    </div>
+  );
+}

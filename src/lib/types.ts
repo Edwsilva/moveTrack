@@ -13,6 +13,20 @@ export interface Motorista {
   cor: string
 }
 
+export interface Localizacao {
+  id: string
+  motorista_id: string
+  latitude: number
+  longitude: number
+  precisao: number | null
+  updated_at: string
+}
+
+export interface MotoristaComLocalizacao extends Motorista {
+  localizacao: Localizacao | null
+  ativo: boolean
+}
+
 export type TipoEntrega = "ENTREGA" | "COLETA"
 
 export interface ItemEntrega {

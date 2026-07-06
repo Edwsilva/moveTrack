@@ -1,45 +1,49 @@
-"use client"
+"use client";
 
-import { MoreHorizontal, Map } from "lucide-react"
-import { ptBR } from "date-fns/locale"
-import { cn } from "@/lib/utils"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Calendar } from "@/components/ui/calendar"
+import { MoreHorizontal, Map } from "lucide-react";
+import { ptBR } from "date-fns/locale";
+import { cn } from "@/lib/utils";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
 
 interface DiaNav {
-  label: string
-  data: string
-  abrev: string
-  total: number
-  isHoje: boolean
+  label: string;
+  data: string;
+  abrev: string;
+  total: number;
+  isHoje: boolean;
 }
 
 interface NavDatasProps {
-  dias: DiaNav[]
-  dataSelecionada: string
-  onSelect: (data: string) => void
+  dias: DiaNav[];
+  dataSelecionada: string;
+  onSelect: (data: string) => void;
 }
 
 function toLocalDateStr(date: Date): string {
-  return date.toISOString().split("T")[0]
+  return date.toISOString().split("T")[0];
 }
 
 function parseDateStr(str: string): Date {
-  return new Date(str + "T12:00:00")
+  return new Date(str + "T12:00:00");
 }
 
 export function NavDatas({ dias, dataSelecionada, onSelect }: NavDatasProps) {
   function handleCalendarSelect(date: Date | undefined) {
-    if (!date) return
-    onSelect(toLocalDateStr(date))
+    if (!date) return;
+    onSelect(toLocalDateStr(date));
   }
 
   function handleMapsClick() {
-    window.open("https://www.google.com/maps", "_blank", "noopener,noreferrer")
+    window.open("https://www.openstreetmap.org", "_blank", "noopener,noreferrer");
   }
 
   return (
-    <div className="flex items-center gap-1 overflow-x-auto pb-1">
+    <div className="flex items-center gap-1 overflow-x-auto py-1.5">
       {/* Dias fixos */}
       {dias.map((dia) => (
         <button
@@ -58,7 +62,9 @@ export function NavDatas({ dias, dataSelecionada, onSelect }: NavDatasProps) {
             <span
               className={cn(
                 "absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white",
-                dia.isHoje && dia.data === dataSelecionada ? "bg-primary" : "bg-primary/80",
+                dia.isHoje && dia.data === dataSelecionada
+                  ? "bg-primary"
+                  : "bg-primary/80",
               )}
             >
               {dia.total}
@@ -102,7 +108,7 @@ export function NavDatas({ dias, dataSelecionada, onSelect }: NavDatasProps) {
         <Map className="h-4 w-4" />
       </button>
     </div>
-  )
+  );
 }
 
-export type { DiaNav }
+export type { DiaNav };
