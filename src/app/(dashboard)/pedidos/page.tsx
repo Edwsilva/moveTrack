@@ -23,24 +23,68 @@ function toLocalDateStr(date: Date): string {
   return date.toISOString().split("T")[0];
 }
 
+// function buildDias(pedidos: typeof PEDIDOS_MOCK): DiaNav[] {
+//   const hoje = new Date();
+//   const hojeStr = toLocalDateStr(hoje);
+
+//   const dias: { offset: number; abrev: string }[] = [
+//     { offset: -1, abrev: "ONTEM" },
+//     { offset: 0, abrev: "HOJE" },
+//     { offset: 1, abrev: "AMANHÃ" },
+//     { offset: 2, abrev: "DOM" },
+//     { offset: 3, abrev: "SEG" },
+//   ];
+
+//   return dias.map(({ offset, abrev }) => {
+//     const d = new Date(hoje);
+//     d.setDate(d.getDate() + offset);
+//     const data = toLocalDateStr(d);
+//     const total = pedidos.filter((p) => p.dataEntrega === data).length;
+//     return { label: abrev, data, abrev, total, isHoje: data === hojeStr };
+//   });
+// }
 function buildDias(pedidos: typeof PEDIDOS_MOCK): DiaNav[] {
+  console.log("========================================");
+  console.log("🚀 buildDias() iniciada");
+  console.log("Pedidos recebidos:", pedidos);
+
   const hoje = new Date();
   const hojeStr = toLocalDateStr(hoje);
 
-  const dias: { offset: number; abrev: string }[] = [
-    { offset: -1, abrev: "ONTEM" },
-    { offset: 0, abrev: "HOJE" },
-    { offset: 1, abrev: "AMANHÃ" },
-    { offset: 2, abrev: "DOM" },
-    { offset: 3, abrev: "SEG" },
-  ];
+  console.log("Data atual (Date):", hoje);
+  console.log("Hoje formatado:", hojeStr);
 
-  return dias.map(({ offset, abrev }) => {
+  const diasSemana = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+
+  const offsets = [-1, 0, 1, 2, 3];
+
+  return offsets.map((offset) => {
     const d = new Date(hoje);
     d.setDate(d.getDate() + offset);
+
     const data = toLocalDateStr(d);
+
+    let label: string;
+
+    if (offset === -1) {
+      label = "ONTEM";
+    } else if (offset === 0) {
+      label = "HOJE";
+    } else if (offset === 1) {
+      label = "AMANHÃ";
+    } else {
+      label = diasSemana[d.getDay()];
+    }
+
     const total = pedidos.filter((p) => p.dataEntrega === data).length;
-    return { label: abrev, data, abrev, total, isHoje: data === hojeStr };
+
+    return {
+      label,
+      data,
+      abrev: label,
+      total,
+      isHoje: data === hojeStr,
+    };
   });
 }
 
