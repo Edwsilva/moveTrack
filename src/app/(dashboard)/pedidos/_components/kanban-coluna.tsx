@@ -1,17 +1,17 @@
-import { XCircle } from "lucide-react"
-import { cn } from "@/lib/utils"
-import type { PedidoCompleto } from "@/lib/types"
-import { PedidoCard } from "./pedido-card"
+import { XCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { PedidoCompleto } from "@/lib/types";
+import { PedidoCard } from "./pedido-card";
 
 interface KanbanColunaProps {
-  titulo: string
-  pedidos: PedidoCompleto[]
-  total: number
-  variant: "agendado" | "em_andamento" | "finalizado" | "cancelado"
-  emptyIcon?: React.ReactNode
-  emptyLabel?: string
-  emptySubLabel?: string
-  emptyAction?: React.ReactNode
+  titulo: string;
+  pedidos: PedidoCompleto[];
+  total: number;
+  variant: "agendado" | "em_andamento" | "finalizado" | "cancelado";
+  emptyIcon?: React.ReactNode;
+  emptyLabel?: string;
+  emptySubLabel?: string;
+  emptyAction?: React.ReactNode;
 }
 
 const VARIANT_STYLES = {
@@ -43,7 +43,7 @@ const VARIANT_STYLES = {
     border: "border-red-100 dark:border-red-900",
     iconColor: "text-red-600",
   },
-}
+};
 
 export function KanbanColuna({
   titulo,
@@ -55,12 +55,17 @@ export function KanbanColuna({
   emptySubLabel,
   emptyAction,
 }: KanbanColunaProps) {
-  const styles = VARIANT_STYLES[variant]
+  const styles = VARIANT_STYLES[variant];
 
   return (
     <div className={cn("flex flex-col rounded-xl border", styles.border)}>
       {/* Header */}
-      <div className={cn("flex items-center justify-between rounded-t-xl px-4 py-3", styles.header)}>
+      <div
+        className={cn(
+          "flex items-center justify-between rounded-t-xl px-4 py-3",
+          styles.header,
+        )}
+      >
         <div className="flex items-center gap-2">
           {variant === "em_andamento" && (
             <div className="flex gap-0.5">
@@ -70,8 +75,18 @@ export function KanbanColuna({
             </div>
           )}
           {variant === "finalizado" && (
-            <svg className={cn("h-4 w-4", styles.iconColor)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg
+              className={cn("h-4 w-4", styles.iconColor)}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
           )}
           {variant === "cancelado" && (
@@ -79,13 +94,21 @@ export function KanbanColuna({
           )}
           <span className="text-sm font-semibold">{titulo}</span>
         </div>
-        <span className={cn("rounded-full px-2 py-0.5 text-xs font-bold", styles.badge)}>
+        <span
+          className={cn(
+            "rounded-full px-2 py-0.5 text-xs font-bold",
+            styles.badge,
+          )}
+        >
           {total}
         </span>
       </div>
 
       {/* Cards */}
-      <div className="flex flex-col gap-2 overflow-y-auto p-3" style={{ maxHeight: "calc(100vh - 220px)" }}>
+      <div
+        className="flex flex-col gap-2 overflow-y-auto p-3"
+        style={{ maxHeight: "calc(100vh - 220px)" }}
+      >
         {pedidos.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 py-12 text-center text-muted-foreground">
             {emptyIcon}
@@ -107,5 +130,5 @@ export function KanbanColuna({
         )}
       </div>
     </div>
-  )
+  );
 }

@@ -61,9 +61,9 @@ function buildDias(pedidos: typeof PEDIDOS_MOCK): DiaNav[] {
   return offsets.map((offset) => {
     const d = new Date(hoje);
     d.setDate(d.getDate() + offset);
-
+    console.log(`Calculando dia com offset ${offset}:`, d);
     const data = toLocalDateStr(d);
-
+    console.log(`Data calculada para offset ${offset}:`, data);
     let label: string;
 
     if (offset === -1) {
@@ -77,7 +77,7 @@ function buildDias(pedidos: typeof PEDIDOS_MOCK): DiaNav[] {
     }
 
     const total = pedidos.filter((p) => p.dataEntrega === data).length;
-
+    console.log(`Dia: ${label}, Data: ${data}, Total pedidos: ${total}`);
     return {
       label,
       data,
@@ -95,6 +95,7 @@ export default function PedidosPage() {
   const [busca, setBusca] = useState("");
 
   const dias = useMemo(() => buildDias(PEDIDOS_MOCK), []);
+  console.log("Dias construídos:", dias);
 
   const pedidosDia = useMemo(
     () => PEDIDOS_MOCK.filter((p) => p.dataEntrega === dataSelecionada),

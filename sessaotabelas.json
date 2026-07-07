@@ -1,0 +1,2010 @@
+{
+  "info": {
+    "id": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+    "slug": "swift-cabin",
+    "projectID": "7b1d35a75453791c23cf54174c4f704c9c44c93a",
+    "directory": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+    "path": "",
+    "title": "New session - 2026-07-07T19:27:31.910Z",
+    "agent": "build",
+    "model": {
+      "id": "claude-sonnet-4-6",
+      "providerID": "anthropic"
+    },
+    "version": "1.17.15",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0.5811928500000001,
+    "tokens": {
+      "input": 38,
+      "output": 8301,
+      "reasoning": 0,
+      "cache": {
+        "read": 459267,
+        "write": 85009
+      }
+    },
+    "time": {
+      "created": 1783452451910,
+      "updated": 1783453912320
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1783452451928
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "anthropic",
+          "modelID": "claude-sonnet-4-6"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_f3e0cc458001FEjLaQ16q82Wzj",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "opencode sessions",
+          "id": "prt_f3e0cc45b0015A8YGE1HhYHogX",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0cc458001FEjLaQ16q82Wzj"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e0cc458001FEjLaQ16q82Wzj",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.035994,
+        "tokens": {
+          "total": 9416,
+          "input": 3,
+          "output": 61,
+          "reasoning": 0,
+          "cache": {
+            "write": 9352,
+            "read": 0
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452451949,
+          "completed": 1783452455482
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e0cc46d001gFQPrbiAl4l92w",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e0cce3c001rx6ceaTTGVTnAN",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0cc46d001gFQPrbiAl4l92w"
+        },
+        {
+          "type": "tool",
+          "tool": "webfetch",
+          "callID": "toolu_vrtx_01ThcsQQbWJBEqawrPV1R6sZ",
+          "state": {
+            "status": "completed",
+            "input": {
+              "url": "https://opencode.ai/docs"
+            },
+            "output": "Intro | AI coding agent built for the terminalIntro | OpenCode     [Skip to content](#_top)\n\n  [![](/docs/_astro/logo-dark.DOStV66V.svg) ![](/docs/_astro/logo-light.B0yzR0O5.svg) OpenCode](/docs/)\n\n[app.header.home](/)[app.header.docs](/docs/)\n\n[](https://github.com/anomalyco/opencode)[](https://opencode.ai/discord)\n\nSearch CtrlK\n\nCancel\n\n-   [Intro](/docs/)\n-   [Config](/docs/config/)\n-   [Providers](/docs/providers/)\n-   [Network](/docs/network/)\n-   [Enterprise](/docs/enterprise/)\n-   [Troubleshooting](/docs/troubleshooting/)\n-   [Windows](/docs/windows-wsl)\n-   Usage\n    \n    -   [Go](/docs/go/)\n    -   [TUI](/docs/tui/)\n    -   [CLI](/docs/cli/)\n    -   [Web](/docs/web/)\n    -   [IDE](/docs/ide/)\n    -   [Zen](/docs/zen/)\n    -   [Share](/docs/share/)\n    -   [GitHub](/docs/github/)\n    -   [GitLab](/docs/gitlab/)\n    \n-   Configure\n    \n    -   [Tools](/docs/tools/)\n    -   [Rules](/docs/rules/)\n    -   [Agents](/docs/agents/)\n    -   [Models](/docs/models/)\n    -   [Themes](/docs/themes/)\n    -   [Keybinds](/docs/keybinds/)\n    -   [Commands](/docs/commands/)\n    -   [Formatters](/docs/formatters/)\n    -   [Permissions](/docs/permissions/)\n    -   [Policies](/docs/policies/)\n    -   [LSP Servers](/docs/lsp/)\n    -   [MCP servers](/docs/mcp-servers/)\n    -   [ACP Support](/docs/acp/)\n    -   [Agent Skills](/docs/skills/)\n    -   [References](/docs/references/)\n    -   [Custom Tools](/docs/custom-tools/)\n    \n-   Develop\n    \n    -   [SDK](/docs/sdk/)\n    -   [Server](/docs/server/)\n    -   [Plugins](/docs/plugins/)\n    -   [Ecosystem](/docs/ecosystem/)\n    \n\n[GitHub](https://github.com/anomalyco/opencode)[Discord](https://opencode.ai/discord)\n\nSelect theme DarkLightAuto   Select language EnglishالعربيةBosanskiDanskDeutschEspañolFrançaisItaliano日本語한국어Norsk BokmålPolskiPortuguês (Brasil)РусскийไทยTürkçe简体中文繁體中文\n\nOn this page\n\n-   [Overview](#_top)\n-   [Install](#install)\n-   [Configure](#configure)\n-   [Initialize](#initialize)\n-   [Usage](#usage)\n    -   [Ask questions](#ask-questions)\n    -   [Add features](#add-features)\n    -   [Make changes](#make-changes)\n    -   [Undo changes](#undo-changes)\n-   [Share](#share)\n-   [Customize](#customize)\n\n## On this page\n\n-   [Overview](#_top)\n-   [Install](#install)\n-   [Configure](#configure)\n-   [Initialize](#initialize)\n-   [Usage](#usage)\n    -   [Ask questions](#ask-questions)\n    -   [Add features](#add-features)\n    -   [Make changes](#make-changes)\n    -   [Undo changes](#undo-changes)\n-   [Share](#share)\n-   [Customize](#customize)\n\n# Intro\n\nGet started with OpenCode.\n\n[**OpenCode**](/) is an open source AI coding agent. It’s available as a terminal-based interface, desktop app, or IDE extension.\n\n![OpenCode TUI with the opencode theme](/docs/_astro/screenshot.CQjBbRyJ_1dLadc.webp)\n\nLet’s get started.\n\n---\n\n#### [Prerequisites](#prerequisites)\n\nTo use OpenCode in your terminal, you’ll need:\n\n1.  A modern terminal emulator like:\n    \n    -   [WezTerm](https://wezterm.org), cross-platform\n    -   [Alacritty](https://alacritty.org), cross-platform\n    -   [Ghostty](https://ghostty.org), Linux and macOS\n    -   [Kitty](https://sw.kovidgoyal.net/kitty/), Linux and macOS\n2.  API keys for the LLM providers you want to use.\n    \n\n---\n\n## [Install](#install)\n\nThe easiest way to install OpenCode is through the install script.\n\nTerminal window\n\n```\ncurl -fsSL https://opencode.ai/install | bash\n```\n\nYou can also install it with the following commands:\n\n-   **Using Node.js**\n    \n    -   [npm](#tab-panel-0)\n    -   [Bun](#tab-panel-1)\n    -   [pnpm](#tab-panel-2)\n    -   [Yarn](#tab-panel-3)\n    \n    Terminal window\n    \n    ```\n    npm install -g opencode-ai\n    ```\n    \n    Terminal window\n    \n    ```\n    bun install -g opencode-ai\n    ```\n    \n    Terminal window\n    \n    ```\n    pnpm install -g opencode-ai\n    ```\n    \n    Terminal window\n    \n    ```\n    yarn global add opencode-ai\n    ```\n    \n-   **Using Homebrew on macOS and Linux**\n    \n    Terminal window\n    \n    ```\n    brew install anomalyco/tap/opencode\n    ```\n    \n    > We recommend using the OpenCode tap for the most up to date releases. The official `brew install opencode` formula is maintained by the Homebrew team and is updated less frequently.\n    \n-   **Installing on Arch Linux**\n    \n    Terminal window\n    \n    ```\n    sudo pacman -S opencode           # Arch Linux (Stable)paru -S opencode-bin              # Arch Linux (Latest from AUR)\n    ```\n    \n\n#### [Windows](#windows)\n\nRecommended: Use WSL\n\nFor the best experience on Windows, we recommend using [Windows Subsystem for Linux (WSL)](/docs/windows-wsl). It provides better performance and full compatibility with OpenCode’s features.\n\n-   **Using Chocolatey**\n    \n    Terminal window\n    \n    ```\n    choco install opencode\n    ```\n    \n-   **Using Scoop**\n    \n    Terminal window\n    \n    ```\n    scoop install opencode\n    ```\n    \n-   **Using NPM**\n    \n    Terminal window\n    \n    ```\n    npm install -g opencode-ai\n    ```\n    \n-   **Using Mise**\n    \n    Terminal window\n    \n    ```\n    mise use -g github:anomalyco/opencode\n    ```\n    \n-   **Using Docker**\n    \n    Terminal window\n    \n    ```\n    docker run -it --rm ghcr.io/anomalyco/opencode\n    ```\n    \n\nSupport for installing OpenCode on Windows using Bun is currently in progress.\n\nYou can also grab the binary from the [Releases](https://github.com/anomalyco/opencode/releases).\n\n---\n\n## [Configure](#configure)\n\nWith OpenCode you can use any LLM provider by configuring their API keys.\n\nIf you are new to using LLM providers, we recommend using [OpenCode Zen](/docs/zen). It’s a curated list of models that have been tested and verified by the OpenCode team.\n\n1.  Run the `/connect` command in the TUI, select opencode, and head to [opencode.ai/auth](https://opencode.ai/auth).\n    \n    ```\n    /connect\n    ```\n    \n2.  Sign in, add your billing details, and copy your API key.\n    \n3.  Paste your API key.\n    \n    ```\n    ┌ API key││└ enter\n    ```\n    \n\nAlternatively, you can select one of the other providers. [Learn more](/docs/providers#directory).\n\n---\n\n## [Initialize](#initialize)\n\nNow that you’ve configured a provider, you can navigate to a project that you want to work on.\n\nTerminal window\n\n```\ncd /path/to/project\n```\n\nAnd run OpenCode.\n\nTerminal window\n\n```\nopencode\n```\n\nNext, initialize OpenCode for the project by running the following command.\n\n```\n/init\n```\n\nThis will get OpenCode to analyze your project and create an `AGENTS.md` file in the project root.\n\nTip\n\nYou should commit your project’s `AGENTS.md` file to Git.\n\nThis helps OpenCode understand the project structure and the coding patterns used.\n\n---\n\n## [Usage](#usage)\n\nYou are now ready to use OpenCode to work on your project. Feel free to ask it anything!\n\nIf you are new to using an AI coding agent, here are some examples that might help.\n\n---\n\n### [Ask questions](#ask-questions)\n\nYou can ask OpenCode to explain the codebase to you.\n\nTip\n\nUse the `@` key to fuzzy search for files in the project.\n\n```\nHow is authentication handled in @packages/functions/src/api/index.ts\n```\n\nThis is helpful if there’s a part of the codebase that you didn’t work on.\n\n---\n\n### [Add features](#add-features)\n\nYou can ask OpenCode to add new features to your project. Though we first recommend asking it to create a plan.\n\n1.  **Create a plan**\n    \n    OpenCode has a *Plan mode* that disables its ability to make changes and instead suggest *how* it’ll implement the feature.\n    \n    Switch to it using the **Tab** key. You’ll see an indicator for this in the lower right corner.\n    \n    ```\n    <TAB>\n    ```\n    \n    Now let’s describe what we want it to do.\n    \n    ```\n    When a user deletes a note, we'd like to flag it as deleted in the database.Then create a screen that shows all the recently deleted notes.From this screen, the user can undelete a note or permanently delete it.\n    ```\n    \n    You want to give OpenCode enough details to understand what you want. It helps to talk to it like you are talking to a junior developer on your team.\n    \n    Tip\n    \n    Give OpenCode plenty of context and examples to help it understand what you want.\n    \n2.  **Iterate on the plan**\n    \n    Once it gives you a plan, you can give it feedback or add more details.\n    \n    ```\n    We'd like to design this new screen using a design I've used before.[Image #1] Take a look at this image and use it as a reference.\n    ```\n    \n    Tip\n    \n    Drag and drop images into the terminal to add them to the prompt.\n    \n    OpenCode can scan any images you give it and add them to the prompt. You can do this by dragging and dropping an image into the terminal.\n    \n3.  **Build the feature**\n    \n    Once you feel comfortable with the plan, switch back to *Build mode* by hitting the **Tab** key again.\n    \n    ```\n    <TAB>\n    ```\n    \n    And asking it to make the changes.\n    \n    ```\n    Sounds good! Go ahead and make the changes.\n    ```\n    \n\n---\n\n### [Make changes](#make-changes)\n\nFor more straightforward changes, you can ask OpenCode to directly build it without having to review the plan first.\n\n```\nWe need to add authentication to the /settings route. Take a look at how this ishandled in the /notes route in @packages/functions/src/notes.ts and implementthe same logic in @packages/functions/src/settings.ts\n```\n\nYou want to make sure you provide a good amount of detail so OpenCode makes the right changes.\n\n---\n\n### [Undo changes](#undo-changes)\n\nLet’s say you ask OpenCode to make some changes.\n\n```\nCan you refactor the function in @packages/functions/src/api/index.ts?\n```\n\nBut you realize that it is not what you wanted. You **can undo** the changes using the `/undo` command.\n\n```\n/undo\n```\n\nOpenCode will now revert the changes you made and show your original message again.\n\n```\nCan you refactor the function in @packages/functions/src/api/index.ts?\n```\n\nFrom here you can tweak the prompt and ask OpenCode to try again.\n\nTip\n\nYou can run `/undo` multiple times to undo multiple changes.\n\nOr you **can redo** the changes using the `/redo` command.\n\n```\n/redo\n```\n\n---\n\n## [Share](#share)\n\nThe conversations that you have with OpenCode can be [shared with your team](/docs/share).\n\n```\n/share\n```\n\nThis will create a link to the current conversation and copy it to your clipboard.\n\nNote\n\nConversations are not shared by default.\n\nHere’s an [example conversation](https://opencode.ai/s/4XP1fce5) with OpenCode.\n\n---\n\n## [Customize](#customize)\n\nAnd that’s it! You are now a pro at using OpenCode.\n\nTo make it your own, we recommend [picking a theme](/docs/themes), [customizing the keybinds](/docs/keybinds), [configuring code formatters](/docs/formatters), [creating custom commands](/docs/commands), or playing around with the [OpenCode config](/docs/config).\n\n[Edit page](https://github.com/anomalyco/opencode/edit/dev/packages/web/src/content/docs/index.mdx)[Found a bug? Open an issue](https://github.com/anomalyco/opencode/issues/new)[Join our Discord community](https://opencode.ai/discord) Select language EnglishالعربيةBosanskiDanskDeutschEspañolFrançaisItaliano日本語한국어Norsk BokmålPolskiPortuguês (Brasil)РусскийไทยTürkçe简体中文繁體中文 \n\n© [Anomaly](https://anoma.ly)\n\nLast updated: Jul 7, 2026",
+            "metadata": {
+              "truncated": false
+            },
+            "title": "https://opencode.ai/docs (text/html)",
+            "time": {
+              "start": 1783452454713,
+              "end": 1783452455429
+            }
+          },
+          "id": "prt_f3e0cce41001jFaYgQ0mTsl7Jo",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0cc46d001gFQPrbiAl4l92w"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 9416,
+            "input": 3,
+            "output": 61,
+            "reasoning": 0,
+            "cache": {
+              "write": 9352,
+              "read": 0
+            }
+          },
+          "cost": 0.035994,
+          "id": "prt_f3e0cd2220011chb0A6BczZYLJ",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0cc46d001gFQPrbiAl4l92w"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e0cc458001FEjLaQ16q82Wzj",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.0493005,
+        "tokens": {
+          "total": 12955,
+          "input": 1,
+          "output": 64,
+          "reasoning": 0,
+          "cache": {
+            "write": 12890,
+            "read": 0
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452455486,
+          "completed": 1783452457835
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e0cd23e001eVshOp8ws9XlWI",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e0cd895001QrQOMd4628IXRe",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0cd23e001eVshOp8ws9XlWI"
+        },
+        {
+          "type": "tool",
+          "tool": "webfetch",
+          "callID": "toolu_vrtx_01PCfVxhDnEryacJa3XbqzVB",
+          "state": {
+            "status": "completed",
+            "input": {
+              "url": "https://opencode.ai/docs/tui/"
+            },
+            "output": "TUI | OpenCode     [Skip to content](#_top)\n\n  [![](/docs/_astro/logo-dark.DOStV66V.svg) ![](/docs/_astro/logo-light.B0yzR0O5.svg) OpenCode](/docs/)\n\n[app.header.home](/)[app.header.docs](/docs/)\n\n[](https://github.com/anomalyco/opencode)[](https://opencode.ai/discord)\n\nSearch CtrlK\n\nCancel\n\n-   [Intro](/docs/)\n-   [Config](/docs/config/)\n-   [Providers](/docs/providers/)\n-   [Network](/docs/network/)\n-   [Enterprise](/docs/enterprise/)\n-   [Troubleshooting](/docs/troubleshooting/)\n-   [Windows](/docs/windows-wsl)\n-   Usage\n    \n    -   [Go](/docs/go/)\n    -   [TUI](/docs/tui/)\n    -   [CLI](/docs/cli/)\n    -   [Web](/docs/web/)\n    -   [IDE](/docs/ide/)\n    -   [Zen](/docs/zen/)\n    -   [Share](/docs/share/)\n    -   [GitHub](/docs/github/)\n    -   [GitLab](/docs/gitlab/)\n    \n-   Configure\n    \n    -   [Tools](/docs/tools/)\n    -   [Rules](/docs/rules/)\n    -   [Agents](/docs/agents/)\n    -   [Models](/docs/models/)\n    -   [Themes](/docs/themes/)\n    -   [Keybinds](/docs/keybinds/)\n    -   [Commands](/docs/commands/)\n    -   [Formatters](/docs/formatters/)\n    -   [Permissions](/docs/permissions/)\n    -   [Policies](/docs/policies/)\n    -   [LSP Servers](/docs/lsp/)\n    -   [MCP servers](/docs/mcp-servers/)\n    -   [ACP Support](/docs/acp/)\n    -   [Agent Skills](/docs/skills/)\n    -   [References](/docs/references/)\n    -   [Custom Tools](/docs/custom-tools/)\n    \n-   Develop\n    \n    -   [SDK](/docs/sdk/)\n    -   [Server](/docs/server/)\n    -   [Plugins](/docs/plugins/)\n    -   [Ecosystem](/docs/ecosystem/)\n    \n\n[GitHub](https://github.com/anomalyco/opencode)[Discord](https://opencode.ai/discord)\n\nSelect theme DarkLightAuto   Select language EnglishالعربيةBosanskiDanskDeutschEspañolFrançaisItaliano日本語한국어Norsk BokmålPolskiPortuguês (Brasil)РусскийไทยTürkçe简体中文繁體中文\n\nOn this page\n\n-   [Overview](#_top)\n-   [File references](#file-references)\n-   [Bash commands](#bash-commands)\n-   [Commands](#commands)\n    -   [connect](#connect)\n    -   [compact](#compact)\n    -   [details](#details)\n    -   [editor](#editor)\n    -   [exit](#exit)\n    -   [export](#export)\n    -   [help](#help)\n    -   [init](#init)\n    -   [models](#models)\n    -   [new](#new)\n    -   [redo](#redo)\n    -   [sessions](#sessions)\n    -   [share](#share)\n    -   [themes](#themes)\n    -   [thinking](#thinking)\n    -   [undo](#undo)\n    -   [unshare](#unshare)\n-   [Editor setup](#editor-setup)\n-   [Configure](#configure)\n    -   [Options](#options)\n    -   [Attention](#attention)\n-   [Customization](#customization)\n\n## On this page\n\n-   [Overview](#_top)\n-   [File references](#file-references)\n-   [Bash commands](#bash-commands)\n-   [Commands](#commands)\n    -   [connect](#connect)\n    -   [compact](#compact)\n    -   [details](#details)\n    -   [editor](#editor)\n    -   [exit](#exit)\n    -   [export](#export)\n    -   [help](#help)\n    -   [init](#init)\n    -   [models](#models)\n    -   [new](#new)\n    -   [redo](#redo)\n    -   [sessions](#sessions)\n    -   [share](#share)\n    -   [themes](#themes)\n    -   [thinking](#thinking)\n    -   [undo](#undo)\n    -   [unshare](#unshare)\n-   [Editor setup](#editor-setup)\n-   [Configure](#configure)\n    -   [Options](#options)\n    -   [Attention](#attention)\n-   [Customization](#customization)\n\n# TUI\n\nUsing the OpenCode terminal user interface.\n\nOpenCode provides an interactive terminal interface or TUI for working on your projects with an LLM.\n\nRunning OpenCode starts the TUI for the current directory.\n\nTerminal window\n\n```\nopencode\n```\n\nOr you can start it for a specific working directory.\n\nTerminal window\n\n```\nopencode /path/to/project\n```\n\nOnce you’re in the TUI, you can prompt it with a message.\n\n```\nGive me a quick summary of the codebase.\n```\n\n---\n\n## [File references](#file-references)\n\nYou can reference files in your messages using `@`. This does a fuzzy file search in the current working directory.\n\nTip\n\nYou can also use `@` to reference files in your messages.\n\n```\nHow is auth handled in @packages/functions/src/api/index.ts?\n```\n\nThe content of the file is added to the conversation automatically.\n\nConfigured [references](/docs/references) also appear in `@` autocomplete. Type `@alias` to add the reference root as context, or type `@alias/` to autocomplete files inside that reference.\n\n```\nCompare our setup with @docs/README.md\n```\n\n---\n\n## [Bash commands](#bash-commands)\n\nStart a message with `!` to run a shell command.\n\n```\n!ls -la\n```\n\nThe output of the command is added to the conversation as a tool result.\n\n---\n\n## [Commands](#commands)\n\nWhen using the OpenCode TUI, you can type `/` followed by a command name to quickly execute actions. For example:\n\n```\n/help\n```\n\nMost commands also have keyboard shortcuts using `ctrl+x` as the default leader key. [Learn more](/docs/keybinds).\n\nHere are all available slash commands:\n\n---\n\n### [connect](#connect)\n\nAdd a provider to OpenCode. Allows you to select from available providers and add their API keys.\n\n```\n/connect\n```\n\n---\n\n### [compact](#compact)\n\nCompact the current session. *Alias*: `/summarize`\n\n```\n/compact\n```\n\n**Keybind:** `ctrl+x c`\n\n---\n\n### [details](#details)\n\nToggle tool execution details.\n\n```\n/details\n```\n\n---\n\n### [editor](#editor)\n\nOpen external editor for composing messages. Uses the editor set in your `EDITOR` environment variable. [Learn more](#editor-setup).\n\n```\n/editor\n```\n\n**Keybind:** `ctrl+x e`\n\n---\n\n### [exit](#exit)\n\nExit OpenCode. *Aliases*: `/quit`, `/q`\n\n```\n/exit\n```\n\n**Keybind:** `ctrl+x q`\n\n---\n\n### [export](#export)\n\nExport current conversation to Markdown and open in your default editor. Uses the editor set in your `EDITOR` environment variable. [Learn more](#editor-setup).\n\n```\n/export\n```\n\n**Keybind:** `ctrl+x x`\n\n---\n\n### [help](#help)\n\nShow the help dialog.\n\n```\n/help\n```\n\n---\n\n### [init](#init)\n\nGuided setup for creating or updating `AGENTS.md`. [Learn more](/docs/rules).\n\n```\n/init\n```\n\n---\n\n### [models](#models)\n\nList available models.\n\n```\n/models\n```\n\n**Keybind:** `ctrl+x m`\n\n---\n\n### [new](#new)\n\nStart a new session. *Alias*: `/clear`\n\n```\n/new\n```\n\n**Keybind:** `ctrl+x n`\n\n---\n\n### [redo](#redo)\n\nRedo a previously undone message. Only available after using `/undo`.\n\nTip\n\nAny file changes will also be restored.\n\nInternally, this uses Git to manage the file changes. So your project **needs to be a Git repository**.\n\n```\n/redo\n```\n\n**Keybind:** `ctrl+x r`\n\n---\n\n### [sessions](#sessions)\n\nList and switch between sessions. *Aliases*: `/resume`, `/continue`\n\n```\n/sessions\n```\n\n**Keybind:** `ctrl+x l`\n\n---\n\n### [share](#share)\n\nShare current session. [Learn more](/docs/share).\n\n```\n/share\n```\n\n---\n\n### [themes](#themes)\n\nList available themes.\n\n```\n/themes\n```\n\n**Keybind:** `ctrl+x t`\n\n---\n\n### [thinking](#thinking)\n\nToggle the visibility of thinking/reasoning blocks in the conversation. When enabled, you can see the model’s reasoning process for models that support extended thinking.\n\nNote\n\nThis command only controls whether thinking blocks are **displayed** - it does not enable or disable the model’s reasoning capabilities. To toggle actual reasoning capabilities, use `ctrl+t` to cycle through model variants.\n\n```\n/thinking\n```\n\n---\n\n### [undo](#undo)\n\nUndo last message in the conversation. Removes the most recent user message, all subsequent responses, and any file changes.\n\nTip\n\nAny file changes made will also be reverted.\n\nInternally, this uses Git to manage the file changes. So your project **needs to be a Git repository**.\n\n```\n/undo\n```\n\n**Keybind:** `ctrl+x u`\n\n---\n\n### [unshare](#unshare)\n\nUnshare current session. [Learn more](/docs/share#un-sharing).\n\n```\n/unshare\n```\n\n---\n\n## [Editor setup](#editor-setup)\n\nBoth the `/editor` and `/export` commands use the editor specified in your `EDITOR` environment variable.\n\n-   [Linux/macOS](#tab-panel-4)\n-   [Windows (CMD)](#tab-panel-5)\n-   [Windows (PowerShell)](#tab-panel-6)\n\nTerminal window\n\n```\n# Example for nano or vimexport EDITOR=nanoexport EDITOR=vim\n# For GUI editors, VS Code, Cursor, VSCodium, Windsurf, Zed, etc.# include --waitexport EDITOR=\"code --wait\"\n```\n\nTo make it permanent, add this to your shell profile; `~/.bashrc`, `~/.zshrc`, etc.\n\nTerminal window\n\n```\nset EDITOR=notepad\n# For GUI editors, VS Code, Cursor, VSCodium, Windsurf, Zed, etc.# include --waitset EDITOR=code --wait\n```\n\nTo make it permanent, use **System Properties** > **Environment Variables**.\n\nTerminal window\n\n```\n$env:EDITOR = \"notepad\"\n# For GUI editors, VS Code, Cursor, VSCodium, Windsurf, Zed, etc.# include --wait$env:EDITOR = \"code --wait\"\n```\n\nTo make it permanent, add this to your PowerShell profile.\n\nPopular editor options include:\n\n-   `code` - Visual Studio Code\n-   `cursor` - Cursor\n-   `windsurf` - Windsurf\n-   `nvim` - Neovim editor\n-   `vim` - Vim editor\n-   `nano` - Nano editor\n-   `notepad` - Windows Notepad\n-   `subl` - Sublime Text\n\nNote\n\nSome editors like VS Code need to be started with the `--wait` flag.\n\nSome editors need command-line arguments to run in blocking mode. The `--wait` flag makes the editor process block until closed.\n\n---\n\n## [Configure](#configure)\n\nYou can customize TUI behavior through `tui.json` (or `tui.jsonc`).\n\ntui.json\n\n```\n{  \"$schema\": \"https://opencode.ai/tui.json\",  \"theme\": \"opencode\",  \"leader_timeout\": 2000,  \"keybinds\": {    \"leader\": \"ctrl+x\",    \"command_list\": \"ctrl+p\"  },  \"scroll_speed\": 3,  \"scroll_acceleration\": {    \"enabled\": false  },  \"diff_style\": \"auto\",  \"mouse\": true,  \"attention\": {    \"enabled\": true,    \"notifications\": true,    \"sound\": true,    \"volume\": 0.4,    \"sound_pack\": \"opencode.default\",    \"sounds\": {      \"error\": \"./sounds/error.mp3\"    }  }}\n```\n\nThis is separate from `opencode.json`, which configures server/runtime behavior.\n\n`keybinds` is merged with built-in defaults, so you only need to configure the shortcuts you want to change.\n\n### [Options](#options)\n\n-   `theme` - Sets your UI theme. [Learn more](/docs/themes).\n-   `keybinds` - Customizes keyboard shortcuts. [Learn more](/docs/keybinds).\n-   `leader_timeout` - Controls how long OpenCode waits after the leader key. Defaults to `2000`.\n-   `scroll_acceleration.enabled` - Enable macOS-style scroll acceleration for smooth, natural scrolling. When enabled, scroll speed increases with rapid scrolling gestures and stays precise for slower movements. **This setting takes precedence over `scroll_speed` and overrides it when enabled.**\n-   `scroll_speed` - Controls how fast the TUI scrolls when using scroll commands (minimum: `0.001`, supports decimal values). Defaults to `3`. **Note: This is ignored if `scroll_acceleration.enabled` is set to `true`.**\n-   `diff_style` - Controls diff rendering. `\"auto\"` adapts to terminal width, `\"stacked\"` always shows a single-column layout.\n-   `mouse` - Enable or disable mouse capture in the TUI (default: `true`). When disabled, the terminal’s native mouse selection/scrolling behavior is preserved.\n-   `attention` - Configures TUI desktop notifications and sounds. Disabled by default.\n\nUse `OPENCODE_TUI_CONFIG` to load a custom TUI config path.\n\n### [Attention](#attention)\n\nThe TUI can request attention for questions, permissions, session errors, and completed sessions. Enable it with `attention.enabled`; built-in events play sounds when triggered, and non-subagent events request desktop notifications only when the terminal is blurred.\n\n-   `enabled` - Enable all attention notifications and sounds. Defaults to `false`.\n-   `notifications` - Allow terminal-mediated desktop notifications when attention is enabled. Defaults to `true`.\n-   `sound` - Allow attention sounds when attention is enabled. Defaults to `true`.\n-   `volume` - Default sound volume from `0` to `1`. Defaults to `0.4`.\n-   `sound_pack` - Sound pack ID to use. Defaults to `opencode.default`.\n-   `sounds` - Override sound files for `default`, `question`, `permission`, `error`, `done`, or `subagent_done`. Paths can be absolute, `file://` URLs, or relative to `tui.json`.\n\n---\n\n## [Customization](#customization)\n\nYou can customize various aspects of the TUI view using the command palette (`ctrl+p`). These settings persist across restarts.\n\n---\n\n#### [Username display](#username-display)\n\nToggle whether your username appears in chat messages. Access this through:\n\n-   Command palette: Search for “username” or “hide username”\n-   The setting persists automatically and will be remembered across TUI sessions\n\n[Edit page](https://github.com/anomalyco/opencode/edit/dev/packages/web/src/content/docs/tui.mdx)[Found a bug? Open an issue](https://github.com/anomalyco/opencode/issues/new)[Join our Discord community](https://opencode.ai/discord) Select language EnglishالعربيةBosanskiDanskDeutschEspañolFrançaisItaliano日本語한국어Norsk BokmålPolskiPortuguês (Brasil)РусскийไทยTürkçe简体中文繁體中文 \n\n© [Anomaly](https://anoma.ly)\n\nLast updated: Jul 7, 2026",
+            "metadata": {
+              "truncated": false
+            },
+            "title": "https://opencode.ai/docs/tui/ (text/html)",
+            "time": {
+              "start": 1783452457512,
+              "end": 1783452457792
+            }
+          },
+          "id": "prt_f3e0cd89b0013m2SFp2OdCUWfb",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0cd23e001eVshOp8ws9XlWI"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 12955,
+            "input": 1,
+            "output": 64,
+            "reasoning": 0,
+            "cache": {
+              "write": 12890,
+              "read": 0
+            }
+          },
+          "cost": 0.0493005,
+          "id": "prt_f3e0cdb4e001MJ5U7ZTMhVp2Ot",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0cd23e001eVshOp8ws9XlWI"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e0cc458001FEjLaQ16q82Wzj",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.0660405,
+        "tokens": {
+          "total": 17131,
+          "input": 1,
+          "output": 160,
+          "reasoning": 0,
+          "cache": {
+            "write": 16970,
+            "read": 0
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452457838,
+          "completed": 1783452462744
+        },
+        "finish": "stop",
+        "id": "msg_f3e0cdb6e001bVy1sxz7oa2X4O",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e0ce179001ogTkEV0Getpx7q",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0cdb6e001bVy1sxz7oa2X4O"
+        },
+        {
+          "type": "text",
+          "text": "The `/sessions` command lists and lets you switch between sessions in the TUI.\n\n**Usage:**\n\n```\n/sessions\n```\n\n**Aliases:** `/resume`, `/continue`\n\n**Keybind:** `ctrl+x l`\n\nThis opens a list of your past sessions, allowing you to select one to resume. Each session preserves the full conversation history.\n\n**Related commands for session management:**\n\n| Command | Description |\n|---|---|\n| `/new` | Start a new session |\n| `/sessions` | List and switch sessions |\n| `/share` | Share the current session |\n| `/export` | Export session to Markdown |\n| `/compact` | Compact/summarize the current session |",
+          "time": {
+            "start": 1783452459392,
+            "end": 1783452462498
+          },
+          "id": "prt_f3e0ce180001ZYGN7XHFzz3qTh",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0cdb6e001bVy1sxz7oa2X4O"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 17131,
+            "input": 1,
+            "output": 160,
+            "reasoning": 0,
+            "cache": {
+              "write": 16970,
+              "read": 0
+            }
+          },
+          "cost": 0.0660405,
+          "id": "prt_f3e0cee80001fI2uaKRgkqtjYz",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0cdb6e001bVy1sxz7oa2X4O"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1783452553421
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "anthropic",
+          "modelID": "claude-sonnet-4-6"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_f3e0e50cd001gPb4uwcjpo4g8t",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "opencode --session ses_0c1f33bbaffez6PpmUxi1JhEiR ",
+          "id": "prt_f3e0e50ce001IQ5N2Xgag3UTnJ",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0e50cd001gPb4uwcjpo4g8t"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e0e50cd001gPb4uwcjpo4g8t",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.00676125,
+        "tokens": {
+          "total": 17224,
+          "input": 3,
+          "output": 64,
+          "reasoning": 0,
+          "cache": {
+            "write": 187,
+            "read": 16970
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452553433,
+          "completed": 1783452556192
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e0e50d9001cHaRUBgxLS3AEX",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e0e5863001E6eTvFJrqZqc5p",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0e50d9001cHaRUBgxLS3AEX"
+        },
+        {
+          "type": "tool",
+          "tool": "webfetch",
+          "callID": "toolu_vrtx_01U87CvqQ4AVL1XRTjQ7G1qJ",
+          "state": {
+            "status": "completed",
+            "input": {
+              "url": "https://opencode.ai/docs/cli/"
+            },
+            "output": "CLI | OpenCode     [Skip to content](#_top)\n\n  [![](/docs/_astro/logo-dark.DOStV66V.svg) ![](/docs/_astro/logo-light.B0yzR0O5.svg) OpenCode](/docs/)\n\n[app.header.home](/)[app.header.docs](/docs/)\n\n[](https://github.com/anomalyco/opencode)[](https://opencode.ai/discord)\n\nSearch CtrlK\n\nCancel\n\n-   [Intro](/docs/)\n-   [Config](/docs/config/)\n-   [Providers](/docs/providers/)\n-   [Network](/docs/network/)\n-   [Enterprise](/docs/enterprise/)\n-   [Troubleshooting](/docs/troubleshooting/)\n-   [Windows](/docs/windows-wsl)\n-   Usage\n    \n    -   [Go](/docs/go/)\n    -   [TUI](/docs/tui/)\n    -   [CLI](/docs/cli/)\n    -   [Web](/docs/web/)\n    -   [IDE](/docs/ide/)\n    -   [Zen](/docs/zen/)\n    -   [Share](/docs/share/)\n    -   [GitHub](/docs/github/)\n    -   [GitLab](/docs/gitlab/)\n    \n-   Configure\n    \n    -   [Tools](/docs/tools/)\n    -   [Rules](/docs/rules/)\n    -   [Agents](/docs/agents/)\n    -   [Models](/docs/models/)\n    -   [Themes](/docs/themes/)\n    -   [Keybinds](/docs/keybinds/)\n    -   [Commands](/docs/commands/)\n    -   [Formatters](/docs/formatters/)\n    -   [Permissions](/docs/permissions/)\n    -   [Policies](/docs/policies/)\n    -   [LSP Servers](/docs/lsp/)\n    -   [MCP servers](/docs/mcp-servers/)\n    -   [ACP Support](/docs/acp/)\n    -   [Agent Skills](/docs/skills/)\n    -   [References](/docs/references/)\n    -   [Custom Tools](/docs/custom-tools/)\n    \n-   Develop\n    \n    -   [SDK](/docs/sdk/)\n    -   [Server](/docs/server/)\n    -   [Plugins](/docs/plugins/)\n    -   [Ecosystem](/docs/ecosystem/)\n    \n\n[GitHub](https://github.com/anomalyco/opencode)[Discord](https://opencode.ai/discord)\n\nSelect theme DarkLightAuto   Select language EnglishالعربيةBosanskiDanskDeutschEspañolFrançaisItaliano日本語한국어Norsk BokmålPolskiPortuguês (Brasil)РусскийไทยTürkçe简体中文繁體中文\n\nOn this page\n\n-   [Overview](#_top)\n    -   [tui](#tui)\n-   [Commands](#commands)\n    -   [agent](#agent)\n    -   [attach](#attach)\n    -   [auth](#auth)\n    -   [github](#github)\n    -   [mcp](#mcp)\n    -   [models](#models)\n    -   [run](#run-1)\n    -   [serve](#serve)\n    -   [session](#session)\n    -   [stats](#stats)\n    -   [export](#export)\n    -   [import](#import)\n    -   [web](#web)\n    -   [acp](#acp)\n    -   [plugin](#plugin)\n    -   [pr](#pr)\n    -   [db](#db)\n    -   [debug](#debug-1)\n    -   [uninstall](#uninstall)\n    -   [upgrade](#upgrade)\n-   [Global Flags](#global-flags)\n-   [Environment variables](#environment-variables)\n    -   [Experimental](#experimental)\n\n## On this page\n\n-   [Overview](#_top)\n    -   [tui](#tui)\n-   [Commands](#commands)\n    -   [agent](#agent)\n    -   [attach](#attach)\n    -   [auth](#auth)\n    -   [github](#github)\n    -   [mcp](#mcp)\n    -   [models](#models)\n    -   [run](#run-1)\n    -   [serve](#serve)\n    -   [session](#session)\n    -   [stats](#stats)\n    -   [export](#export)\n    -   [import](#import)\n    -   [web](#web)\n    -   [acp](#acp)\n    -   [plugin](#plugin)\n    -   [pr](#pr)\n    -   [db](#db)\n    -   [debug](#debug-1)\n    -   [uninstall](#uninstall)\n    -   [upgrade](#upgrade)\n-   [Global Flags](#global-flags)\n-   [Environment variables](#environment-variables)\n    -   [Experimental](#experimental)\n\n# CLI\n\nOpenCode CLI options and commands.\n\nThe OpenCode CLI by default starts the [TUI](/docs/tui) when run without any arguments.\n\nTerminal window\n\n```\nopencode\n```\n\nBut it also accepts commands as documented on this page. This allows you to interact with OpenCode programmatically.\n\nTerminal window\n\n```\nopencode run \"Explain how closures work in JavaScript\"\n```\n\n---\n\n### [tui](#tui)\n\nStart the OpenCode terminal user interface.\n\nTerminal window\n\n```\nopencode [project]\n```\n\n#### [Flags](#flags)\n\nFlag\n\nShort\n\nDescription\n\n`--continue`\n\n`-c`\n\nContinue the last session\n\n`--session`\n\n`-s`\n\nSession ID to continue\n\n`--fork`\n\nFork the session when continuing (use with `--continue` or `--session`)\n\n`--prompt`\n\nPrompt to use\n\n`--model`\n\n`-m`\n\nModel to use in the form of provider/model\n\n`--agent`\n\nAgent to use\n\n`--auto`\n\nAuto-approve permissions that are not explicitly denied\n\n`--port`\n\nPort to listen on\n\n`--hostname`\n\nHostname to listen on\n\n`--mdns`\n\nEnable mDNS discovery\n\n`--mdns-domain`\n\nCustom mDNS domain name\n\n`--cors`\n\nAdditional browser origin(s) to allow CORS\n\n---\n\n## [Commands](#commands)\n\nThe OpenCode CLI also has the following commands.\n\n---\n\n### [agent](#agent)\n\nManage agents for OpenCode.\n\nTerminal window\n\n```\nopencode agent [command]\n```\n\n---\n\n#### [create](#create)\n\nCreate a new agent with custom configuration.\n\nTerminal window\n\n```\nopencode agent create\n```\n\nThis command will guide you through creating a new agent with a custom system prompt and permission configuration. Anything you don’t allow is denied in the generated agent’s frontmatter.\n\n#### [Flags](#flags-1)\n\nFlag\n\nShort\n\nDescription\n\n`--path`\n\nDirectory to write the agent file to (defaults to global or `.opencode/agent` based on the prompt)\n\n`--description`\n\nWhat the agent should do\n\n`--mode`\n\nAgent mode: `all`, `primary`, or `subagent`\n\n`--permissions`\n\nComma-separated list of permissions to allow (default: all). Available: `bash`, `read`, `edit`, `glob`, `grep`, `webfetch`, `task`, `todowrite`, `websearch`, `lsp`, `skill`. Anything omitted is denied. Alias: `--tools`\n\n`--model`\n\n`-m`\n\nModel to use, in `provider/model` format\n\nPassing all of `--path`, `--description`, `--mode`, and `--permissions` runs the command non-interactively.\n\n---\n\n#### [list](#list)\n\nList all available agents.\n\nTerminal window\n\n```\nopencode agent list\n```\n\n---\n\n### [attach](#attach)\n\nAttach a terminal to an already running OpenCode backend server started via `serve` or `web` commands.\n\nTerminal window\n\n```\nopencode attach [url]\n```\n\nThis allows using the TUI with a remote OpenCode backend. For example:\n\nTerminal window\n\n```\n# Start the backend server for web/mobile accessopencode web --port 4096 --hostname 0.0.0.0\n# In another terminal, attach the TUI to the running backendopencode attach http://10.20.30.40:4096\n```\n\n#### [Flags](#flags-2)\n\nFlag\n\nShort\n\nDescription\n\n`--dir`\n\nWorking directory to start TUI in\n\n`--continue`\n\n`-c`\n\nContinue the last session\n\n`--session`\n\n`-s`\n\nSession ID to continue\n\n`--fork`\n\nFork the session when continuing (use with `--continue` or `--session`)\n\n`--password`\n\n`-p`\n\nBasic auth password (defaults to `OPENCODE_SERVER_PASSWORD`)\n\n`--username`\n\n`-u`\n\nBasic auth username (defaults to `OPENCODE_SERVER_USERNAME` or `opencode`)\n\n---\n\n### [auth](#auth)\n\nCommand to manage credentials and login for providers.\n\nTerminal window\n\n```\nopencode auth [command]\n```\n\n---\n\n#### [login](#login)\n\nOpenCode is powered by the provider list at [Models.dev](https://models.dev), so you can use `opencode auth login` to configure API keys for any provider you’d like to use. This is stored in `~/.local/share/opencode/auth.json`.\n\nTerminal window\n\n```\nopencode auth login\n```\n\nWhen OpenCode starts up it loads the providers from the credentials file. And if there are any keys defined in your environments or a `.env` file in your project.\n\n##### [Flags](#flags-3)\n\nFlag\n\nShort\n\nDescription\n\n`--provider`\n\n`-p`\n\nProvider ID or name to log in to\n\n`--method`\n\n`-m`\n\nLogin method label to use, skipping method selection\n\n---\n\n#### [list](#list-1)\n\nLists all the authenticated providers as stored in the credentials file.\n\nTerminal window\n\n```\nopencode auth list\n```\n\nOr the short version.\n\nTerminal window\n\n```\nopencode auth ls\n```\n\n---\n\n#### [logout](#logout)\n\nLogs you out of a provider by clearing it from the credentials file.\n\nTerminal window\n\n```\nopencode auth logout\n```\n\n---\n\n### [github](#github)\n\nManage the GitHub agent for repository automation.\n\nTerminal window\n\n```\nopencode github [command]\n```\n\n---\n\n#### [install](#install)\n\nInstall the GitHub agent in your repository.\n\nTerminal window\n\n```\nopencode github install\n```\n\nThis sets up the necessary GitHub Actions workflow and guides you through the configuration process. [Learn more](/docs/github).\n\n---\n\n#### [run](#run)\n\nRun the GitHub agent. This is typically used in GitHub Actions.\n\nTerminal window\n\n```\nopencode github run\n```\n\n##### [Flags](#flags-4)\n\nFlag\n\nDescription\n\n`--event`\n\nGitHub mock event to run the agent for\n\n`--token`\n\nGitHub personal access token\n\n---\n\n### [mcp](#mcp)\n\nManage Model Context Protocol servers.\n\nTerminal window\n\n```\nopencode mcp [command]\n```\n\n---\n\n#### [add](#add)\n\nAdd an MCP server to your configuration.\n\nTerminal window\n\n```\nopencode mcp add\n```\n\nThis command will guide you through adding either a local or remote MCP server.\n\n---\n\n#### [list](#list-2)\n\nList all configured MCP servers and their connection status.\n\nTerminal window\n\n```\nopencode mcp list\n```\n\nOr use the short version.\n\nTerminal window\n\n```\nopencode mcp ls\n```\n\n---\n\n#### [auth](#auth-1)\n\nAuthenticate with an OAuth-enabled MCP server.\n\nTerminal window\n\n```\nopencode mcp auth [name]\n```\n\nIf you don’t provide a server name, you’ll be prompted to select from available OAuth-capable servers.\n\nYou can also list OAuth-capable servers and their authentication status.\n\nTerminal window\n\n```\nopencode mcp auth list\n```\n\nOr use the short version.\n\nTerminal window\n\n```\nopencode mcp auth ls\n```\n\n---\n\n#### [logout](#logout-1)\n\nRemove OAuth credentials for an MCP server.\n\nTerminal window\n\n```\nopencode mcp logout [name]\n```\n\n---\n\n#### [debug](#debug)\n\nDebug OAuth connection issues for an MCP server.\n\nTerminal window\n\n```\nopencode mcp debug <name>\n```\n\n---\n\n### [models](#models)\n\nList all available models from configured providers.\n\nTerminal window\n\n```\nopencode models [provider]\n```\n\nThis command displays all models available across your configured providers in the format `provider/model`.\n\nThis is useful for figuring out the exact model name to use in [your config](/docs/config/).\n\nYou can optionally pass a provider ID to filter models by that provider.\n\nTerminal window\n\n```\nopencode models anthropic\n```\n\n#### [Flags](#flags-5)\n\nFlag\n\nDescription\n\n`--refresh`\n\nRefresh the models cache from models.dev\n\n`--verbose`\n\nUse more verbose model output (includes metadata like costs)\n\nUse the `--refresh` flag to update the cached model list. This is useful when new models have been added to a provider and you want to see them in OpenCode.\n\nTerminal window\n\n```\nopencode models --refresh\n```\n\n---\n\n### [run](#run-1)\n\nRun opencode in non-interactive mode by passing a prompt directly.\n\nTerminal window\n\n```\nopencode run [message..]\n```\n\nThis is useful for scripting, automation, or when you want a quick answer without launching the full TUI. For example.\n\nTerminal window\n\n```\nopencode run Explain the use of context in Go\n```\n\nYou can also attach to a running `opencode serve` instance to avoid MCP server cold boot times on every run:\n\nTerminal window\n\n```\n# Start a headless server in one terminalopencode serve\n# In another terminal, run commands that attach to itopencode run --attach http://localhost:4096 \"Explain async/await in JavaScript\"\n```\n\n#### [Flags](#flags-6)\n\nFlag\n\nShort\n\nDescription\n\n`--command`\n\nThe command to run, use message for args\n\n`--continue`\n\n`-c`\n\nContinue the last session\n\n`--session`\n\n`-s`\n\nSession ID to continue\n\n`--fork`\n\nFork the session when continuing (use with `--continue` or `--session`)\n\n`--share`\n\nShare the session\n\n`--model`\n\n`-m`\n\nModel to use in the form of provider/model\n\n`--agent`\n\nAgent to use\n\n`--file`\n\n`-f`\n\nFile(s) to attach to message\n\n`--format`\n\nFormat: default (formatted) or json (raw JSON events)\n\n`--title`\n\nTitle for the session (uses truncated prompt if no value provided)\n\n`--attach`\n\nAttach to a running opencode server (e.g., [http://localhost:4096](http://localhost:4096))\n\n`--password`\n\n`-p`\n\nBasic auth password (defaults to `OPENCODE_SERVER_PASSWORD`)\n\n`--username`\n\n`-u`\n\nBasic auth username (defaults to `OPENCODE_SERVER_USERNAME` or `opencode`)\n\n`--dir`\n\nDirectory to run in, or path on the remote server when attaching\n\n`--port`\n\nPort for the local server (defaults to random port)\n\n`--variant`\n\nModel variant (provider-specific reasoning effort)\n\n`--thinking`\n\nShow thinking blocks\n\n`--auto`\n\nAuto-approve permissions that are not explicitly denied\n\n---\n\n### [serve](#serve)\n\nStart a headless OpenCode server for API access. Check out the [server docs](/docs/server) for the full HTTP interface.\n\nTerminal window\n\n```\nopencode serve\n```\n\nThis starts an HTTP server that provides API access to opencode functionality without the TUI interface. Set `OPENCODE_SERVER_PASSWORD` to enable HTTP basic auth (username defaults to `opencode`).\n\n#### [Flags](#flags-7)\n\nFlag\n\nDescription\n\n`--port`\n\nPort to listen on\n\n`--hostname`\n\nHostname to listen on\n\n`--mdns`\n\nEnable mDNS discovery\n\n`--mdns-domain`\n\nCustom mDNS domain name\n\n`--cors`\n\nAdditional browser origin(s) to allow CORS\n\n---\n\n### [session](#session)\n\nManage OpenCode sessions.\n\nTerminal window\n\n```\nopencode session [command]\n```\n\n---\n\n#### [list](#list-3)\n\nList all OpenCode sessions.\n\nTerminal window\n\n```\nopencode session list\n```\n\n##### [Flags](#flags-8)\n\nFlag\n\nShort\n\nDescription\n\n`--max-count`\n\n`-n`\n\nLimit to N most recent sessions\n\n`--format`\n\nOutput format: table or json (table)\n\n---\n\n#### [delete](#delete)\n\nDelete an OpenCode session.\n\nTerminal window\n\n```\nopencode session delete <sessionID>\n```\n\n---\n\n### [stats](#stats)\n\nShow token usage and cost statistics for your OpenCode sessions.\n\nTerminal window\n\n```\nopencode stats\n```\n\n#### [Flags](#flags-9)\n\nFlag\n\nDescription\n\n`--days`\n\nShow stats for the last N days (all time)\n\n`--tools`\n\nNumber of tools to show (all)\n\n`--models`\n\nShow model usage breakdown (hidden by default). Pass a number to show top N\n\n`--project`\n\nFilter by project (all projects, empty string: current project)\n\n---\n\n### [export](#export)\n\nExport session data as JSON.\n\nTerminal window\n\n```\nopencode export [sessionID]\n```\n\nIf you don’t provide a session ID, you’ll be prompted to select from available sessions.\n\n#### [Flags](#flags-10)\n\nFlag\n\nDescription\n\n`--sanitize`\n\nRedact sensitive transcript/file data\n\n---\n\n### [import](#import)\n\nImport session data from a JSON file or OpenCode share URL.\n\nTerminal window\n\n```\nopencode import <file>\n```\n\nYou can import from a local file or an OpenCode share URL.\n\nTerminal window\n\n```\nopencode import session.jsonopencode import https://opncd.ai/s/abc123\n```\n\n---\n\n### [web](#web)\n\nStart a headless OpenCode server with a web interface.\n\nTerminal window\n\n```\nopencode web\n```\n\nThis starts an HTTP server and opens a web browser to access OpenCode through a web interface. Set `OPENCODE_SERVER_PASSWORD` to enable HTTP basic auth (username defaults to `opencode`).\n\n#### [Flags](#flags-11)\n\nFlag\n\nDescription\n\n`--port`\n\nPort to listen on\n\n`--hostname`\n\nHostname to listen on\n\n`--mdns`\n\nEnable mDNS discovery\n\n`--mdns-domain`\n\nCustom mDNS domain name\n\n`--cors`\n\nAdditional browser origin(s) to allow CORS\n\n---\n\n### [acp](#acp)\n\nStart an ACP (Agent Client Protocol) server.\n\nTerminal window\n\n```\nopencode acp\n```\n\nThis command starts an ACP server that communicates via stdin/stdout using nd-JSON.\n\n#### [Flags](#flags-12)\n\nFlag\n\nDescription\n\n`--cwd`\n\nWorking directory\n\n`--port`\n\nPort to listen on\n\n`--hostname`\n\nHostname to listen on\n\n`--mdns`\n\nEnable mDNS discovery\n\n`--mdns-domain`\n\nCustom mDNS domain name\n\n`--cors`\n\nAdditional browser origin(s) to allow CORS\n\n---\n\n### [plugin](#plugin)\n\nInstall a plugin and update your config.\n\nTerminal window\n\n```\nopencode plugin <module>\n```\n\nOr use the alias.\n\nTerminal window\n\n```\nopencode plug <module>\n```\n\n#### [Flags](#flags-13)\n\nFlag\n\nShort\n\nDescription\n\n`--global`\n\n`-g`\n\nInstall in global config\n\n`--force`\n\n`-f`\n\nReplace existing plugin version\n\n---\n\n### [pr](#pr)\n\nFetch and checkout a GitHub PR branch, then run OpenCode.\n\nTerminal window\n\n```\nopencode pr <number>\n```\n\n---\n\n### [db](#db)\n\nDatabase tools.\n\nTerminal window\n\n```\nopencode db [query]\n```\n\n#### [Flags](#flags-14)\n\nFlag\n\nDescription\n\n`--format`\n\nOutput format: `json` or `tsv`\n\n---\n\n#### [path](#path)\n\nPrint the database path.\n\nTerminal window\n\n```\nopencode db path\n```\n\n---\n\n### [debug](#debug-1)\n\nDebugging and troubleshooting tools.\n\nTerminal window\n\n```\nopencode debug [command]\n```\n\n---\n\n### [uninstall](#uninstall)\n\nUninstall OpenCode and remove all related files.\n\nTerminal window\n\n```\nopencode uninstall\n```\n\n#### [Flags](#flags-15)\n\nFlag\n\nShort\n\nDescription\n\n`--keep-config`\n\n`-c`\n\nKeep configuration files\n\n`--keep-data`\n\n`-d`\n\nKeep session data and snapshots\n\n`--dry-run`\n\nShow what would be removed without removing\n\n`--force`\n\n`-f`\n\nSkip confirmation prompts\n\n---\n\n### [upgrade](#upgrade)\n\nUpdates opencode to the latest version or a specific version.\n\nTerminal window\n\n```\nopencode upgrade [target]\n```\n\nTo upgrade to the latest version.\n\nTerminal window\n\n```\nopencode upgrade\n```\n\nTo upgrade to a specific version.\n\nTerminal window\n\n```\nopencode upgrade v0.1.48\n```\n\n#### [Flags](#flags-16)\n\nFlag\n\nShort\n\nDescription\n\n`--method`\n\n`-m`\n\nThe installation method that was used; curl, npm, pnpm, bun, brew\n\n---\n\n## [Global Flags](#global-flags)\n\nThe opencode CLI takes the following global flags.\n\nFlag\n\nShort\n\nDescription\n\n`--help`\n\n`-h`\n\nDisplay help\n\n`--version`\n\n`-v`\n\nPrint version number\n\n`--print-logs`\n\nPrint logs to stderr\n\n`--log-level`\n\nLog level (DEBUG, INFO, WARN, ERROR)\n\n`--pure`\n\nRun without external plugins\n\n---\n\n## [Environment variables](#environment-variables)\n\nOpenCode can be configured using environment variables.\n\nVariable\n\nType\n\nDescription\n\n`OPENCODE_AUTO_SHARE`\n\nboolean\n\nAutomatically share sessions\n\n`OPENCODE_GIT_BASH_PATH`\n\nstring\n\nPath to Git Bash executable on Windows\n\n`OPENCODE_CONFIG`\n\nstring\n\nPath to config file\n\n`OPENCODE_TUI_CONFIG`\n\nstring\n\nPath to TUI config file\n\n`OPENCODE_CONFIG_DIR`\n\nstring\n\nPath to config directory\n\n`OPENCODE_CONFIG_CONTENT`\n\nstring\n\nInline json config content\n\n`OPENCODE_DISABLE_AUTOUPDATE`\n\nboolean\n\nDisable automatic update checks\n\n`OPENCODE_DISABLE_PRUNE`\n\nboolean\n\nDisable pruning of old data\n\n`OPENCODE_DISABLE_TERMINAL_TITLE`\n\nboolean\n\nDisable automatic terminal title updates\n\n`OPENCODE_PERMISSION`\n\nstring\n\nInlined json permissions config\n\n`OPENCODE_DISABLE_DEFAULT_PLUGINS`\n\nboolean\n\nDisable default plugins\n\n`OPENCODE_DISABLE_LSP_DOWNLOAD`\n\nboolean\n\nDisable automatic LSP server downloads\n\n`OPENCODE_ENABLE_EXPERIMENTAL_MODELS`\n\nboolean\n\nEnable experimental models\n\n`OPENCODE_DISABLE_AUTOCOMPACT`\n\nboolean\n\nDisable automatic context compaction\n\n`OPENCODE_DISABLE_CLAUDE_CODE`\n\nboolean\n\nDisable reading from `.claude` (prompt + skills)\n\n`OPENCODE_DISABLE_CLAUDE_CODE_PROMPT`\n\nboolean\n\nDisable reading `~/.claude/CLAUDE.md`\n\n`OPENCODE_DISABLE_CLAUDE_CODE_SKILLS`\n\nboolean\n\nDisable loading `.claude/skills`\n\n`OPENCODE_DISABLE_MODELS_FETCH`\n\nboolean\n\nDisable fetching models from remote sources\n\n`OPENCODE_DISABLE_MOUSE`\n\nboolean\n\nDisable mouse capture in the TUI\n\n`OPENCODE_FAKE_VCS`\n\nstring\n\nFake VCS provider for testing purposes\n\n`OPENCODE_CLIENT`\n\nstring\n\nClient identifier (defaults to `cli`)\n\n`OPENCODE_ENABLE_EXA`\n\nboolean\n\nEnable Exa web search tools\n\n`OPENCODE_SERVER_PASSWORD`\n\nstring\n\nEnable basic auth for `serve`/`web`\n\n`OPENCODE_SERVER_USERNAME`\n\nstring\n\nOverride basic auth username (default `opencode`)\n\n`OPENCODE_MODELS_URL`\n\nstring\n\nCustom URL for fetching models configuration\n\n---\n\n### [Experimental](#experimental)\n\nThese environment variables enable experimental features that may change or be removed.\n\nVariable\n\nType\n\nDescription\n\n`OPENCODE_EXPERIMENTAL`\n\nboolean\n\nEnable the experimental umbrella flag\n\n`OPENCODE_EXPERIMENTAL_ICON_DISCOVERY`\n\nboolean\n\nEnable icon discovery\n\n`OPENCODE_EXPERIMENTAL_DISABLE_COPY_ON_SELECT`\n\nboolean\n\nDisable copy on select in TUI\n\n`OPENCODE_EXPERIMENTAL_BASH_DEFAULT_TIMEOUT_MS`\n\nnumber\n\nDefault timeout for bash commands in ms\n\n`OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX`\n\nnumber\n\nMax output tokens for LLM responses\n\n`OPENCODE_EXPERIMENTAL_FILEWATCHER`\n\nboolean\n\nEnable file watcher for entire dir\n\n`OPENCODE_EXPERIMENTAL_OXFMT`\n\nboolean\n\nEnable oxfmt formatter\n\n`OPENCODE_EXPERIMENTAL_LSP_TOOL`\n\nboolean\n\nEnable experimental LSP tool\n\n`OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER`\n\nboolean\n\nDisable file watcher\n\n`OPENCODE_EXPERIMENTAL_EXA`\n\nboolean\n\nEnable experimental Exa features\n\n`OPENCODE_EXPERIMENTAL_LSP_TY`\n\nboolean\n\nEnable TY LSP for python files\n\n`OPENCODE_EXPERIMENTAL_PLAN_MODE`\n\nboolean\n\nEnable plan mode\n\n`OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS`\n\nboolean\n\nEnable background subagent tasks\n\n`OPENCODE_EXPERIMENTAL_EVENT_SYSTEM`\n\nboolean\n\nEnable experimental event system\n\n`OPENCODE_EXPERIMENTAL_NATIVE_LLM`\n\nboolean\n\nEnable native LLM request path\n\n`OPENCODE_EXPERIMENTAL_PARALLEL`\n\nboolean\n\nEnable parallel web search execution\n\n`OPENCODE_EXPERIMENTAL_SCOUT`\n\nboolean\n\nEnable Scout subagent\n\n`OPENCODE_EXPERIMENTAL_WORKSPACES`\n\nboolean\n\nEnable workspace support\n\n[Edit page](https://github.com/anomalyco/opencode/edit/dev/packages/web/src/content/docs/cli.mdx)[Found a bug? Open an issue](https://github.com/anomalyco/opencode/issues/new)[Join our Discord community](https://opencode.ai/discord) Select language EnglishالعربيةBosanskiDanskDeutschEspañolFrançaisItaliano日本語한국어Norsk BokmålPolskiPortuguês (Brasil)РусскийไทยTürkçe简体中文繁體中文 \n\n© [Anomaly](https://anoma.ly)\n\nLast updated: Jul 7, 2026",
+            "metadata": {
+              "truncated": false
+            },
+            "title": "https://opencode.ai/docs/cli/ (text/html)",
+            "time": {
+              "start": 1783452555687,
+              "end": 1783452556139
+            }
+          },
+          "id": "prt_f3e0e5869001GMy5aPvmeYiaVf",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0e50d9001cHaRUBgxLS3AEX"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 17224,
+            "input": 3,
+            "output": 64,
+            "reasoning": 0,
+            "cache": {
+              "write": 187,
+              "read": 16970
+            }
+          },
+          "cost": 0.00676125,
+          "id": "prt_f3e0e5b8b001zHP0N3sSeg3PuX",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0e50d9001cHaRUBgxLS3AEX"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e0e50cd001gPb4uwcjpo4g8t",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.03287385,
+        "tokens": {
+          "total": 23828,
+          "input": 1,
+          "output": 241,
+          "reasoning": 0,
+          "cache": {
+            "write": 6429,
+            "read": 17157
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452556195,
+          "completed": 1783452562922
+        },
+        "finish": "stop",
+        "id": "msg_f3e0e5ba30018YOGyt0JnjyFCl",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e0e626a001JM0472eVVQZjLv",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0e5ba30018YOGyt0JnjyFCl"
+        },
+        {
+          "type": "text",
+          "text": "`opencode --session <id>` opens the TUI and resumes a specific session. The `--session` flag (short: `-s`) is used to continue from a given session ID.\n\nSo this command:\n\n```\nopencode --session ses_0c1f33bbaffez6PpmUxi1JhEiR\n```\n\n...opens the TUI and resumes the session `ses_0c1f33bbaffez6PpmUxi1JhEiR`.\n\n**Equivalent alternatives:**\n\n```bash\n# Short flag\nopencode -s ses_0c1f33bbaffez6PpmUxi1JhEiR\n\n# Using run (non-interactive, continues session with a prompt)\nopencode run --session ses_0c1f33bbaffez6PpmUxi1JhEiR \"your message\"\n\n# Continue last session (without specifying ID)\nopencode --continue\nopencode -c\n```\n\n**To list all session IDs:**\n\n```bash\nopencode session list\n```",
+          "time": {
+            "start": 1783452557938,
+            "end": 1783452562851
+          },
+          "id": "prt_f3e0e6272001uwKQy6UJhUmHRB",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0e5ba30018YOGyt0JnjyFCl"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 23828,
+            "input": 1,
+            "output": 241,
+            "reasoning": 0,
+            "cache": {
+              "write": 6429,
+              "read": 17157
+            }
+          },
+          "cost": 0.03287385,
+          "id": "prt_f3e0e75d7001I0V6THGHskSFzc",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e0e5ba30018YOGyt0JnjyFCl"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1783452842797
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "anthropic",
+          "modelID": "claude-sonnet-4-6"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_f3e12bb2d001sjbOo4klio99E0",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "supabase/migrations/001_rastreio.sql Você me sugeriu criar essas tabelas no supabase. \nEstou pensando em utilizar uma abordagem que o veículo pode ser utilizado por mais de um motorista. \nEsse projeto irá precisar registrar quantas vezes o veículo entrou na base(lugar) para pegar o produto(água).\nPara isso, você nem sempre precisa guardar cada ponto de GPS.\n\nUma estratégia mais eficiente é:\n\nAtualizar a posição atual (localizacoes).\nDetectar quando o veículo entra na geocerca da base.\nRegistrar apenas o evento.\n\nPor exemplo:\n\neventos_base\nveículo\tentrada\tsaída\tduração\nCaminhão 01\t08:10\t08:28\t18 min\nCaminhão 01\t13:02\t13:19\t17 min\nCaminhão 02\t09:40\t09:55\t15 min\n\nAssim você consegue responder perguntas como:\n\nQuantas viagens hoje?\nQuantas viagens por motorista?\nQuanto tempo ficou carregando?\n\nSem armazenar milhões de pontos. \nPode me ajudar?",
+          "id": "prt_f3e12bb2d002BKTDPTgaG3mX6J",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12bb2d001sjbOo4klio99E0"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e12bb2d001sjbOo4klio99E0",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.01038105,
+        "tokens": {
+          "total": 24216,
+          "input": 3,
+          "output": 84,
+          "reasoning": 0,
+          "cache": {
+            "write": 543,
+            "read": 23586
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452842808,
+          "completed": 1783452845782
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e12bb38001UAtMYu0IvzJCD7",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e12c383001pL5THJ9WWcV427",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12bb38001UAtMYu0IvzJCD7"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "toolu_vrtx_01NhrsEWPaSj3i9kAM7xiC3u",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/001_rastreio.sql"
+            },
+            "output": "<path>/home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/001_rastreio.sql</path>\n<type>file</type>\n<content>\n1: -- 001_rastreio.sql\n2: -- Execute no SQL Editor do Supabase Dashboard\n3: \n4: -- 1. Tabela de motoristas vinculada ao auth.users\n5: CREATE TABLE IF NOT EXISTS motoristas (\n6:   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n7:   user_id UUID REFERENCES auth.users(id) UNIQUE,\n8:   nome TEXT NOT NULL,\n9:   iniciais TEXT NOT NULL,\n10:   cor TEXT NOT NULL DEFAULT '#3b82f6',\n11:   ativo BOOLEAN DEFAULT false,\n12:   created_at TIMESTAMPTZ DEFAULT now()\n13: );\n14: \n15: -- 2. Tabela de localizacoes em tempo real\n16: CREATE TABLE IF NOT EXISTS localizacoes (\n17:   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n18:   motorista_id UUID REFERENCES motoristas(id) NOT NULL,\n19:   latitude DOUBLE PRECISION NOT NULL,\n20:   longitude DOUBLE PRECISION NOT NULL,\n21:   precisao DOUBLE PRECISION,\n22:   updated_at TIMESTAMPTZ DEFAULT now()\n23: );\n24: \n25: -- 3. Índices para performance\n26: CREATE INDEX IF NOT EXISTS idx_localizacoes_motorista ON localizacoes(motorista_id);\n27: CREATE INDEX IF NOT EXISTS idx_localizacoes_updated ON localizacoes(updated_at DESC);\n28: \n29: -- 4. Habilitar Realtime na tabela localizacoes\n30: ALTER PUBLICATION supabase_realtime ADD TABLE localizacoes;\n31: \n32: -- 5. Função para upsert de localizacao (sempre uma por motorista)\n33: CREATE OR REPLACE FUNCTION upsert_localizacao(\n34:   p_motorista_id UUID,\n35:   p_latitude DOUBLE PRECISION,\n36:   p_longitude DOUBLE PRECISION,\n37:   p_precisao DOUBLE PRECISION DEFAULT NULL\n38: ) RETURNS void AS $$\n39: BEGIN\n40:   INSERT INTO localizacoes (motorista_id, latitude, longitude, precisao, updated_at)\n41:   VALUES (p_motorista_id, p_latitude, p_longitude, p_precisao, now())\n42:   ON CONFLICT (motorista_id)\n43:   DO UPDATE SET\n44:     latitude = EXCLUDED.latitude,\n45:     longitude = EXCLUDED.longitude,\n46:     precisao = EXCLUDED.precisao,\n47:     updated_at = EXCLUDED.updated_at;\n48: END;\n49: $$ LANGUAGE plpgsql;\n50: \n51: -- 6. Unique constraint para upsert funcionar\n52: ALTER TABLE localizacoes ADD CONSTRAINT localizacoes_motorista_unique UNIQUE (motorista_id);\n\n(End of file - total 52 lines)\n</content>",
+            "metadata": {
+              "preview": "-- 001_rastreio.sql\n-- Execute no SQL Editor do Supabase Dashboard\n\n-- 1. Tabela de motoristas vinculada ao auth.users\nCREATE TABLE IF NOT EXISTS motoristas (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  user_id UUID REFERENCES auth.users(id) UNIQUE,\n  nome TEXT NOT NULL,\n  iniciais TEXT NOT NULL,\n  cor TEXT NOT NULL DEFAULT '#3b82f6',\n  ativo BOOLEAN DEFAULT false,\n  created_at TIMESTAMPTZ DEFAULT now()\n);\n\n-- 2. Tabela de localizacoes em tempo real\nCREATE TABLE IF NOT EXISTS localizacoes (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  motorista_id UUID REFERENCES motoristas(id) NOT NULL,\n  latitude DOUBLE PRECISION NOT NULL,\n  longitude DOUBLE PRECISION NOT NULL,",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "/home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/001_rastreio.sql",
+                "text": "-- 001_rastreio.sql\n-- Execute no SQL Editor do Supabase Dashboard\n\n-- 1. Tabela de motoristas vinculada ao auth.users\nCREATE TABLE IF NOT EXISTS motoristas (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  user_id UUID REFERENCES auth.users(id) UNIQUE,\n  nome TEXT NOT NULL,\n  iniciais TEXT NOT NULL,\n  cor TEXT NOT NULL DEFAULT '#3b82f6',\n  ativo BOOLEAN DEFAULT false,\n  created_at TIMESTAMPTZ DEFAULT now()\n);\n\n-- 2. Tabela de localizacoes em tempo real\nCREATE TABLE IF NOT EXISTS localizacoes (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  motorista_id UUID REFERENCES motoristas(id) NOT NULL,\n  latitude DOUBLE PRECISION NOT NULL,\n  longitude DOUBLE PRECISION NOT NULL,\n  precisao DOUBLE PRECISION,\n  updated_at TIMESTAMPTZ DEFAULT now()\n);\n\n-- 3. Índices para performance\nCREATE INDEX IF NOT EXISTS idx_localizacoes_motorista ON localizacoes(motorista_id);\nCREATE INDEX IF NOT EXISTS idx_localizacoes_updated ON localizacoes(updated_at DESC);\n\n-- 4. Habilitar Realtime na tabela localizacoes\nALTER PUBLICATION supabase_realtime ADD TABLE localizacoes;\n\n-- 5. Função para upsert de localizacao (sempre uma por motorista)\nCREATE OR REPLACE FUNCTION upsert_localizacao(\n  p_motorista_id UUID,\n  p_latitude DOUBLE PRECISION,\n  p_longitude DOUBLE PRECISION,\n  p_precisao DOUBLE PRECISION DEFAULT NULL\n) RETURNS void AS $$\nBEGIN\n  INSERT INTO localizacoes (motorista_id, latitude, longitude, precisao, updated_at)\n  VALUES (p_motorista_id, p_latitude, p_longitude, p_precisao, now())\n  ON CONFLICT (motorista_id)\n  DO UPDATE SET\n    latitude = EXCLUDED.latitude,\n    longitude = EXCLUDED.longitude,\n    precisao = EXCLUDED.precisao,\n    updated_at = EXCLUDED.updated_at;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- 6. Unique constraint para upsert funcionar\nALTER TABLE localizacoes ADD CONSTRAINT localizacoes_motorista_unique UNIQUE (motorista_id);",
+                "lineStart": 1,
+                "lineEnd": 52,
+                "totalLines": 52,
+                "truncated": false
+              }
+            },
+            "title": "supabase/migrations/001_rastreio.sql",
+            "time": {
+              "start": 1783452845707,
+              "end": 1783452845727
+            }
+          },
+          "id": "prt_f3e12c38c0013XQjVmbXYQ8s9J",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12bb38001UAtMYu0IvzJCD7"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 24216,
+            "input": 3,
+            "output": 84,
+            "reasoning": 0,
+            "cache": {
+              "write": 543,
+              "read": 23586
+            }
+          },
+          "cost": 0.01038105,
+          "id": "prt_f3e12c6bd001Iy4yohVy4E08Ci",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12bb38001UAtMYu0IvzJCD7"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e12bb2d001sjbOo4klio99E0",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.01398045,
+        "tokens": {
+          "total": 25222,
+          "input": 1,
+          "output": 235,
+          "reasoning": 0,
+          "cache": {
+            "write": 857,
+            "read": 24129
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452845801,
+          "completed": 1783452851153
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e12c6e9001bCPo6bkbbeJgLD",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e12cd78001419poK0HWw6uzw",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12c6e9001bCPo6bkbbeJgLD"
+        },
+        {
+          "type": "text",
+          "text": "Vejo o contexto. A migration atual tem `motoristas` ligado a `auth.users` 1:1, mas você quer permitir que um veículo tenha múltiplos motoristas. Vou propor uma nova migration que:\n\n1. Adiciona tabela `veiculos`\n2. Desacopla `localizacoes` para referenciar `veiculo` (posição atual)\n3. Adiciona tabela `eventos_base` para registrar entrada/saída\n4. Mantém compatibilidade com o que já existe",
+          "time": {
+            "start": 1783452847488,
+            "end": 1783452850382
+          },
+          "id": "prt_f3e12cd7f001rn3JMXSy18Oelk",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12c6e9001bCPo6bkbbeJgLD"
+        },
+        {
+          "type": "tool",
+          "tool": "todowrite",
+          "callID": "toolu_vrtx_01VHLLGH7xLTFZUzhuN2AJ5h",
+          "state": {
+            "status": "completed",
+            "input": {
+              "todos": [
+                {
+                  "content": "Criar migration 002 com tabela veiculos, ajuste em localizacoes e tabela eventos_base",
+                  "status": "in_progress",
+                  "priority": "high"
+                }
+              ]
+            },
+            "output": "[\n  {\n    \"content\": \"Criar migration 002 com tabela veiculos, ajuste em localizacoes e tabela eventos_base\",\n    \"status\": \"in_progress\",\n    \"priority\": \"high\"\n  }\n]",
+            "metadata": {
+              "todos": [
+                {
+                  "content": "Criar migration 002 com tabela veiculos, ajuste em localizacoes e tabela eventos_base",
+                  "status": "in_progress",
+                  "priority": "high"
+                }
+              ],
+              "truncated": false
+            },
+            "title": "1 todos",
+            "time": {
+              "start": 1783452851100,
+              "end": 1783452851104
+            }
+          },
+          "id": "prt_f3e12d8d5001rd5uzhKarsmONn",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12c6e9001bCPo6bkbbeJgLD"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 25222,
+            "input": 1,
+            "output": 235,
+            "reasoning": 0,
+            "cache": {
+              "write": 857,
+              "read": 24129
+            }
+          },
+          "cost": 0.01398045,
+          "id": "prt_f3e12dbbc001EMNeFKxW9tiQDh",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12c6e9001bCPo6bkbbeJgLD"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e12bb2d001sjbOo4klio99E0",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.00977505,
+        "tokens": {
+          "total": 25366,
+          "input": 1,
+          "output": 76,
+          "reasoning": 0,
+          "cache": {
+            "write": 303,
+            "read": 24986
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452851157,
+          "completed": 1783452854946
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e12dbd5001cWNwpCEJSIXZ62",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e12e7410013tYsxwVghA7zSH",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12dbd5001cWNwpCEJSIXZ62"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "toolu_vrtx_01HBfPkTPbzhNxGT2ittmCKx",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "ls /home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/"
+            },
+            "output": "001_rastreio.sql\n",
+            "metadata": {
+              "output": "001_rastreio.sql\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "ls /home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/",
+            "time": {
+              "start": 1783452854864,
+              "end": 1783452854875
+            }
+          },
+          "id": "prt_f3e12e74b001xX9SkwEutVc2zF",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12dbd5001cWNwpCEJSIXZ62"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 25366,
+            "input": 1,
+            "output": 76,
+            "reasoning": 0,
+            "cache": {
+              "write": 303,
+              "read": 24986
+            }
+          },
+          "cost": 0.00977505,
+          "id": "prt_f3e12ea84001PvA7hMRlORZToT",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12dbd5001cWNwpCEJSIXZ62"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e12bb2d001sjbOo4klio99E0",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.0386397,
+        "tokens": {
+          "total": 27432,
+          "input": 1,
+          "output": 2046,
+          "reasoning": 0,
+          "cache": {
+            "write": 96,
+            "read": 25289
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452854951,
+          "completed": 1783452878132
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e12eaa7001Ufq6Q84L4Z4oKk",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e12f243001bt1i2kxwNv7yCu",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12eaa7001Ufq6Q84L4Z4oKk"
+        },
+        {
+          "type": "tool",
+          "tool": "write",
+          "callID": "toolu_vrtx_01V7wLox3pv9u723vqhCij4v",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/002_veiculos_e_eventos.sql",
+              "content": "-- 002_veiculos_e_eventos.sql\n-- Execute no SQL Editor do Supabase Dashboard após 001_rastreio.sql\n\n-- 1. Tabela de veículos\nCREATE TABLE IF NOT EXISTS veiculos (\n  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  placa       TEXT NOT NULL UNIQUE,\n  nome        TEXT NOT NULL,\n  modelo      TEXT,\n  ativo       BOOLEAN DEFAULT true,\n  created_at  TIMESTAMPTZ DEFAULT now()\n);\n\n-- 2. Tabela de vínculos motorista <-> veículo (N:N com período)\n--    Um motorista pode usar vários veículos ao longo do tempo,\n--    e um veículo pode ser usado por vários motoristas.\nCREATE TABLE IF NOT EXISTS motorista_veiculo (\n  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  motorista_id UUID NOT NULL REFERENCES motoristas(id) ON DELETE CASCADE,\n  veiculo_id   UUID NOT NULL REFERENCES veiculos(id) ON DELETE CASCADE,\n  inicio       TIMESTAMPTZ NOT NULL DEFAULT now(),\n  fim          TIMESTAMPTZ,                        -- NULL = vínculo ativo\n  created_at   TIMESTAMPTZ DEFAULT now()\n);\n\nCREATE INDEX IF NOT EXISTS idx_motorista_veiculo_motorista ON motorista_veiculo(motorista_id);\nCREATE INDEX IF NOT EXISTS idx_motorista_veiculo_veiculo   ON motorista_veiculo(veiculo_id);\n\n-- 3. Ajuste em localizacoes: adiciona referência ao veículo\n--    A posição atual é do veículo, e sabemos qual motorista estava\n--    conduzindo pelo vínculo ativo em motorista_veiculo.\nALTER TABLE localizacoes\n  ADD COLUMN IF NOT EXISTS veiculo_id UUID REFERENCES veiculos(id);\n\n-- Unique constraint passa a ser por veículo (1 linha por veículo)\n-- Remove a constraint antiga baseada em motorista_id, se existir\nDO $$\nBEGIN\n  IF EXISTS (\n    SELECT 1 FROM pg_constraint\n    WHERE conname = 'localizacoes_motorista_unique'\n  ) THEN\n    ALTER TABLE localizacoes DROP CONSTRAINT localizacoes_motorista_unique;\n  END IF;\nEND$$;\n\nALTER TABLE localizacoes\n  ADD CONSTRAINT localizacoes_veiculo_unique UNIQUE (veiculo_id);\n\n-- 4. Tabela de bases (geocercas)\n--    Cada base é um ponto central + raio em metros.\nCREATE TABLE IF NOT EXISTS bases (\n  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  nome        TEXT NOT NULL,\n  latitude    DOUBLE PRECISION NOT NULL,\n  longitude   DOUBLE PRECISION NOT NULL,\n  raio_metros INTEGER NOT NULL DEFAULT 100,\n  ativa       BOOLEAN DEFAULT true,\n  created_at  TIMESTAMPTZ DEFAULT now()\n);\n\n-- 5. Tabela de eventos de entrada/saída na base\nCREATE TABLE IF NOT EXISTS eventos_base (\n  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  veiculo_id   UUID NOT NULL REFERENCES veiculos(id) ON DELETE CASCADE,\n  motorista_id UUID REFERENCES motoristas(id),      -- motorista ativo no momento\n  base_id      UUID NOT NULL REFERENCES bases(id)   ON DELETE CASCADE,\n  entrada_at   TIMESTAMPTZ NOT NULL DEFAULT now(),\n  saida_at     TIMESTAMPTZ,                         -- NULL = ainda dentro da base\n  duracao_min  INTEGER GENERATED ALWAYS AS (\n                 EXTRACT(EPOCH FROM (saida_at - entrada_at)) / 60\n               )::INTEGER STORED,\n  created_at   TIMESTAMPTZ DEFAULT now()\n);\n\nCREATE INDEX IF NOT EXISTS idx_eventos_base_veiculo   ON eventos_base(veiculo_id);\nCREATE INDEX IF NOT EXISTS idx_eventos_base_motorista ON eventos_base(motorista_id);\nCREATE INDEX IF NOT EXISTS idx_eventos_base_base      ON eventos_base(base_id);\nCREATE INDEX IF NOT EXISTS idx_eventos_base_entrada   ON eventos_base(entrada_at DESC);\n\n-- 6. Habilitar Realtime em eventos_base\nALTER PUBLICATION supabase_realtime ADD TABLE eventos_base;\n\n-- 7. Atualiza a função upsert_localizacao para aceitar veiculo_id\nCREATE OR REPLACE FUNCTION upsert_localizacao(\n  p_veiculo_id  UUID,\n  p_latitude    DOUBLE PRECISION,\n  p_longitude   DOUBLE PRECISION,\n  p_precisao    DOUBLE PRECISION DEFAULT NULL,\n  p_motorista_id UUID DEFAULT NULL   -- opcional, para compatibilidade\n) RETURNS void AS $$\nBEGIN\n  INSERT INTO localizacoes (veiculo_id, motorista_id, latitude, longitude, precisao, updated_at)\n  VALUES (p_veiculo_id, p_motorista_id, p_latitude, p_longitude, p_precisao, now())\n  ON CONFLICT (veiculo_id)\n  DO UPDATE SET\n    motorista_id = EXCLUDED.motorista_id,\n    latitude     = EXCLUDED.latitude,\n    longitude    = EXCLUDED.longitude,\n    precisao     = EXCLUDED.precisao,\n    updated_at   = EXCLUDED.updated_at;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- 8. Função auxiliar: registrar entrada na base\nCREATE OR REPLACE FUNCTION registrar_entrada_base(\n  p_veiculo_id   UUID,\n  p_base_id      UUID,\n  p_motorista_id UUID DEFAULT NULL\n) RETURNS UUID AS $$\nDECLARE\n  v_evento_id UUID;\nBEGIN\n  -- Evita duplicatas: só registra se não houver entrada aberta para este veículo+base\n  IF EXISTS (\n    SELECT 1 FROM eventos_base\n    WHERE veiculo_id = p_veiculo_id\n      AND base_id    = p_base_id\n      AND saida_at IS NULL\n  ) THEN\n    RETURN NULL;\n  END IF;\n\n  INSERT INTO eventos_base (veiculo_id, motorista_id, base_id, entrada_at)\n  VALUES (p_veiculo_id, p_motorista_id, p_base_id, now())\n  RETURNING id INTO v_evento_id;\n\n  RETURN v_evento_id;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- 9. Função auxiliar: registrar saída da base\nCREATE OR REPLACE FUNCTION registrar_saida_base(\n  p_veiculo_id UUID,\n  p_base_id    UUID\n) RETURNS void AS $$\nBEGIN\n  UPDATE eventos_base\n  SET saida_at = now()\n  WHERE veiculo_id = p_veiculo_id\n    AND base_id    = p_base_id\n    AND saida_at IS NULL;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- 10. View para relatório de viagens do dia\nCREATE OR REPLACE VIEW viagens_hoje AS\nSELECT\n  v.nome                                    AS veiculo,\n  v.placa,\n  m.nome                                    AS motorista,\n  b.nome                                    AS base,\n  e.entrada_at,\n  e.saida_at,\n  e.duracao_min,\n  DATE(e.entrada_at AT TIME ZONE 'America/Sao_Paulo') AS data\nFROM eventos_base e\nJOIN veiculos   v ON v.id = e.veiculo_id\nJOIN bases      b ON b.id = e.base_id\nLEFT JOIN motoristas m ON m.id = e.motorista_id\nWHERE DATE(e.entrada_at AT TIME ZONE 'America/Sao_Paulo')\n    = CURRENT_DATE AT TIME ZONE 'America/Sao_Paulo';\n"
+            },
+            "output": "Wrote file successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "filepath": "/home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/002_veiculos_e_eventos.sql",
+              "exists": false,
+              "truncated": false
+            },
+            "title": "supabase/migrations/002_veiculos_e_eventos.sql",
+            "time": {
+              "start": 1783452878040,
+              "end": 1783452878077
+            }
+          },
+          "id": "prt_f3e12f24c001YTrfrE47I311VK",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12eaa7001Ufq6Q84L4Z4oKk"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 27432,
+            "input": 1,
+            "output": 2046,
+            "reasoning": 0,
+            "cache": {
+              "write": 96,
+              "read": 25289
+            }
+          },
+          "cost": 0.0386397,
+          "id": "prt_f3e134512001OjYObXHtbhggGV",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e12eaa7001Ufq6Q84L4Z4oKk"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e12bb2d001sjbOo4klio99E0",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.016791,
+        "tokens": {
+          "total": 27544,
+          "input": 1,
+          "output": 96,
+          "reasoning": 0,
+          "cache": {
+            "write": 2062,
+            "read": 25385
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452878135,
+          "completed": 1783452881327
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e134537001MZkrlx7II2pkyE",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e134d0d001UpsXKLiUBNPeBD",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e134537001MZkrlx7II2pkyE"
+        },
+        {
+          "type": "tool",
+          "tool": "todowrite",
+          "callID": "toolu_vrtx_01AUHmZkVuXgppQ3NNDu7fku",
+          "state": {
+            "status": "completed",
+            "input": {
+              "todos": [
+                {
+                  "content": "Criar migration 002 com tabela veiculos, ajuste em localizacoes e tabela eventos_base",
+                  "status": "completed",
+                  "priority": "high"
+                }
+              ]
+            },
+            "output": "[\n  {\n    \"content\": \"Criar migration 002 com tabela veiculos, ajuste em localizacoes e tabela eventos_base\",\n    \"status\": \"completed\",\n    \"priority\": \"high\"\n  }\n]",
+            "metadata": {
+              "todos": [
+                {
+                  "content": "Criar migration 002 com tabela veiculos, ajuste em localizacoes e tabela eventos_base",
+                  "status": "completed",
+                  "priority": "high"
+                }
+              ],
+              "truncated": false
+            },
+            "title": "0 todos",
+            "time": {
+              "start": 1783452881273,
+              "end": 1783452881278
+            }
+          },
+          "id": "prt_f3e134d12001JAm2n6iwmQBirl",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e134537001MZkrlx7II2pkyE"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 27544,
+            "input": 1,
+            "output": 96,
+            "reasoning": 0,
+            "cache": {
+              "write": 2062,
+              "read": 25385
+            }
+          },
+          "cost": 0.016791,
+          "id": "prt_f3e135193001Zo84JpxHbUrco6",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e134537001MZkrlx7II2pkyE"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e12bb2d001sjbOo4klio99E0",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.01578585,
+        "tokens": {
+          "total": 28075,
+          "input": 1,
+          "output": 462,
+          "reasoning": 0,
+          "cache": {
+            "write": 165,
+            "read": 27447
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783452881330,
+          "completed": 1783452890804
+        },
+        "finish": "stop",
+        "id": "msg_f3e1351b2001f1F5rPYK0I64SV",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e13593d001gMosRYJ9CO6DIo",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1351b2001f1F5rPYK0I64SV"
+        },
+        {
+          "type": "text",
+          "text": "Arquivo criado: `supabase/migrations/002_veiculos_e_eventos.sql`\n\n---\n\n**O que foi criado:**\n\n**Novas tabelas:**\n\n| Tabela | Função |\n|---|---|\n| `veiculos` | Cadastro do veículo (placa, nome, modelo) |\n| `motorista_veiculo` | Vínculo N:N com período (início/fim), permite histórico |\n| `bases` | Geocercas (lat, lon, raio em metros) |\n| `eventos_base` | Entrada/saída com duração calculada automaticamente |\n\n**Alterações em `localizacoes`:**\n- Adicionada coluna `veiculo_id` — a posição agora é do veículo, não do motorista\n- Unique constraint migrou de `motorista_id` para `veiculo_id`\n\n**Funções auxiliares:**\n\n```sql\n-- Atualiza posição do veículo\nupsert_localizacao(veiculo_id, lat, lon, precisao, motorista_id)\n\n-- Detectou entrada na geocerca → chama isso\nregistrar_entrada_base(veiculo_id, base_id, motorista_id)\n\n-- Detectou saída → chama isso\nregistrar_saida_base(veiculo_id, base_id)\n```\n\n**View pronta para dashboard:**\n```sql\nSELECT * FROM viagens_hoje;\n-- retorna: veículo, motorista, base, entrada, saída, duração (min)\n```\n\n**A detecção de entrada/saída na geocerca** fica no cliente (app mobile ou backend) — ele calcula a distância entre a posição atual e o centro da base, compara com o raio, e chama a função correspondente. Isso mantém o banco simples e evita armazenar milhões de pontos.",
+          "time": {
+            "start": 1783452883269,
+            "end": 1783452890714
+          },
+          "id": "prt_f3e1359450011Q1bsMc7Rkl455",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1351b2001f1F5rPYK0I64SV"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 28075,
+            "input": 1,
+            "output": 462,
+            "reasoning": 0,
+            "cache": {
+              "write": 165,
+              "read": 27447
+            }
+          },
+          "cost": 0.01578585,
+          "id": "prt_f3e13767f001UYI3I6WesRUa2w",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1351b2001f1F5rPYK0I64SV"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1783453306491
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "anthropic",
+          "modelID": "claude-sonnet-4-6"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_f3e19ce7b001FAVoe2YQ7q7QpJ",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Com isso eu consigo saber onde o motorista se encontra em um determinado momento?",
+          "id": "prt_f3e19ce7b002iCOLkimkxY6Izg",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e19ce7b001FAVoe2YQ7q7QpJ"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e19ce7b001FAVoe2YQ7q7QpJ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.11288025,
+        "tokens": {
+          "total": 28599,
+          "input": 3,
+          "output": 501,
+          "reasoning": 0,
+          "cache": {
+            "write": 28095,
+            "read": 0
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783453306520,
+          "completed": 1783453318441
+        },
+        "finish": "stop",
+        "id": "msg_f3e19ce98001lpeZuZxOr6kZG5",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e19d7ed001Z4lPtz6vld3Lsa",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e19ce98001lpeZuZxOr6kZG5"
+        },
+        {
+          "type": "text",
+          "text": "Não diretamente, porque a tabela `localizacoes` guarda apenas **a posição atual** do veículo (1 linha por veículo, sempre sobrescrita).\n\nPara saber onde um motorista estava **em um momento específico do passado**, você precisaria de uma das seguintes abordagens:\n\n---\n\n**Opção 1 — Histórico de posições (simples)**\n\nAdicionar uma tabela `historico_localizacoes` que grava cada ponto recebido, sem sobrescrever:\n\n```sql\nCREATE TABLE historico_localizacoes (\n  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  veiculo_id   UUID NOT NULL REFERENCES veiculos(id),\n  motorista_id UUID REFERENCES motoristas(id),\n  latitude     DOUBLE PRECISION NOT NULL,\n  longitude    DOUBLE PRECISION NOT NULL,\n  precisao     DOUBLE PRECISION,\n  registrado_at TIMESTAMPTZ DEFAULT now()\n);\n```\n\nAí você responde: *\"onde estava o Caminhão 01 às 10h?\"* com um simples `WHERE`.\n\nPorém, dependendo da frequência de envio (ex: a cada 30s), isso gera muitos registros.\n\n---\n\n**Opção 2 — Só gravar durante eventos relevantes**\n\nGravar histórico **apenas quando o veículo estiver em movimento** ou dentro de uma janela de tempo de uma viagem. Fora disso, só atualiza a posição atual.\n\n---\n\n**Opção 3 — Manter o que está e aceitar a limitação**\n\nSe o seu caso de uso principal for:\n- Saber onde o veículo está **agora** → `localizacoes` já resolve\n- Quantas viagens fez → `eventos_base` já resolve\n- Onde estava em momento passado → **não resolve**\n\n---\n\n**Pergunta chave:**\n\nVocê precisa de rastreamento histórico (reconstituir o trajeto depois) ou só precisa do tempo real + os eventos de base?",
+          "time": {
+            "start": 1783453308919,
+            "end": 1783453318265
+          },
+          "id": "prt_f3e19d7f7001cKVGSgWrt05YPJ",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e19ce98001lpeZuZxOr6kZG5"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 28599,
+            "input": 3,
+            "output": 501,
+            "reasoning": 0,
+            "cache": {
+              "write": 28095,
+              "read": 0
+            }
+          },
+          "cost": 0.11288025,
+          "id": "prt_f3e19fd0f001v3QxEkIMK0wJSV",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e19ce98001lpeZuZxOr6kZG5"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1783453364254
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "anthropic",
+          "modelID": "claude-sonnet-4-6"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_f3e1ab01e001PWJ2d19Grd4tXv",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Errei na pergunta. Quero saber onde o veículo se encontra em um determinado momemto?\n",
+          "id": "prt_f3e1ab01e002t90Rot4nLFRSGN",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1ab01e001PWJ2d19Grd4tXv"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e1ab01e001PWJ2d19Grd4tXv",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.01397325,
+        "tokens": {
+          "total": 28866,
+          "input": 2,
+          "output": 236,
+          "reasoning": 0,
+          "cache": {
+            "write": 533,
+            "read": 28095
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783453364261,
+          "completed": 1783453371569
+        },
+        "finish": "stop",
+        "id": "msg_f3e1ab025001Xt4VS5WUfjtbyy",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e1aba63001ceIEc2v6SzLvP7",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1ab025001Xt4VS5WUfjtbyy"
+        },
+        {
+          "type": "text",
+          "text": "Com a estrutura atual, **sim**, mas com limitação:\n\n---\n\n**Posição atual (tempo real)**\n\nA tabela `localizacoes` já resolve:\n\n```sql\nSELECT latitude, longitude, updated_at\nFROM localizacoes\nWHERE veiculo_id = 'uuid-do-veiculo';\n```\n\nRetorna onde o veículo está **agora**.\n\n---\n\n**Posição em momento passado**\n\nA tabela atual **não resolve**, porque ela sobrescreve sempre. Você só tem a última posição conhecida.\n\n---\n\n**A pergunta que define a solução:**\n\nCom que frequência o app mobile envia a posição? (ex: a cada 30s, 1 min, 5 min?)\n\nIsso determina se gravar histórico é viável ou vai explodir o banco. Com 30s e 10 veículos rodando 8h/dia, são ~9.600 registros/dia — totalmente manejável.",
+          "time": {
+            "start": 1783453366896,
+            "end": 1783453371501
+          },
+          "id": "prt_f3e1aba700013q2f0Uoqfei1Qp",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1ab025001Xt4VS5WUfjtbyy"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 28866,
+            "input": 2,
+            "output": 236,
+            "reasoning": 0,
+            "cache": {
+              "write": 533,
+              "read": 28095
+            }
+          },
+          "cost": 0.01397325,
+          "id": "prt_f3e1acc9e001nxrTu8IXgE1k2w",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1ab025001Xt4VS5WUfjtbyy"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1783453575821
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "anthropic",
+          "modelID": "claude-sonnet-4-6"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_f3e1dea8d001litEdMoSAmdVMV",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Não será um app e sim um sistema WEb. Quando clicar no mapa, que será aberto pelo openstreetMap, preciso plotar onde estão os veículos.",
+          "id": "prt_f3e1dea8d002pEpHy4SbgyDN1I",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1dea8d001litEdMoSAmdVMV"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e1dea8d001litEdMoSAmdVMV",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.0146799,
+        "tokens": {
+          "total": 29248,
+          "input": 3,
+          "output": 335,
+          "reasoning": 0,
+          "cache": {
+            "write": 282,
+            "read": 28628
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783453575832,
+          "completed": 1783453585496
+        },
+        "finish": "stop",
+        "id": "msg_f3e1dea98001mTa9rdrkD4zgOZ",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e1dfaf0001Mbg0Mge7Wadiam",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1dea98001mTa9rdrkD4zgOZ"
+        },
+        {
+          "type": "text",
+          "text": "Então a arquitetura fica bem simples. O sistema web vai:\n\n1. Abrir o mapa com OpenStreetMap (via **Leaflet.js** ou **react-leaflet**)\n2. Buscar as posições atuais de todos os veículos\n3. Plotar os marcadores no mapa\n4. Atualizar em tempo real via **Supabase Realtime** (já habilitado na tabela `localizacoes`)\n\n---\n\n**A tabela `localizacoes` já resolve 100% do caso.**\n\nUma query só traz todos os veículos ativos com posição:\n\n```sql\nSELECT\n  v.nome,\n  v.placa,\n  m.nome AS motorista,\n  l.latitude,\n  l.longitude,\n  l.updated_at\nFROM localizacoes l\nJOIN veiculos v ON v.id = l.veiculo_id\nLEFT JOIN motoristas m ON m.id = l.motorista_id\nWHERE v.ativo = true;\n```\n\n---\n\n**A pergunta que ainda precisa de resposta:**\n\nQuem envia a posição do veículo para o Supabase? O motorista usa algum dispositivo (celular, rastreador GPS)?\n\nIsso define como a coluna `localizacoes` será alimentada — sem isso, o mapa não tem o que plotar.",
+          "time": {
+            "start": 1783453580018,
+            "end": 1783453585404
+          },
+          "id": "prt_f3e1dfaf2001NLFn4j0jTKCFiP",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1dea98001mTa9rdrkD4zgOZ"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 29248,
+            "input": 3,
+            "output": 335,
+            "reasoning": 0,
+            "cache": {
+              "write": 282,
+              "read": 28628
+            }
+          },
+          "cost": 0.0146799,
+          "id": "prt_f3e1e1043001X64tDSx2JfGe7p",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1dea98001mTa9rdrkD4zgOZ"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1783453677048
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "anthropic",
+          "modelID": "claude-sonnet-4-6"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_f3e1f75f80012LWDBQsaIOT9jE",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "O motorista irá logar no sistema e ativar o GPS do celular no ato do login",
+          "id": "prt_f3e1f75fa001q3wT2lbX50mzLD",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1f75f80012LWDBQsaIOT9jE"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e1f75f80012LWDBQsaIOT9jE",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.01488075,
+        "tokens": {
+          "total": 29597,
+          "input": 3,
+          "output": 323,
+          "reasoning": 0,
+          "cache": {
+            "write": 361,
+            "read": 28910
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783453677078,
+          "completed": 1783453685465
+        },
+        "finish": "stop",
+        "id": "msg_f3e1f7616001WkOSVqpeoY6hQ3",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e1f7f6c001RsPEYa9sGbf5J1",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1f7616001WkOSVqpeoY6hQ3"
+        },
+        {
+          "type": "text",
+          "text": "Perfeito. Então o fluxo completo fica:\n\n---\n\n**Fluxo**\n\n```\nMotorista loga no sistema web (celular)\n        ↓\nBrowser pede permissão de geolocalização\n        ↓\nnavigator.geolocation.watchPosition() — atualiza continuamente\n        ↓\nChama upsert_localizacao() no Supabase\n        ↓\nSupabase Realtime notifica o painel admin\n        ↓\nMapa atualiza o marcador do veículo\n```\n\n---\n\n**Duas telas distintas:**\n\n| Tela | Usuário | Função |\n|---|---|---|\n| Mobile (celular do motorista) | Motorista logado | Envia GPS, registra entrada/saída na base |\n| Desktop (painel admin) | Gestor | Visualiza mapa com todos os veículos em tempo real |\n\n---\n\n**Ponto de atenção importante:**\n\nO `watchPosition()` do browser só funciona enquanto a **aba estiver aberta e ativa**. Se o motorista minimizar o browser ou o celular travar a aba, o envio para.\n\nIsso é uma limitação do sistema web vs app nativo. Você está ciente disso e aceita essa limitação?",
+          "time": {
+            "start": 1783453679472,
+            "end": 1783453685412
+          },
+          "id": "prt_f3e1f7f70001b1P8i7xrcAEt94",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1f7616001WkOSVqpeoY6hQ3"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 29597,
+            "input": 3,
+            "output": 323,
+            "reasoning": 0,
+            "cache": {
+              "write": 361,
+              "read": 28910
+            }
+          },
+          "cost": 0.01488075,
+          "id": "prt_f3e1f96c4001NN8KvfcLJfBH9M",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e1f7616001WkOSVqpeoY6hQ3"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1783453747777
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "anthropic",
+          "modelID": "claude-sonnet-4-6"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_f3e208a41001c8difJEFaRUQrP",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Sim",
+          "id": "prt_f3e208a42001Z6jYDETYgG5dul",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e208a41001c8difJEFaRUQrP"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e208a41001c8difJEFaRUQrP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.0143553,
+        "tokens": {
+          "total": 29891,
+          "input": 3,
+          "output": 289,
+          "reasoning": 0,
+          "cache": {
+            "write": 328,
+            "read": 29271
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783453747795,
+          "completed": 1783453756359
+        },
+        "finish": "stop",
+        "id": "msg_f3e208a530013UtMUflAmTeTc6",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e209206001R3w6E42P5NXMoK",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e208a530013UtMUflAmTeTc6"
+        },
+        {
+          "type": "text",
+          "text": "Ótimo. Então temos tudo definido para começar a implementar.\n\n---\n\n**Resumo da arquitetura:**\n\n```\nMotorista (celular, browser aberto)\n  → watchPosition() → upsert_localizacao()\n\nGestor (desktop)\n  → Supabase Realtime → react-leaflet → marcadores no mapa\n```\n\n**O que já está pronto:**\n- Migrations do banco (`001` e `002`)\n- Função `upsert_localizacao()` no Supabase\n- Realtime habilitado em `localizacoes`\n\n**O que falta implementar:**\n1. Tela do motorista — ativar GPS no login e enviar posição\n2. Tela do gestor — mapa com veículos em tempo real\n3. Detecção de geocerca — chamar `registrar_entrada_base()` / `registrar_saida_base()`\n\n---\n\nPor onde quer começar?\n\n- **Tela do motorista** (envio de GPS)\n- **Tela do gestor** (mapa em tempo real)\n- **Estrutura de rotas/páginas** primeiro",
+          "time": {
+            "start": 1783453750094,
+            "end": 1783453756271
+          },
+          "id": "prt_f3e20934e001lUEPRXWgzTRsLl",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e208a530013UtMUflAmTeTc6"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 29891,
+            "input": 3,
+            "output": 289,
+            "reasoning": 0,
+            "cache": {
+              "write": 328,
+              "read": 29271
+            }
+          },
+          "cost": 0.0143553,
+          "id": "prt_f3e20abb0001YdWc8pxXkr43Pt",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e208a530013UtMUflAmTeTc6"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1783453867600
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "anthropic",
+          "modelID": "claude-sonnet-4-6"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_f3e225e50001k7vtgEx0babq2W",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Antes disso refaça o migrations com tudo em um único arquivo atendendo essa nova estrutura.",
+          "id": "prt_f3e225e52001Q6SXG6fwBsPa7m",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e225e50001k7vtgEx0babq2W"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e225e50001k7vtgEx0babq2W",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.0117537,
+        "tokens": {
+          "total": 30030,
+          "input": 3,
+          "output": 112,
+          "reasoning": 0,
+          "cache": {
+            "write": 316,
+            "read": 29599
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783453867613,
+          "completed": 1783453871789
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e225e5d001blITMsvsmia60m",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e22684d001RBfWY2Efz5TJGd",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e225e5d001blITMsvsmia60m"
+        },
+        {
+          "type": "text",
+          "text": "Vou ler o arquivo atual para garantir que não perco nada antes de reescrever.",
+          "time": {
+            "start": 1783453870160,
+            "end": 1783453870935
+          },
+          "id": "prt_f3e226850001aBVLtIekHXfgbS",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e225e5d001blITMsvsmia60m"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "toolu_vrtx_01VVF5QgGwPxu8F4cdCvhJu6",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/002_veiculos_e_eventos.sql"
+            },
+            "output": "<path>/home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/002_veiculos_e_eventos.sql</path>\n<type>file</type>\n<content>\n1: -- 002_veiculos_e_eventos.sql\n2: -- Execute no SQL Editor do Supabase Dashboard após 001_rastreio.sql\n3: \n4: -- 1. Tabela de veículos\n5: CREATE TABLE IF NOT EXISTS veiculos (\n6:   id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n7:   placa       TEXT NOT NULL UNIQUE,\n8:   nome        TEXT NOT NULL,\n9:   modelo      TEXT,\n10:   ativo       BOOLEAN DEFAULT true,\n11:   created_at  TIMESTAMPTZ DEFAULT now()\n12: );\n13: \n14: -- 2. Tabela de vínculos motorista <-> veículo (N:N com período)\n15: --    Um motorista pode usar vários veículos ao longo do tempo,\n16: --    e um veículo pode ser usado por vários motoristas.\n17: CREATE TABLE IF NOT EXISTS motorista_veiculo (\n18:   id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n19:   motorista_id UUID NOT NULL REFERENCES motoristas(id) ON DELETE CASCADE,\n20:   veiculo_id   UUID NOT NULL REFERENCES veiculos(id) ON DELETE CASCADE,\n21:   inicio       TIMESTAMPTZ NOT NULL DEFAULT now(),\n22:   fim          TIMESTAMPTZ,                        -- NULL = vínculo ativo\n23:   created_at   TIMESTAMPTZ DEFAULT now()\n24: );\n25: \n26: CREATE INDEX IF NOT EXISTS idx_motorista_veiculo_motorista ON motorista_veiculo(motorista_id);\n27: CREATE INDEX IF NOT EXISTS idx_motorista_veiculo_veiculo   ON motorista_veiculo(veiculo_id);\n28: \n29: -- 3. Ajuste em localizacoes: adiciona referência ao veículo\n30: --    A posição atual é do veículo, e sabemos qual motorista estava\n31: --    conduzindo pelo vínculo ativo em motorista_veiculo.\n32: ALTER TABLE localizacoes\n33:   ADD COLUMN IF NOT EXISTS veiculo_id UUID REFERENCES veiculos(id);\n34: \n35: -- Unique constraint passa a ser por veículo (1 linha por veículo)\n36: -- Remove a constraint antiga baseada em motorista_id, se existir\n37: DO $$\n38: BEGIN\n39:   IF EXISTS (\n40:     SELECT 1 FROM pg_constraint\n41:     WHERE conname = 'localizacoes_motorista_unique'\n42:   ) THEN\n43:     ALTER TABLE localizacoes DROP CONSTRAINT localizacoes_motorista_unique;\n44:   END IF;\n45: END$$;\n46: \n47: ALTER TABLE localizacoes\n48:   ADD CONSTRAINT localizacoes_veiculo_unique UNIQUE (veiculo_id);\n49: \n50: -- 4. Tabela de bases (geocercas)\n51: --    Cada base é um ponto central + raio em metros.\n52: CREATE TABLE IF NOT EXISTS bases (\n53:   id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n54:   nome        TEXT NOT NULL,\n55:   latitude    DOUBLE PRECISION NOT NULL,\n56:   longitude   DOUBLE PRECISION NOT NULL,\n57:   raio_metros INTEGER NOT NULL DEFAULT 100,\n58:   ativa       BOOLEAN DEFAULT true,\n59:   created_at  TIMESTAMPTZ DEFAULT now()\n60: );\n61: \n62: -- 5. Tabela de eventos de entrada/saída na base\n63: CREATE TABLE IF NOT EXISTS eventos_base (\n64:   id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n65:   veiculo_id   UUID NOT NULL REFERENCES veiculos(id) ON DELETE CASCADE,\n66:   motorista_id UUID REFERENCES motoristas(id),      -- motorista ativo no momento\n67:   base_id      UUID NOT NULL REFERENCES bases(id)   ON DELETE CASCADE,\n68:   entrada_at   TIMESTAMPTZ NOT NULL DEFAULT now(),\n69:   saida_at     TIMESTAMPTZ,                         -- NULL = ainda dentro da base\n70:   duracao_min  INTEGER GENERATED ALWAYS AS (\n71:                  EXTRACT(EPOCH FROM (saida_at - entrada_at)) / 60\n72:                )::INTEGER STORED,\n73:   created_at   TIMESTAMPTZ DEFAULT now()\n74: );\n75: \n76: CREATE INDEX IF NOT EXISTS idx_eventos_base_veiculo   ON eventos_base(veiculo_id);\n77: CREATE INDEX IF NOT EXISTS idx_eventos_base_motorista ON eventos_base(motorista_id);\n78: CREATE INDEX IF NOT EXISTS idx_eventos_base_base      ON eventos_base(base_id);\n79: CREATE INDEX IF NOT EXISTS idx_eventos_base_entrada   ON eventos_base(entrada_at DESC);\n80: \n81: -- 6. Habilitar Realtime em eventos_base\n82: ALTER PUBLICATION supabase_realtime ADD TABLE eventos_base;\n83: \n84: -- 7. Atualiza a função upsert_localizacao para aceitar veiculo_id\n85: CREATE OR REPLACE FUNCTION upsert_localizacao(\n86:   p_veiculo_id  UUID,\n87:   p_latitude    DOUBLE PRECISION,\n88:   p_longitude   DOUBLE PRECISION,\n89:   p_precisao    DOUBLE PRECISION DEFAULT NULL,\n90:   p_motorista_id UUID DEFAULT NULL   -- opcional, para compatibilidade\n91: ) RETURNS void AS $$\n92: BEGIN\n93:   INSERT INTO localizacoes (veiculo_id, motorista_id, latitude, longitude, precisao, updated_at)\n94:   VALUES (p_veiculo_id, p_motorista_id, p_latitude, p_longitude, p_precisao, now())\n95:   ON CONFLICT (veiculo_id)\n96:   DO UPDATE SET\n97:     motorista_id = EXCLUDED.motorista_id,\n98:     latitude     = EXCLUDED.latitude,\n99:     longitude    = EXCLUDED.longitude,\n100:     precisao     = EXCLUDED.precisao,\n101:     updated_at   = EXCLUDED.updated_at;\n102: END;\n103: $$ LANGUAGE plpgsql;\n104: \n105: -- 8. Função auxiliar: registrar entrada na base\n106: CREATE OR REPLACE FUNCTION registrar_entrada_base(\n107:   p_veiculo_id   UUID,\n108:   p_base_id      UUID,\n109:   p_motorista_id UUID DEFAULT NULL\n110: ) RETURNS UUID AS $$\n111: DECLARE\n112:   v_evento_id UUID;\n113: BEGIN\n114:   -- Evita duplicatas: só registra se não houver entrada aberta para este veículo+base\n115:   IF EXISTS (\n116:     SELECT 1 FROM eventos_base\n117:     WHERE veiculo_id = p_veiculo_id\n118:       AND base_id    = p_base_id\n119:       AND saida_at IS NULL\n120:   ) THEN\n121:     RETURN NULL;\n122:   END IF;\n123: \n124:   INSERT INTO eventos_base (veiculo_id, motorista_id, base_id, entrada_at)\n125:   VALUES (p_veiculo_id, p_motorista_id, p_base_id, now())\n126:   RETURNING id INTO v_evento_id;\n127: \n128:   RETURN v_evento_id;\n129: END;\n130: $$ LANGUAGE plpgsql;\n131: \n132: -- 9. Função auxiliar: registrar saída da base\n133: CREATE OR REPLACE FUNCTION registrar_saida_base(\n134:   p_veiculo_id UUID,\n135:   p_base_id    UUID\n136: ) RETURNS void AS $$\n137: BEGIN\n138:   UPDATE eventos_base\n139:   SET saida_at = now()\n140:   WHERE veiculo_id = p_veiculo_id\n141:     AND base_id    = p_base_id\n142:     AND saida_at IS NULL;\n143: END;\n144: $$ LANGUAGE plpgsql;\n145: \n146: -- 10. View para relatório de viagens do dia\n147: CREATE OR REPLACE VIEW viagens_hoje AS\n148: SELECT\n149:   v.nome                                    AS veiculo,\n150:   v.placa,\n151:   m.nome                                    AS motorista,\n152:   b.nome                                    AS base,\n153:   e.entrada_at,\n154:   e.saida_at,\n155:   e.duracao_min,\n156:   DATE(e.entrada_at AT TIME ZONE 'America/Sao_Paulo') AS data\n157: FROM eventos_base e\n158: JOIN veiculos   v ON v.id = e.veiculo_id\n159: JOIN bases      b ON b.id = e.base_id\n160: LEFT JOIN motoristas m ON m.id = e.motorista_id\n161: WHERE DATE(e.entrada_at AT TIME ZONE 'America/Sao_Paulo')\n162:     = CURRENT_DATE AT TIME ZONE 'America/Sao_Paulo';\n\n(End of file - total 162 lines)\n</content>",
+            "metadata": {
+              "preview": "-- 002_veiculos_e_eventos.sql\n-- Execute no SQL Editor do Supabase Dashboard após 001_rastreio.sql\n\n-- 1. Tabela de veículos\nCREATE TABLE IF NOT EXISTS veiculos (\n  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  placa       TEXT NOT NULL UNIQUE,\n  nome        TEXT NOT NULL,\n  modelo      TEXT,\n  ativo       BOOLEAN DEFAULT true,\n  created_at  TIMESTAMPTZ DEFAULT now()\n);\n\n-- 2. Tabela de vínculos motorista <-> veículo (N:N com período)\n--    Um motorista pode usar vários veículos ao longo do tempo,\n--    e um veículo pode ser usado por vários motoristas.\nCREATE TABLE IF NOT EXISTS motorista_veiculo (\n  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  motorista_id UUID NOT NULL REFERENCES motoristas(id) ON DELETE CASCADE,\n  veiculo_id   UUID NOT NULL REFERENCES veiculos(id) ON DELETE CASCADE,",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "/home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/002_veiculos_e_eventos.sql",
+                "text": "-- 002_veiculos_e_eventos.sql\n-- Execute no SQL Editor do Supabase Dashboard após 001_rastreio.sql\n\n-- 1. Tabela de veículos\nCREATE TABLE IF NOT EXISTS veiculos (\n  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  placa       TEXT NOT NULL UNIQUE,\n  nome        TEXT NOT NULL,\n  modelo      TEXT,\n  ativo       BOOLEAN DEFAULT true,\n  created_at  TIMESTAMPTZ DEFAULT now()\n);\n\n-- 2. Tabela de vínculos motorista <-> veículo (N:N com período)\n--    Um motorista pode usar vários veículos ao longo do tempo,\n--    e um veículo pode ser usado por vários motoristas.\nCREATE TABLE IF NOT EXISTS motorista_veiculo (\n  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  motorista_id UUID NOT NULL REFERENCES motoristas(id) ON DELETE CASCADE,\n  veiculo_id   UUID NOT NULL REFERENCES veiculos(id) ON DELETE CASCADE,\n  inicio       TIMESTAMPTZ NOT NULL DEFAULT now(),\n  fim          TIMESTAMPTZ,                        -- NULL = vínculo ativo\n  created_at   TIMESTAMPTZ DEFAULT now()\n);\n\nCREATE INDEX IF NOT EXISTS idx_motorista_veiculo_motorista ON motorista_veiculo(motorista_id);\nCREATE INDEX IF NOT EXISTS idx_motorista_veiculo_veiculo   ON motorista_veiculo(veiculo_id);\n\n-- 3. Ajuste em localizacoes: adiciona referência ao veículo\n--    A posição atual é do veículo, e sabemos qual motorista estava\n--    conduzindo pelo vínculo ativo em motorista_veiculo.\nALTER TABLE localizacoes\n  ADD COLUMN IF NOT EXISTS veiculo_id UUID REFERENCES veiculos(id);\n\n-- Unique constraint passa a ser por veículo (1 linha por veículo)\n-- Remove a constraint antiga baseada em motorista_id, se existir\nDO $$\nBEGIN\n  IF EXISTS (\n    SELECT 1 FROM pg_constraint\n    WHERE conname = 'localizacoes_motorista_unique'\n  ) THEN\n    ALTER TABLE localizacoes DROP CONSTRAINT localizacoes_motorista_unique;\n  END IF;\nEND$$;\n\nALTER TABLE localizacoes\n  ADD CONSTRAINT localizacoes_veiculo_unique UNIQUE (veiculo_id);\n\n-- 4. Tabela de bases (geocercas)\n--    Cada base é um ponto central + raio em metros.\nCREATE TABLE IF NOT EXISTS bases (\n  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  nome        TEXT NOT NULL,\n  latitude    DOUBLE PRECISION NOT NULL,\n  longitude   DOUBLE PRECISION NOT NULL,\n  raio_metros INTEGER NOT NULL DEFAULT 100,\n  ativa       BOOLEAN DEFAULT true,\n  created_at  TIMESTAMPTZ DEFAULT now()\n);\n\n-- 5. Tabela de eventos de entrada/saída na base\nCREATE TABLE IF NOT EXISTS eventos_base (\n  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  veiculo_id   UUID NOT NULL REFERENCES veiculos(id) ON DELETE CASCADE,\n  motorista_id UUID REFERENCES motoristas(id),      -- motorista ativo no momento\n  base_id      UUID NOT NULL REFERENCES bases(id)   ON DELETE CASCADE,\n  entrada_at   TIMESTAMPTZ NOT NULL DEFAULT now(),\n  saida_at     TIMESTAMPTZ,                         -- NULL = ainda dentro da base\n  duracao_min  INTEGER GENERATED ALWAYS AS (\n                 EXTRACT(EPOCH FROM (saida_at - entrada_at)) / 60\n               )::INTEGER STORED,\n  created_at   TIMESTAMPTZ DEFAULT now()\n);\n\nCREATE INDEX IF NOT EXISTS idx_eventos_base_veiculo   ON eventos_base(veiculo_id);\nCREATE INDEX IF NOT EXISTS idx_eventos_base_motorista ON eventos_base(motorista_id);\nCREATE INDEX IF NOT EXISTS idx_eventos_base_base      ON eventos_base(base_id);\nCREATE INDEX IF NOT EXISTS idx_eventos_base_entrada   ON eventos_base(entrada_at DESC);\n\n-- 6. Habilitar Realtime em eventos_base\nALTER PUBLICATION supabase_realtime ADD TABLE eventos_base;\n\n-- 7. Atualiza a função upsert_localizacao para aceitar veiculo_id\nCREATE OR REPLACE FUNCTION upsert_localizacao(\n  p_veiculo_id  UUID,\n  p_latitude    DOUBLE PRECISION,\n  p_longitude   DOUBLE PRECISION,\n  p_precisao    DOUBLE PRECISION DEFAULT NULL,\n  p_motorista_id UUID DEFAULT NULL   -- opcional, para compatibilidade\n) RETURNS void AS $$\nBEGIN\n  INSERT INTO localizacoes (veiculo_id, motorista_id, latitude, longitude, precisao, updated_at)\n  VALUES (p_veiculo_id, p_motorista_id, p_latitude, p_longitude, p_precisao, now())\n  ON CONFLICT (veiculo_id)\n  DO UPDATE SET\n    motorista_id = EXCLUDED.motorista_id,\n    latitude     = EXCLUDED.latitude,\n    longitude    = EXCLUDED.longitude,\n    precisao     = EXCLUDED.precisao,\n    updated_at   = EXCLUDED.updated_at;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- 8. Função auxiliar: registrar entrada na base\nCREATE OR REPLACE FUNCTION registrar_entrada_base(\n  p_veiculo_id   UUID,\n  p_base_id      UUID,\n  p_motorista_id UUID DEFAULT NULL\n) RETURNS UUID AS $$\nDECLARE\n  v_evento_id UUID;\nBEGIN\n  -- Evita duplicatas: só registra se não houver entrada aberta para este veículo+base\n  IF EXISTS (\n    SELECT 1 FROM eventos_base\n    WHERE veiculo_id = p_veiculo_id\n      AND base_id    = p_base_id\n      AND saida_at IS NULL\n  ) THEN\n    RETURN NULL;\n  END IF;\n\n  INSERT INTO eventos_base (veiculo_id, motorista_id, base_id, entrada_at)\n  VALUES (p_veiculo_id, p_motorista_id, p_base_id, now())\n  RETURNING id INTO v_evento_id;\n\n  RETURN v_evento_id;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- 9. Função auxiliar: registrar saída da base\nCREATE OR REPLACE FUNCTION registrar_saida_base(\n  p_veiculo_id UUID,\n  p_base_id    UUID\n) RETURNS void AS $$\nBEGIN\n  UPDATE eventos_base\n  SET saida_at = now()\n  WHERE veiculo_id = p_veiculo_id\n    AND base_id    = p_base_id\n    AND saida_at IS NULL;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- 10. View para relatório de viagens do dia\nCREATE OR REPLACE VIEW viagens_hoje AS\nSELECT\n  v.nome                                    AS veiculo,\n  v.placa,\n  m.nome                                    AS motorista,\n  b.nome                                    AS base,\n  e.entrada_at,\n  e.saida_at,\n  e.duracao_min,\n  DATE(e.entrada_at AT TIME ZONE 'America/Sao_Paulo') AS data\nFROM eventos_base e\nJOIN veiculos   v ON v.id = e.veiculo_id\nJOIN bases      b ON b.id = e.base_id\nLEFT JOIN motoristas m ON m.id = e.motorista_id\nWHERE DATE(e.entrada_at AT TIME ZONE 'America/Sao_Paulo')\n    = CURRENT_DATE AT TIME ZONE 'America/Sao_Paulo';",
+                "lineStart": 1,
+                "lineEnd": 162,
+                "totalLines": 162,
+                "truncated": false
+              }
+            },
+            "title": "supabase/migrations/002_veiculos_e_eventos.sql",
+            "time": {
+              "start": 1783453871693,
+              "end": 1783453871738
+            }
+          },
+          "id": "prt_f3e226b5a001vXVIhrmAxc1sQL",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e225e5d001blITMsvsmia60m"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 30030,
+            "input": 3,
+            "output": 112,
+            "reasoning": 0,
+            "cache": {
+              "write": 316,
+              "read": 29599
+            }
+          },
+          "cost": 0.0117537,
+          "id": "prt_f3e226e8c001Uf9fNhhGfiUHmh",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e225e5d001blITMsvsmia60m"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e225e50001k7vtgEx0babq2W",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.0194625,
+        "tokens": {
+          "total": 32484,
+          "input": 1,
+          "output": 76,
+          "reasoning": 0,
+          "cache": {
+            "write": 2492,
+            "read": 29915
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783453871793,
+          "completed": 1783453875583
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e226eb1001nweTfPms22VKCf",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e227a40001Kbxcd0AaMkQUhr",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e226eb1001nweTfPms22VKCf"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "toolu_vrtx_01J7SGmcmCf8sVQc8njzJHiZ",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "ls /home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/"
+            },
+            "output": "001_rastreio.sql\n002_veiculos_e_eventos.sql\n",
+            "metadata": {
+              "output": "001_rastreio.sql\n002_veiculos_e_eventos.sql\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "ls /home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/",
+            "time": {
+              "start": 1783453875537,
+              "end": 1783453875539
+            }
+          },
+          "id": "prt_f3e227a43001bImqK2eJf1Ak3d",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e226eb1001nweTfPms22VKCf"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 32484,
+            "input": 1,
+            "output": 76,
+            "reasoning": 0,
+            "cache": {
+              "write": 2492,
+              "read": 29915
+            }
+          },
+          "cost": 0.0194625,
+          "id": "prt_f3e227d6b0010yl2gSJ506nPUA",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e226eb1001nweTfPms22VKCf"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e225e50001k7vtgEx0babq2W",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.0468351,
+        "tokens": {
+          "total": 34963,
+          "input": 1,
+          "output": 2447,
+          "reasoning": 0,
+          "cache": {
+            "write": 108,
+            "read": 32407
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783453875586,
+          "completed": 1783453903544
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e227d82001lVt0nP5drdDQTb",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e22860d001YIaYEnJcss7K0z",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e227d82001lVt0nP5drdDQTb"
+        },
+        {
+          "type": "tool",
+          "tool": "write",
+          "callID": "toolu_vrtx_012iuRVgLVhxqXv58mB56CX3",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/001_schema.sql",
+              "content": "-- 001_schema.sql\n-- Execute no SQL Editor do Supabase Dashboard\n-- Schema completo do sistema de rastreamento de veículos\n\n-- ============================================================\n-- TABELAS\n-- ============================================================\n\n-- 1. Motoristas vinculados ao auth.users\nCREATE TABLE IF NOT EXISTS motoristas (\n  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  user_id    UUID REFERENCES auth.users(id) UNIQUE,\n  nome       TEXT NOT NULL,\n  iniciais   TEXT NOT NULL,\n  cor        TEXT NOT NULL DEFAULT '#3b82f6',\n  ativo      BOOLEAN DEFAULT false,\n  created_at TIMESTAMPTZ DEFAULT now()\n);\n\n-- 2. Veículos\nCREATE TABLE IF NOT EXISTS veiculos (\n  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  placa      TEXT NOT NULL UNIQUE,\n  nome       TEXT NOT NULL,\n  modelo     TEXT,\n  ativo      BOOLEAN DEFAULT true,\n  created_at TIMESTAMPTZ DEFAULT now()\n);\n\n-- 3. Vínculo motorista <-> veículo (N:N com período)\n--    Um veículo pode ser usado por vários motoristas ao longo do tempo\n--    e um motorista pode usar vários veículos.\n--    fim = NULL indica vínculo ativo no momento.\nCREATE TABLE IF NOT EXISTS motorista_veiculo (\n  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  motorista_id UUID NOT NULL REFERENCES motoristas(id) ON DELETE CASCADE,\n  veiculo_id   UUID NOT NULL REFERENCES veiculos(id)   ON DELETE CASCADE,\n  inicio       TIMESTAMPTZ NOT NULL DEFAULT now(),\n  fim          TIMESTAMPTZ,\n  created_at   TIMESTAMPTZ DEFAULT now()\n);\n\n-- 4. Posição atual dos veículos (1 linha por veículo, sempre sobrescrita)\n--    O motorista ativo é identificado via motorista_veiculo.\nCREATE TABLE IF NOT EXISTS localizacoes (\n  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  veiculo_id   UUID NOT NULL REFERENCES veiculos(id) ON DELETE CASCADE,\n  motorista_id UUID REFERENCES motoristas(id),\n  latitude     DOUBLE PRECISION NOT NULL,\n  longitude    DOUBLE PRECISION NOT NULL,\n  precisao     DOUBLE PRECISION,\n  updated_at   TIMESTAMPTZ DEFAULT now(),\n  CONSTRAINT localizacoes_veiculo_unique UNIQUE (veiculo_id)\n);\n\n-- 5. Bases (geocercas)\n--    Ponto central + raio em metros que define a área da base.\nCREATE TABLE IF NOT EXISTS bases (\n  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  nome        TEXT NOT NULL,\n  latitude    DOUBLE PRECISION NOT NULL,\n  longitude   DOUBLE PRECISION NOT NULL,\n  raio_metros INTEGER NOT NULL DEFAULT 100,\n  ativa       BOOLEAN DEFAULT true,\n  created_at  TIMESTAMPTZ DEFAULT now()\n);\n\n-- 6. Eventos de entrada e saída na base\n--    Registrado quando o veículo entra ou sai da geocerca.\n--    duracao_min é calculada automaticamente ao preencher saida_at.\nCREATE TABLE IF NOT EXISTS eventos_base (\n  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  veiculo_id   UUID NOT NULL REFERENCES veiculos(id)  ON DELETE CASCADE,\n  motorista_id UUID          REFERENCES motoristas(id),\n  base_id      UUID NOT NULL REFERENCES bases(id)     ON DELETE CASCADE,\n  entrada_at   TIMESTAMPTZ NOT NULL DEFAULT now(),\n  saida_at     TIMESTAMPTZ,\n  duracao_min  INTEGER GENERATED ALWAYS AS (\n                 EXTRACT(EPOCH FROM (saida_at - entrada_at)) / 60\n               )::INTEGER STORED,\n  created_at   TIMESTAMPTZ DEFAULT now()\n);\n\n-- ============================================================\n-- ÍNDICES\n-- ============================================================\n\nCREATE INDEX IF NOT EXISTS idx_motorista_veiculo_motorista ON motorista_veiculo(motorista_id);\nCREATE INDEX IF NOT EXISTS idx_motorista_veiculo_veiculo   ON motorista_veiculo(veiculo_id);\n\nCREATE INDEX IF NOT EXISTS idx_localizacoes_updated        ON localizacoes(updated_at DESC);\n\nCREATE INDEX IF NOT EXISTS idx_eventos_base_veiculo        ON eventos_base(veiculo_id);\nCREATE INDEX IF NOT EXISTS idx_eventos_base_motorista      ON eventos_base(motorista_id);\nCREATE INDEX IF NOT EXISTS idx_eventos_base_base           ON eventos_base(base_id);\nCREATE INDEX IF NOT EXISTS idx_eventos_base_entrada        ON eventos_base(entrada_at DESC);\n\n-- ============================================================\n-- REALTIME\n-- ============================================================\n\n-- Posição dos veículos: painel admin recebe atualização em tempo real\nALTER PUBLICATION supabase_realtime ADD TABLE localizacoes;\n\n-- Eventos de base: útil para alertas e dashboard\nALTER PUBLICATION supabase_realtime ADD TABLE eventos_base;\n\n-- ============================================================\n-- FUNÇÕES\n-- ============================================================\n\n-- Atualiza a posição atual do veículo (upsert: 1 linha por veículo)\n-- Chamada pelo browser do motorista via watchPosition()\nCREATE OR REPLACE FUNCTION upsert_localizacao(\n  p_veiculo_id   UUID,\n  p_latitude     DOUBLE PRECISION,\n  p_longitude    DOUBLE PRECISION,\n  p_precisao     DOUBLE PRECISION DEFAULT NULL,\n  p_motorista_id UUID            DEFAULT NULL\n) RETURNS void AS $$\nBEGIN\n  INSERT INTO localizacoes (veiculo_id, motorista_id, latitude, longitude, precisao, updated_at)\n  VALUES (p_veiculo_id, p_motorista_id, p_latitude, p_longitude, p_precisao, now())\n  ON CONFLICT (veiculo_id)\n  DO UPDATE SET\n    motorista_id = EXCLUDED.motorista_id,\n    latitude     = EXCLUDED.latitude,\n    longitude    = EXCLUDED.longitude,\n    precisao     = EXCLUDED.precisao,\n    updated_at   = EXCLUDED.updated_at;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- Registra entrada do veículo na base\n-- Chamada quando o browser detecta que o veículo entrou na geocerca\n-- Ignora se já houver uma entrada aberta para o mesmo veículo+base\nCREATE OR REPLACE FUNCTION registrar_entrada_base(\n  p_veiculo_id   UUID,\n  p_base_id      UUID,\n  p_motorista_id UUID DEFAULT NULL\n) RETURNS UUID AS $$\nDECLARE\n  v_evento_id UUID;\nBEGIN\n  IF EXISTS (\n    SELECT 1 FROM eventos_base\n    WHERE veiculo_id = p_veiculo_id\n      AND base_id    = p_base_id\n      AND saida_at IS NULL\n  ) THEN\n    RETURN NULL;\n  END IF;\n\n  INSERT INTO eventos_base (veiculo_id, motorista_id, base_id, entrada_at)\n  VALUES (p_veiculo_id, p_motorista_id, p_base_id, now())\n  RETURNING id INTO v_evento_id;\n\n  RETURN v_evento_id;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- Registra saída do veículo da base\n-- Chamada quando o browser detecta que o veículo saiu da geocerca\nCREATE OR REPLACE FUNCTION registrar_saida_base(\n  p_veiculo_id UUID,\n  p_base_id    UUID\n) RETURNS void AS $$\nBEGIN\n  UPDATE eventos_base\n  SET saida_at = now()\n  WHERE veiculo_id = p_veiculo_id\n    AND base_id    = p_base_id\n    AND saida_at IS NULL;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- ============================================================\n-- VIEWS\n-- ============================================================\n\n-- Viagens registradas hoje com duração\nCREATE OR REPLACE VIEW viagens_hoje AS\nSELECT\n  v.nome        AS veiculo,\n  v.placa,\n  m.nome        AS motorista,\n  b.nome        AS base,\n  e.entrada_at,\n  e.saida_at,\n  e.duracao_min,\n  DATE(e.entrada_at AT TIME ZONE 'America/Sao_Paulo') AS data\nFROM eventos_base e\nJOIN veiculos    v ON v.id = e.veiculo_id\nJOIN bases       b ON b.id = e.base_id\nLEFT JOIN motoristas m ON m.id = e.motorista_id\nWHERE DATE(e.entrada_at AT TIME ZONE 'America/Sao_Paulo')\n    = CURRENT_DATE AT TIME ZONE 'America/Sao_Paulo';\n\n-- Posição atual de todos os veículos ativos com motorista\nCREATE OR REPLACE VIEW veiculos_em_campo AS\nSELECT\n  v.id          AS veiculo_id,\n  v.nome        AS veiculo,\n  v.placa,\n  m.nome        AS motorista,\n  m.cor         AS cor_motorista,\n  l.latitude,\n  l.longitude,\n  l.updated_at  AS ultima_atualizacao\nFROM localizacoes l\nJOIN veiculos    v ON v.id = l.veiculo_id\nLEFT JOIN motoristas m ON m.id = l.motorista_id\nWHERE v.ativo = true;\n"
+            },
+            "output": "Wrote file successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "filepath": "/home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/001_schema.sql",
+              "exists": false,
+              "truncated": false
+            },
+            "title": "supabase/migrations/001_schema.sql",
+            "time": {
+              "start": 1783453903442,
+              "end": 1783453903456
+            }
+          },
+          "id": "prt_f3e228615001RNJQHBJU42rKwI",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e227d82001lVt0nP5drdDQTb"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 34963,
+            "input": 1,
+            "output": 2447,
+            "reasoning": 0,
+            "cache": {
+              "write": 108,
+              "read": 32407
+            }
+          },
+          "cost": 0.0468351,
+          "id": "prt_f3e22ea9d001vR0R1lPRreZm4K",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e227d82001lVt0nP5drdDQTb"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e225e50001k7vtgEx0babq2W",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.02137875,
+        "tokens": {
+          "total": 35138,
+          "input": 1,
+          "output": 159,
+          "reasoning": 0,
+          "cache": {
+            "write": 2463,
+            "read": 32515
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783453903548,
+          "completed": 1783453907443
+        },
+        "finish": "tool-calls",
+        "id": "msg_f3e22eabc001UFOShvxDzlc8BN",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e22f15b0017hPvfqi5j9YRoa",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e22eabc001UFOShvxDzlc8BN"
+        },
+        {
+          "type": "text",
+          "text": "Agora removo os dois arquivos antigos:",
+          "time": {
+            "start": 1783453905246,
+            "end": 1783453905745
+          },
+          "id": "prt_f3e22f15e001wNXg1y7JJomVY9",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e22eabc001UFOShvxDzlc8BN"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "toolu_vrtx_013X6HcG2TRco5KU3WCrHtDc",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "rm /home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/001_rastreio.sql /home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/002_veiculos_e_eventos.sql && ls /home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/"
+            },
+            "output": "001_schema.sql\n",
+            "metadata": {
+              "output": "001_schema.sql\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "rm /home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/001_rastreio.sql /home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/002_veiculos_e_eventos.sql && ls /home/usuario/Documentos/@Cursos/moveTrack/web/supabase/migrations/",
+            "time": {
+              "start": 1783453907379,
+              "end": 1783453907383
+            }
+          },
+          "id": "prt_f3e22f353001YKc7P4rQxRfr0O",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e22eabc001UFOShvxDzlc8BN"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 35138,
+            "input": 1,
+            "output": 159,
+            "reasoning": 0,
+            "cache": {
+              "write": 2463,
+              "read": 32515
+            }
+          },
+          "cost": 0.02137875,
+          "id": "prt_f3e22f9d9001Uy0uPJPkDSFBwV",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e22eabc001UFOShvxDzlc8BN"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_f3e225e50001k7vtgEx0babq2W",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/usuario/Documentos/@Cursos/moveTrack/web",
+          "root": "/home/usuario/Documentos/@Cursos/moveTrack/web"
+        },
+        "cost": 0.01467015,
+        "tokens": {
+          "total": 35390,
+          "input": 1,
+          "output": 234,
+          "reasoning": 0,
+          "cache": {
+            "write": 177,
+            "read": 34978
+          }
+        },
+        "modelID": "claude-sonnet-4-6",
+        "providerID": "anthropic",
+        "time": {
+          "created": 1783453907447,
+          "completed": 1783453912314
+        },
+        "finish": "stop",
+        "id": "msg_f3e22f9f70014n5yAGsiF0YXcY",
+        "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR"
+      },
+      "parts": [
+        {
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-start",
+          "id": "prt_f3e23009d0015Fhaee6ufbflpz",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e22f9f70014n5yAGsiF0YXcY"
+        },
+        {
+          "type": "text",
+          "text": "Pronto. Agora existe apenas `supabase/migrations/001_schema.sql`.\n\n---\n\n**O que está no arquivo único:**\n\n| Seção | Conteúdo |\n|---|---|\n| **Tabelas** | `motoristas`, `veiculos`, `motorista_veiculo`, `localizacoes`, `bases`, `eventos_base` |\n| **Índices** | Todos os índices de performance |\n| **Realtime** | `localizacoes` e `eventos_base` |\n| **Funções** | `upsert_localizacao`, `registrar_entrada_base`, `registrar_saida_base` |\n| **Views** | `viagens_hoje`, `veiculos_em_campo` |\n\nA view `veiculos_em_campo` é nova — ela será usada diretamente pelo mapa para plotar todos os veículos ativos com nome, placa, motorista e coordenadas.",
+          "time": {
+            "start": 1783453909151,
+            "end": 1783453912260
+          },
+          "id": "prt_f3e23009f0012eCz4mxJCQuk6z",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e22f9f70014n5yAGsiF0YXcY"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "type": "step-finish",
+          "tokens": {
+            "total": 35390,
+            "input": 1,
+            "output": 234,
+            "reasoning": 0,
+            "cache": {
+              "write": 177,
+              "read": 34978
+            }
+          },
+          "cost": 0.01467015,
+          "id": "prt_f3e230ce8001GsulFZykeBP6Ex",
+          "sessionID": "ses_0c1f33bbaffez6PpmUxi1JhEiR",
+          "messageID": "msg_f3e22f9f70014n5yAGsiF0YXcY"
+        }
+      ]
+    }
+  ]
+}
