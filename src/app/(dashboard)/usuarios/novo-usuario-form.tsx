@@ -5,8 +5,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { toast } from "sonner"
-import { UserPlus, Loader2, Truck, DollarSign, ShieldCheck, User, Mail, Phone, Tag } from "lucide-react"
-import { createClient } from "@/lib/supabase"
+import { UserPlus, Loader2, Truck, DollarSign, ShieldCheck, User, Mail, Phone, Tag, Lock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -79,9 +78,10 @@ const schema = z.object({
   nome: z.string().min(2, "Nome deve ter ao menos 2 caracteres"),
   apelido: z.string().optional(),
   email: z.string().email("E-mail inválido").optional().or(z.literal("")),
-  telefone: z.string().optional(),
+  telefone: z.string().min(10, "Telefone é obrigatório para login por PIN"),
   status: z.enum(["ativo", "inativo", "convidado"] as const),
   perfis: z.array(z.enum(["motorista", "financas", "admin", "user"] as const)).min(1, "Selecione ao menos um perfil"),
+  pin: z.string().length(4, "PIN deve ter 4 dígitos").regex(/^\d+$/, "PIN deve conter apenas números"),
 })
 
 type FormData = z.infer<typeof schema>
@@ -142,23 +142,29 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
 
   async function onSubmit(data: FormData) {
     setLoading(true)
-    const supabase = createClient()
 
-    const { error } = await supabase.from("usuarios").insert({
-      nome: data.nome,
-      apelido: data.apelido || null,
-      email: data.email || null,
-      telefone: data.telefone || null,
-      status: data.status,
-      perfis: data.perfis,
-      iniciais: gerarIniciais(data.nome),
-      cor: corAleatoria(),
+    const response = await fetch("/api/usuarios", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nome: data.nome,
+        apelido: data.apelido || null,
+        email: data.email || null,
+        telefone: data.telefone,
+        status: data.status,
+        perfis: data.perfis,
+        iniciais: gerarIniciais(data.nome),
+        cor: corAleatoria(),
+        pin: data.pin,
+      }),
     })
+
+    const result = await response.json()
 
     setLoading(false)
 
-    if (error) {
-      toast.error("Erro ao cadastrar usuário", { description: error.message })
+    if (!response.ok) {
+      toast.error("Erro ao cadastrar usuário", { description: result.error || result.details })
       return
     }
 
@@ -249,6 +255,36 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
                   <p className="text-xs text-destructive">{errors.email.message}</p>
                 )}
               </div>
+            </div>
+          </div>
+
+          {/* Separador */}
+          <div className="border-t" />
+
+          {/* PIN */}
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Acesso por PIN
+            </p>
+            <div className="space-y-1.5">
+              <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                <Lock className="h-3.5 w-3.5 text-muted-foreground" />
+                PIN de 4 dígitos <span className="text-destructive">*</span>
+              </label>
+              <Input
+                {...register("pin")}
+                type="password"
+                inputMode="numeric"
+                maxLength={4}
+                placeholder="••••"
+                className={`max-w-[140px] text-center text-lg tracking-[0.5em] font-bold ${errors.pin ? "border-destructive" : ""}`}
+              />
+              {errors.pin && (
+                <p className="text-xs text-destructive">{errors.pin.message}</p>
+              )}
+              <p className="text-xs text-muted-foreground">
+                O motorista usará este PIN para acessar o app
+              </p>
             </div>
           </div>
 

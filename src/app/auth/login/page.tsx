@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Droplets } from "lucide-react"
+import { Droplets, Fingerprint } from "lucide-react"
 import { toast } from "sonner"
+import Link from "next/link"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
@@ -78,6 +79,22 @@ export default function LoginPage() {
             {loading ? "Entrando..." : "Entrar"}
           </Button>
         </form>
+
+        <div className="relative">
+          <div className="absolute inset-0 flex items-center">
+            <span className="w-full border-t" />
+          </div>
+          <div className="relative flex justify-center text-xs uppercase">
+            <span className="bg-background px-2 text-muted-foreground">ou</span>
+          </div>
+        </div>
+
+        <Link href="/auth/pin">
+          <Button variant="outline" className="w-full" type="button">
+            <Fingerprint className="mr-2 h-4 w-4" />
+            Entrar com PIN
+          </Button>
+        </Link>
       </div>
     </div>
   )
