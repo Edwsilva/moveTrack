@@ -132,6 +132,7 @@ ALTER PUBLICATION supabase_realtime ADD TABLE eventos_base;
 
 -- Atualiza a posição atual do veículo (upsert: 1 linha por veículo)
 -- Chamada pelo browser do usuário via watchPosition()
+DROP FUNCTION IF EXISTS upsert_localizacao(uuid,double precision,double precision,double precision,uuid);
 CREATE OR REPLACE FUNCTION upsert_localizacao(
   p_veiculo_id  UUID,
   p_latitude    DOUBLE PRECISION,
@@ -155,6 +156,7 @@ $$ LANGUAGE plpgsql;
 -- Registra entrada do veículo na base
 -- Chamada quando o browser detecta que o veículo entrou na geocerca
 -- Ignora se já houver uma entrada aberta para o mesmo veículo+base
+DROP FUNCTION IF EXISTS registrar_entrada_base(uuid,uuid,uuid);
 CREATE OR REPLACE FUNCTION registrar_entrada_base(
   p_veiculo_id UUID,
   p_base_id    UUID,
@@ -182,6 +184,7 @@ $$ LANGUAGE plpgsql;
 
 -- Registra saída do veículo da base
 -- Chamada quando o browser detecta que o veículo saiu da geocerca
+DROP FUNCTION IF EXISTS registrar_saida_base(uuid,uuid);
 CREATE OR REPLACE FUNCTION registrar_saida_base(
   p_veiculo_id UUID,
   p_base_id    UUID
@@ -200,6 +203,7 @@ $$ LANGUAGE plpgsql;
 -- ============================================================
 
 -- Trigger para atualizar updated_at automaticamente
+DROP FUNCTION IF EXISTS set_updated_at() CASCADE;
 CREATE OR REPLACE FUNCTION set_updated_at()
 RETURNS TRIGGER AS $$
 BEGIN
