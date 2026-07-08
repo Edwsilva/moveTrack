@@ -20,15 +20,15 @@ async function getResumo() {
   const [
     { count: totalVeiculos },
     { count: veiculosAtivos },
-    { count: totalMotoristas },
-    { count: motoristasAtivos },
+    { count: totalUsuarios },
+    { count: usuariosAtivos },
     { count: totalBases },
     { count: viagensHoje },
   ] = await Promise.all([
     supabase.from("veiculos").select("*", { count: "exact", head: true }),
     supabase.from("veiculos").select("*", { count: "exact", head: true }).eq("ativo", true),
-    supabase.from("motoristas").select("*", { count: "exact", head: true }),
-    supabase.from("motoristas").select("*", { count: "exact", head: true }).eq("ativo", true),
+    supabase.from("usuarios").select("*", { count: "exact", head: true }),
+    supabase.from("usuarios").select("*", { count: "exact", head: true }).eq("status", "ativo"),
     supabase.from("bases").select("*", { count: "exact", head: true }).eq("ativa", true),
     supabase.from("eventos_base").select("*", { count: "exact", head: true }).gte(
       "entrada_at",
@@ -39,8 +39,8 @@ async function getResumo() {
   return {
     totalVeiculos: totalVeiculos ?? 0,
     veiculosAtivos: veiculosAtivos ?? 0,
-    totalMotoristas: totalMotoristas ?? 0,
-    motoristasAtivos: motoristasAtivos ?? 0,
+    totalUsuarios: totalUsuarios ?? 0,
+    usuariosAtivos: usuariosAtivos ?? 0,
     totalBases: totalBases ?? 0,
     viagensHoje: viagensHoje ?? 0,
   }
@@ -144,8 +144,8 @@ export default async function AdminPage() {
           <StatCard label="Veículos ativos" value={resumo.veiculosAtivos} color="green" />
           <StatCard label="Total de veículos" value={resumo.totalVeiculos} color="blue" />
           <StatCard label="Viagens hoje" value={resumo.viagensHoje} color="orange" />
-          <StatCard label="Motoristas ativos" value={resumo.motoristasAtivos} color="green" />
-          <StatCard label="Total motoristas" value={resumo.totalMotoristas} color="purple" />
+          <StatCard label="Usuários ativos" value={resumo.usuariosAtivos} color="green" />
+          <StatCard label="Total usuários" value={resumo.totalUsuarios} color="purple" />
           <StatCard label="Bases cadastradas" value={resumo.totalBases} color="blue" />
         </div>
       </SectionCard>
@@ -174,7 +174,7 @@ export default async function AdminPage() {
               Em campo
             </span>
             <span className="rounded-md bg-cyan-500 px-3 py-0.5 text-lg font-bold text-white">
-              {resumo.motoristasAtivos}
+              {resumo.usuariosAtivos}
             </span>
           </div>
           <div className="flex flex-col items-center gap-2 rounded-xl border bg-gray-50 py-5">
@@ -189,13 +189,13 @@ export default async function AdminPage() {
         </div>
       </SectionCard>
 
-      {/* Motoristas */}
+      {/* Usuários */}
       <SectionCard
         icon={<Users className="h-6 w-6 text-white" />}
         iconBg="bg-gradient-to-br from-purple-500 to-purple-700"
-        title="Motoristas"
-        description="Gerencie os motoristas e seus vínculos com veículos"
-        href="/clientes"
+        title="Usuários"
+        description="Gerencie usuários, motoristas e seus perfis de acesso"
+        href="/usuarios"
       >
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col items-center gap-2 rounded-xl border bg-gray-50 py-5">
@@ -204,7 +204,7 @@ export default async function AdminPage() {
               Ativos
             </span>
             <span className="rounded-md bg-emerald-500 px-3 py-0.5 text-lg font-bold text-white">
-              {resumo.motoristasAtivos}
+              {resumo.usuariosAtivos}
             </span>
           </div>
           <div className="flex flex-col items-center gap-2 rounded-xl border bg-gray-50 py-5">
@@ -213,7 +213,7 @@ export default async function AdminPage() {
               Total
             </span>
             <span className="rounded-md bg-purple-500 px-3 py-0.5 text-lg font-bold text-white">
-              {resumo.totalMotoristas}
+              {resumo.totalUsuarios}
             </span>
           </div>
         </div>

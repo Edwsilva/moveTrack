@@ -1,11 +1,40 @@
 export type StatusPedido = "novo" | "em_andamento" | "finalizado" | "agendado" | "cancelado"
 
+export type PerfilUsuario = "motorista" | "financas" | "admin" | "user"
+export type StatusUsuario = "ativo" | "inativo" | "convidado"
+
+export interface Usuario {
+  id: string
+  user_id: string | null
+  nome: string
+  apelido: string | null
+  iniciais: string
+  cor: string
+  avatar_url: string | null
+  email: string | null
+  telefone: string | null
+  perfis: PerfilUsuario[]
+  status: StatusUsuario
+  created_at: string
+  updated_at: string
+}
+
+export interface Veiculo {
+  id: string
+  placa: string
+  nome: string
+  modelo: string | null
+  ativo: boolean
+  created_at: string
+}
+
 export interface Pedido {
   id: string
   status: StatusPedido
   created_at: string
 }
 
+/** @deprecated Use Usuario */
 export interface Motorista {
   id: string
   nome: string
@@ -15,13 +44,18 @@ export interface Motorista {
 
 export interface Localizacao {
   id: string
-  motorista_id: string
+  usuario_id: string
   latitude: number
   longitude: number
   precisao: number | null
   updated_at: string
 }
 
+export interface UsuarioComLocalizacao extends Usuario {
+  localizacao: Localizacao | null
+}
+
+/** @deprecated Use UsuarioComLocalizacao */
 export interface MotoristaComLocalizacao extends Motorista {
   localizacao: Localizacao | null
   ativo: boolean

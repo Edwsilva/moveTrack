@@ -28,6 +28,7 @@ const menuItems = [
   { label: "Veículos", href: "/veiculos", icon: Truck },
   { label: "Rotas", href: "/rotas", icon: Route },
   { label: "Rastreio", href: "/rastreio", icon: Map },
+  { label: "Usuários", href: "/usuarios", icon: Users },
   { label: "Clientes", href: "/clientes", icon: Users },
   { label: "Relatórios", href: "/relatorios", icon: BarChart3 },
   { label: "Chat", href: "/chat", icon: MessageSquare },
