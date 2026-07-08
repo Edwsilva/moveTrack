@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase-server"
+import { createClient } from "@/lib/supabase-server";
 import {
   Truck,
   Users,
@@ -11,11 +11,11 @@ import {
   FileText,
   BarChart3,
   ArrowRight,
-} from "lucide-react"
-import Link from "next/link"
+} from "lucide-react";
+import Link from "next/link";
 
 async function getResumo() {
-  const supabase = await createClient()
+  const supabase = await createClient();
 
   const [
     { count: totalVeiculos },
@@ -26,15 +26,27 @@ async function getResumo() {
     { count: viagensHoje },
   ] = await Promise.all([
     supabase.from("veiculos").select("*", { count: "exact", head: true }),
-    supabase.from("veiculos").select("*", { count: "exact", head: true }).eq("ativo", true),
+    supabase
+      .from("veiculos")
+      .select("*", { count: "exact", head: true })
+      .eq("ativo", true),
     supabase.from("usuarios").select("*", { count: "exact", head: true }),
-    supabase.from("usuarios").select("*", { count: "exact", head: true }).eq("status", "ativo"),
-    supabase.from("bases").select("*", { count: "exact", head: true }).eq("ativa", true),
-    supabase.from("eventos_base").select("*", { count: "exact", head: true }).gte(
-      "entrada_at",
-      new Date(new Date().setHours(0, 0, 0, 0)).toISOString()
-    ),
-  ])
+    supabase
+      .from("usuarios")
+      .select("*", { count: "exact", head: true })
+      .eq("status", "ativo"),
+    supabase
+      .from("bases")
+      .select("*", { count: "exact", head: true })
+      .eq("ativa", true),
+    supabase
+      .from("eventos_base")
+      .select("*", { count: "exact", head: true })
+      .gte(
+        "entrada_at",
+        new Date(new Date().setHours(0, 0, 0, 0)).toISOString(),
+      ),
+  ]);
 
   return {
     totalVeiculos: totalVeiculos ?? 0,
@@ -43,13 +55,13 @@ async function getResumo() {
     usuariosAtivos: usuariosAtivos ?? 0,
     totalBases: totalBases ?? 0,
     viagensHoje: viagensHoje ?? 0,
-  }
+  };
 }
 
 interface StatCardProps {
-  label: string
-  value: number
-  color: "green" | "blue" | "orange" | "purple"
+  label: string;
+  value: number;
+  color: "green" | "blue" | "orange" | "purple";
 }
 
 function StatCard({ label, value, color }: StatCardProps) {
@@ -58,31 +70,44 @@ function StatCard({ label, value, color }: StatCardProps) {
     blue: "bg-blue-50 text-blue-700 border-blue-100",
     orange: "bg-orange-50 text-orange-700 border-orange-100",
     purple: "bg-purple-50 text-purple-700 border-purple-100",
-  }
+  };
 
   return (
-    <div className={`rounded-lg border px-4 py-3 flex flex-col gap-1 ${colors[color]}`}>
-      <span className="text-xs font-semibold uppercase tracking-wide opacity-70">{label}</span>
+    <div
+      className={`rounded-lg border px-4 py-3 flex flex-col gap-1 ${colors[color]}`}
+    >
+      <span className="text-xs font-semibold uppercase tracking-wide opacity-70">
+        {label}
+      </span>
       <span className="text-3xl font-bold">{value}</span>
     </div>
-  )
+  );
 }
 
 interface SectionCardProps {
-  icon: React.ReactNode
-  iconBg: string
-  title: string
-  description: string
-  href?: string
-  children?: React.ReactNode
+  icon: React.ReactNode;
+  iconBg: string;
+  title: string;
+  description: string;
+  href?: string;
+  children?: React.ReactNode;
 }
 
-function SectionCard({ icon, iconBg, title, description, href, children }: SectionCardProps) {
+function SectionCard({
+  icon,
+  iconBg,
+  title,
+  description,
+  href,
+  children,
+}: SectionCardProps) {
   return (
     <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-5">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-4">
-          <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${iconBg}`}>
+          <div
+            className={`flex h-12 w-12 items-center justify-center rounded-xl ${iconBg}`}
+          >
             {icon}
           </div>
           <div>
@@ -102,12 +127,12 @@ function SectionCard({ icon, iconBg, title, description, href, children }: Secti
       </div>
       {children}
     </div>
-  )
+  );
 }
 
 interface DicaProps {
-  icon: React.ReactNode
-  texto: string
+  icon: React.ReactNode;
+  texto: string;
 }
 
 function Dica({ icon, texto }: DicaProps) {
@@ -116,18 +141,20 @@ function Dica({ icon, texto }: DicaProps) {
       <span className="shrink-0 text-muted-foreground">{icon}</span>
       {texto}
     </div>
-  )
+  );
 }
 
 export default async function AdminPage() {
-  const resumo = await getResumo()
+  const resumo = await getResumo();
+  // console.log("Resumo do sistema:", resumo);
 
   return (
     <div className="space-y-6 max-w-5xl">
-
       {/* Cabeçalho */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Painel Administrativo</h1>
+        <h1 className="text-2xl font-bold text-gray-900">
+          Painel Administrativo
+        </h1>
         <p className="text-sm text-muted-foreground">
           Visão geral do sistema de rastreamento e gestão de entregas.
         </p>
@@ -141,12 +168,36 @@ export default async function AdminPage() {
         description="Situação atual de toda a operação"
       >
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <StatCard label="Veículos ativos" value={resumo.veiculosAtivos} color="green" />
-          <StatCard label="Total de veículos" value={resumo.totalVeiculos} color="blue" />
-          <StatCard label="Viagens hoje" value={resumo.viagensHoje} color="orange" />
-          <StatCard label="Usuários ativos" value={resumo.usuariosAtivos} color="green" />
-          <StatCard label="Total usuários" value={resumo.totalUsuarios} color="purple" />
-          <StatCard label="Bases cadastradas" value={resumo.totalBases} color="blue" />
+          <StatCard
+            label="Veículos ativos"
+            value={resumo.veiculosAtivos}
+            color="green"
+          />
+          <StatCard
+            label="Total de veículos"
+            value={resumo.totalVeiculos}
+            color="blue"
+          />
+          <StatCard
+            label="Viagens hoje"
+            value={resumo.viagensHoje}
+            color="orange"
+          />
+          <StatCard
+            label="Usuários ativos"
+            value={resumo.usuariosAtivos}
+            color="green"
+          />
+          <StatCard
+            label="Total usuários"
+            value={resumo.totalUsuarios}
+            color="purple"
+          />
+          <StatCard
+            label="Bases cadastradas"
+            value={resumo.totalBases}
+            color="blue"
+          />
         </div>
       </SectionCard>
 
@@ -174,7 +225,7 @@ export default async function AdminPage() {
               Em campo
             </span>
             <span className="rounded-md bg-cyan-500 px-3 py-0.5 text-lg font-bold text-white">
-              {resumo.usuariosAtivos}
+              {resumo.viagensHoje}
             </span>
           </div>
           <div className="flex flex-col items-center gap-2 rounded-xl border bg-gray-50 py-5">
@@ -253,7 +304,6 @@ export default async function AdminPage() {
           />
         </div>
       </SectionCard>
-
     </div>
-  )
+  );
 }

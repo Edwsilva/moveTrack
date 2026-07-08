@@ -27,7 +27,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-      console.log("[Auth] session user:", session?.user)
       setUser(session?.user ?? null)
       setLoading(false)
     })

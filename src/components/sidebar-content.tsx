@@ -13,6 +13,7 @@ import {
   LogOut,
   Droplets,
   Map,
+  DollarSign,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -22,23 +23,28 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "@/components/sidebar-provider";
 
+import { useUsuario } from "@/lib/use-usuario"
+import type { PerfilUsuario } from "@/lib/types"
+
 const menuItems = [
-  { label: "Inicio", href: "/inicio", icon: Package },
-  { label: "Pedidos", href: "/pedidos", icon: Package },
-  { label: "Veículos", href: "/veiculos", icon: Truck },
-  { label: "Rotas", href: "/rotas", icon: Route },
-  { label: "Rastreio", href: "/rastreio", icon: Map },
-  { label: "Usuários", href: "/usuarios", icon: Users },
-  { label: "Clientes", href: "/clientes", icon: Users },
-  { label: "Relatórios", href: "/relatorios", icon: BarChart3 },
-  { label: "Chat", href: "/chat", icon: MessageSquare },
-  { label: "Modo Admin", href: "/admin", icon: Shield },
+  { label: "Inicio", href: "/inicio", icon: Package, perfis: ["admin", "motorista", "financas", "user"] },
+  { label: "Pedidos", href: "/pedidos", icon: Package, perfis: ["admin", "motorista"] },
+  { label: "Veículos", href: "/veiculos", icon: Truck, perfis: ["admin"] },
+  { label: "Rotas", href: "/rotas", icon: Route, perfis: ["admin"] },
+  { label: "Rastreio", href: "/rastreio", icon: Map, perfis: ["admin"] },
+  { label: "Usuários", href: "/usuarios", icon: Users, perfis: ["admin"] },
+  { label: "Clientes", href: "/clientes", icon: Users, perfis: ["admin"] },
+  { label: "Finanças", href: "/financas", icon: DollarSign, perfis: ["admin", "financas"] },
+  { label: "Relatórios", href: "/relatorios", icon: BarChart3, perfis: ["admin"] },
+  { label: "Chat", href: "/chat", icon: MessageSquare, perfis: ["admin", "motorista", "financas", "user"] },
+  { label: "Modo Admin", href: "/admin", icon: Shield, perfis: ["admin"] },
 ];
 
 export function SidebarContent({ onNav }: { onNav?: () => void }) {
   const pathname = usePathname();
   const { user, signOut } = useAuth();
   const { collapsed } = useSidebar();
+  const { usuario } = useUsuario();
 
   const displayName =
     user?.user_metadata?.full_name ??
@@ -46,12 +52,13 @@ export function SidebarContent({ onNav }: { onNav?: () => void }) {
     user?.email ??
     "Usuário";
 
-  const avatarUrl = user?.user_metadata?.avatar_url;
+  const avatarUrl = usuario?.avatar_url ?? user?.user_metadata?.avatar_url;
 
-  console.log("[Sidebar] user:", user);
-  console.log("[Sidebar] metadata:", user?.user_metadata);
-  console.log("[Sidebar] displayName:", displayName);
-  console.log("[Sidebar] avatarUrl:", avatarUrl);
+  const userPerfis = usuario?.perfis ?? ["user"];
+
+  const filteredMenuItems = menuItems.filter((item) =>
+    item.perfis.some((perfil) => userPerfis.includes(perfil as PerfilUsuario))
+  );
 
   const initials = displayName
     .split(" ")
@@ -79,7 +86,7 @@ export function SidebarContent({ onNav }: { onNav?: () => void }) {
       {/* Navigation */}
       <ScrollArea className="px-3 py-2">
         <nav className="flex flex-col gap-1">
-          {menuItems.map((item) => {
+          {filteredMenuItems.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
             return collapsed ? (
