@@ -1,16 +1,84 @@
-import { Truck } from "lucide-react"
+import { createClient } from "@/lib/supabase-server"
+import { VeiculosLista } from "./veiculos-lista"
+import type { Veiculo, Usuario } from "@/lib/types"
 
-export default function VeiculosPage() {
+interface VeiculoComMotorista extends Veiculo {
+  motorista_nome: string | null
+  motorista_id: string | null
+}
+
+async function getVeiculos(): Promise<{ veiculos: VeiculoComMotorista[]; total: number }> {
+  const supabase = await createClient()
+
+  const { data, count, error } = await supabase
+    .from("veiculos")
+    .select(`
+      *,
+      usuario_veiculo!inner (
+        usuario_id,
+        usuarios!inner (
+          id,
+          nome
+        )
+      )
+    `, { count: "exact" })
+    .order("nome", { ascending: true })
+
+  if (error) {
+    console.error("[veiculos] erro ao buscar:", error.message)
+    return { veiculos: [], total: 0 }
+  }
+
+  const veiculos = (data ?? []).map((v) => {
+    const vinculo = Array.isArray(v.usuario_veiculo) ? v.usuario_veiculo[0] : v.usuario_veiculo
+    const usuario = vinculo?.usuarios
+
+    return {
+      id: v.id,
+      placa: v.placa,
+      nome: v.nome,
+      modelo: v.modelo,
+      ativo: v.ativo,
+      created_at: v.created_at,
+      motorista_nome: usuario?.nome ?? null,
+      motorista_id: vinculo?.usuario_id ?? null,
+    } as VeiculoComMotorista
+  })
+
+  return { veiculos, total: count ?? 0 }
+}
+
+async function getMotoristas(): Promise<Usuario[]> {
+  const supabase = await createClient()
+
+  const { data, error } = await supabase
+    .from("usuarios")
+    .select("*")
+    .contains("perfis", ["motorista"])
+    .eq("status", "ativo")
+    .order("nome", { ascending: true })
+
+  if (error) {
+    console.error("[motoristas] erro ao buscar:", error.message)
+    return []
+  }
+
+  return (data as Usuario[]) ?? []
+}
+
+export default async function VeiculosPage() {
+  const [veiculosResult, motoristas] = await Promise.all([
+    getVeiculos(),
+    getMotoristas(),
+  ])
+
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Veículos</h1>
-      <p className="text-muted-foreground">Gerencie os caminhões pipa da frota.</p>
-      <div className="flex items-center justify-center rounded-xl border-2 border-dashed p-12 text-muted-foreground">
-        <div className="flex flex-col items-center gap-2">
-          <Truck className="h-8 w-8" />
-          <span>Nenhum veículo cadastrado</span>
-        </div>
-      </div>
+    <div className="max-w-5xl">
+      <VeiculosLista
+        veiculos={veiculosResult.veiculos}
+        motoristas={motoristas}
+        total={veiculosResult.total}
+      />
     </div>
   )
 }

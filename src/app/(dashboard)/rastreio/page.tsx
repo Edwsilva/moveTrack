@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { createClient } from "@/lib/supabase";
-import type { Localizacao, Motorista } from "@/lib/types";
+import { useUsuario } from "@/lib/use-usuario";
+import type { Usuario, Localizacao } from "@/lib/types";
 import type { MarcadorMapa } from "@/components/mapa";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -11,15 +12,21 @@ import { cn } from "@/lib/utils";
 
 const Mapa = dynamic(
   () => import("@/components/mapa").then((mod) => ({ default: mod.Mapa })),
-  { ssr: false, loading: () => <p className="text-muted-foreground p-4">Carregando mapa...</p> },
+  {
+    ssr: false,
+    loading: () => (
+      <p className="text-muted-foreground p-4">Carregando mapa...</p>
+    ),
+  },
 );
 
-interface MotoristaComLocalizacao extends Motorista {
-  localizacao: Localizacao | null
+interface MotoristaComLocalizacao extends Usuario {
+  localizacao: Localizacao | null;
 }
 
 export default function RastreioPage() {
   const supabase = createClient();
+  const { usuario } = useUsuario();
   const [motoristas, setMotoristas] = useState<MotoristaComLocalizacao[]>([]);
   const [agora, setAgora] = useState(() => Date.now());
 
@@ -29,14 +36,30 @@ export default function RastreioPage() {
   }, []);
 
   useEffect(() => {
+    if (!usuario?.perfis?.includes("admin")) return;
+
     function fetchMotoristas() {
       supabase
-        .from("motoristas")
-        .select("*, localizacao:localizacoes(*)")
-        .then(({ data }) => {
-          if (data) {
-            setMotoristas(data as unknown as MotoristaComLocalizacao[]);
-          }
+        .from("usuarios")
+        .select("*")
+        .contains("perfis", ["motorista"])
+        .then(async ({ data: motoristas }) => {
+          if (!motoristas) return;
+
+          const { data: localizacoes } = await supabase
+            .from("localizacoes")
+            .select("*");
+
+          const locMap = new Map(
+            (localizacoes ?? []).map((l) => [l.usuario_id, l]),
+          );
+
+          setMotoristas(
+            motoristas.map((m) => ({
+              ...m,
+              localizacao: locMap.get(m.id) ?? null,
+            })) as unknown as MotoristaComLocalizacao[],
+          );
         });
     }
 
@@ -54,7 +77,7 @@ export default function RastreioPage() {
     return () => {
       supabase.removeChannel(canal);
     };
-  }, [supabase]);
+  }, [supabase, usuario]);
 
   function tempoRelativo(iso: string): string {
     const diff = agora - new Date(iso).getTime();
@@ -66,7 +89,12 @@ export default function RastreioPage() {
   }
 
   const marcadores: MarcadorMapa[] = motoristas
-    .filter((m) => m.localizacao)
+    .filter(
+      (m) =>
+        m.localizacao &&
+        typeof m.localizacao.latitude === "number" &&
+        typeof m.localizacao.longitude === "number",
+    )
     .map((m) => ({
       id: m.id,
       latitude: m.localizacao!.latitude,
@@ -102,9 +130,7 @@ export default function RastreioPage() {
                     key={m.id}
                     className={cn(
                       "flex items-center gap-3 rounded-lg px-3 py-2 transition-colors",
-                      m.localizacao
-                        ? "hover:bg-muted/50"
-                        : "opacity-50",
+                      m.localizacao ? "hover:bg-muted/50" : "opacity-50",
                     )}
                   >
                     <Avatar className="h-8 w-8">
@@ -126,7 +152,9 @@ export default function RastreioPage() {
                     <span
                       className={cn(
                         "h-2 w-2 shrink-0 rounded-full",
-                        m.localizacao ? "bg-green-500" : "bg-muted-foreground/30",
+                        m.localizacao
+                          ? "bg-green-500"
+                          : "bg-muted-foreground/30",
                       )}
                     />
                   </div>

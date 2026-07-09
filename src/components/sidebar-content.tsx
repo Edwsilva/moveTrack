@@ -14,6 +14,7 @@ import {
   Droplets,
   Map,
   DollarSign,
+  LocateFixed,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -37,6 +38,7 @@ const menuItems = [
   { label: "Finanças", href: "/financas", icon: DollarSign, perfis: ["admin", "financas"] },
   { label: "Relatórios", href: "/relatorios", icon: BarChart3, perfis: ["admin"] },
   { label: "Chat", href: "/chat", icon: MessageSquare, perfis: ["admin", "motorista", "financas", "user"] },
+  { label: "Minha Localização", href: "/minha-localizacao", icon: LocateFixed, perfis: ["motorista"] },
   { label: "Modo Admin", href: "/admin", icon: Shield, perfis: ["admin"] },
 ];
 

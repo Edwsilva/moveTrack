@@ -69,6 +69,15 @@ export interface ItemEntrega {
   volumeLitros: number
 }
 
+export interface Base {
+  id: string
+  nome: string
+  latitude: number
+  longitude: number
+  raio_metros: number
+  ativa: boolean
+}
+
 export interface PedidoCompleto {
   id: string
   numero: string
