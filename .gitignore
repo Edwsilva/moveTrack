@@ -39,3 +39,5 @@ pedi.tsx
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+certificates

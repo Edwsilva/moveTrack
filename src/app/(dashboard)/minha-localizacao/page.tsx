@@ -28,7 +28,12 @@ interface Posicao {
   precisao: number | null;
 }
 
-function haversine(lat1: number, lng1: number, lat2: number, lng2: number): number {
+function haversine(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number,
+): number {
   const R = 6371e3;
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
@@ -148,16 +153,45 @@ export default function MinhaLocalizacaoPage() {
         enviarLocalizacao(p.latitude, p.longitude, p.precisao);
       };
 
-      const onError = () => setErro("Permissão de localização negada.");
+      const onError = (error: GeolocationPositionError) => {
+        console.error("[geolocation] Erro:", error.code, error.message);
+
+        if (error.code === 1) {
+          // PERMISSION_DENIED
+          const isSecure = window.location.protocol === "https:";
+          if (!isSecure) {
+            setErro(
+              "Acesso negado. A localização requer HTTPS em dispositivos móveis. " +
+                "Acesse via HTTPS ou use o computador para testar.",
+            );
+          } else {
+            setErro(
+              "Permissão de localização negada.\n\n" +
+                "Para resolver:\n" +
+                "1. Toque no cadeado/ícone de segurança na barra de endereço\n" +
+                "2. Em 'Localização', selecione 'Permitir'\n" +
+                "3. Ou vá em Configurações do navegador > Privacidade > Localização\n" +
+                "4. Remova este site da lista e adicione novamente",
+            );
+          }
+        } else if (error.code === 2) {
+          setErro("Localização indisponível. Verifique se o GPS está ativado.");
+        } else if (error.code === 3) {
+          setErro("Tempo esgotado ao obter localização. Tente novamente.");
+        } else {
+          setErro("Erro ao obter localização.");
+        }
+      };
 
       navigator.geolocation.getCurrentPosition(onPosicao, onError, {
         enableHighAccuracy: true,
+        timeout: 15000,
       });
 
       const id = navigator.geolocation.watchPosition(onPosicao, onError, {
         enableHighAccuracy: true,
-        maximumAge: 5000,
-        timeout: 10000,
+        maximumAge: 0,
+        timeout: 30000,
       });
 
       watchIdRef.current = id;
@@ -171,7 +205,7 @@ export default function MinhaLocalizacaoPage() {
     [veiculoId, buscarVeiculoAtivo, enviarLocalizacao, carregarBases],
   );
 
-  const pararCompartilhamento = useCallback(() => {
+  const pararCompartilhamento = useCallback(async () => {
     if (watchIdRef.current !== null) {
       navigator.geolocation.clearWatch(watchIdRef.current);
     }
@@ -180,7 +214,15 @@ export default function MinhaLocalizacaoPage() {
     setPosicao(null);
     localStorage.removeItem(STORAGE_KEY);
     geofenceStateRef.current.clear();
-  }, []);
+
+    // Remove a localização do banco quando para de compartilhar
+    if (usuario) {
+      await supabase
+        .from("localizacoes")
+        .delete()
+        .eq("usuario_id", usuario.id);
+    }
+  }, [usuario, supabase]);
 
   useEffect(() => {
     let mounted = true;
@@ -291,20 +333,23 @@ export default function MinhaLocalizacaoPage() {
         <Mapa
           marcadores={marcadores}
           centro={
-            posicao
-              ? [posicao.latitude, posicao.longitude]
-              : [-22.744, -42.859]
+            posicao ? [posicao.latitude, posicao.longitude] : [-22.744, -42.859]
           }
           zoom={posicao ? 16 : 13}
         />
       </div>
 
       {compartilhando && posicao && (
-        <div className="flex items-center gap-2 rounded-lg border bg-muted/30 px-4 py-2 text-sm text-muted-foreground">
-          <Navigation className="h-4 w-4 animate-pulse text-green-500" />
-          Compartilhando localização em tempo real
-          {posicao.precisao &&
-            ` (precisão de ~${Math.round(posicao.precisao)}m)`}
+        <div className="flex flex-col gap-1 rounded-lg border bg-muted/30 px-4 py-2 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2">
+            <Navigation className="h-4 w-4 animate-pulse text-green-500" />
+            Compartilhando localização em tempo real
+            {posicao.precisao &&
+              ` (precisão de ~${Math.round(posicao.precisao)}m)`}
+          </div>
+          <div className="text-xs font-mono">
+            Lat: {posicao.latitude.toFixed(8)} | Lng: {posicao.longitude.toFixed(8)}
+          </div>
         </div>
       )}
     </div>

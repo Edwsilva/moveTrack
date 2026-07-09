@@ -24,6 +24,12 @@ interface MotoristaComLocalizacao extends Usuario {
   localizacao: Localizacao | null;
 }
 
+function isOnline(localizacao: Localizacao | null): boolean {
+  if (!localizacao) return false;
+  // Considera online se atualizado nos últimos 5 minutos
+  return new Date(localizacao.updated_at).getTime() > Date.now() - 5 * 60 * 1000;
+}
+
 export default function RastreioPage() {
   const supabase = createClient();
   const { usuario } = useUsuario();
@@ -93,7 +99,9 @@ export default function RastreioPage() {
       (m) =>
         m.localizacao &&
         typeof m.localizacao.latitude === "number" &&
-        typeof m.localizacao.longitude === "number",
+        typeof m.localizacao.longitude === "number" &&
+        // Só mostra localizações atualizadas nos últimos 5 minutos
+        new Date(m.localizacao.updated_at).getTime() > Date.now() - 5 * 60 * 1000,
     )
     .map((m) => ({
       id: m.id,
@@ -125,40 +133,43 @@ export default function RastreioPage() {
                 Motoristas ({motoristas.length})
               </h3>
               <div className="flex flex-col gap-1">
-                {motoristas.map((m) => (
-                  <div
-                    key={m.id}
-                    className={cn(
-                      "flex items-center gap-3 rounded-lg px-3 py-2 transition-colors",
-                      m.localizacao ? "hover:bg-muted/50" : "opacity-50",
-                    )}
-                  >
-                    <Avatar className="h-8 w-8">
-                      <AvatarFallback
-                        style={{ backgroundColor: m.cor }}
-                        className="text-xs text-white"
-                      >
-                        {m.iniciais}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{m.nome}</p>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {m.localizacao
-                          ? tempoRelativo(m.localizacao.updated_at)
-                          : "Offline"}
-                      </p>
-                    </div>
-                    <span
+                {motoristas.map((m) => {
+                  const online = isOnline(m.localizacao);
+                  return (
+                    <div
+                      key={m.id}
                       className={cn(
-                        "h-2 w-2 shrink-0 rounded-full",
-                        m.localizacao
-                          ? "bg-green-500"
-                          : "bg-muted-foreground/30",
+                        "flex items-center gap-3 rounded-lg px-3 py-2 transition-colors",
+                        online ? "hover:bg-muted/50" : "opacity-50",
                       )}
-                    />
-                  </div>
-                ))}
+                    >
+                      <Avatar className="h-8 w-8">
+                        <AvatarFallback
+                          style={{ backgroundColor: m.cor }}
+                          className="text-xs text-white"
+                        >
+                          {m.iniciais}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium">{m.nome}</p>
+                        <p className="truncate text-xs text-muted-foreground">
+                          {m.localizacao
+                            ? tempoRelativo(m.localizacao.updated_at)
+                            : "Offline"}
+                        </p>
+                      </div>
+                      <span
+                        className={cn(
+                          "h-2 w-2 shrink-0 rounded-full",
+                          online
+                            ? "bg-green-500"
+                            : "bg-muted-foreground/30",
+                        )}
+                      />
+                    </div>
+                  );
+                })}
 
                 {motoristas.length === 0 && (
                   <p className="p-4 text-center text-sm text-muted-foreground">

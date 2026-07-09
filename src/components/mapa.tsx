@@ -59,7 +59,7 @@ export function Mapa({
   useEffect(() => {
     centroRef.current = centro;
     zoomRef.current = zoom;
-  });
+  }, [centro, zoom]);
 
   useEffect(() => {
     if (!containerRef.current || mapaRef.current) return;
@@ -85,6 +85,14 @@ export function Mapa({
       marcadoresAtuais.clear();
     };
   }, []);
+
+  // Atualiza centro quando mudar
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa) return;
+
+    mapa.flyTo(centro, zoom, { duration: 1 });
+  }, [centro, zoom]);
 
   useEffect(() => {
     const mapa = mapaRef.current;
