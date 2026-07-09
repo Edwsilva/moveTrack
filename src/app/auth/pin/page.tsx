@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useRef, useCallback } from "react"
-import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { Droplets, Phone, ArrowLeft, Loader2, Shield } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -11,7 +10,6 @@ import Link from "next/link"
 type Step = "phone" | "pin"
 
 export default function PinLoginPage() {
-  const router = useRouter()
   const [step, setStep] = useState<Step>("phone")
   const [phone, setPhone] = useState("")
   const [pin, setPin] = useState(["", "", "", ""])
@@ -92,9 +90,13 @@ export default function PinLoginPage() {
         return
       }
 
+      // Aguarda um momento para garantir que os cookies foram salvos
+      await new Promise((resolve) => setTimeout(resolve, 300))
+
       toast.success(`Bem-vindo, ${data.user.nome}!`)
-      router.refresh()
-      router.push("/inicio")
+      
+      // Força reload completo para garantir que a sessão seja reconhecida
+      window.location.href = "/inicio"
     } catch {
       toast.error("Erro de conexão")
       setPin(["", "", "", ""])
