@@ -93,8 +93,8 @@ export default function PinLoginPage() {
       }
 
       toast.success(`Bem-vindo, ${data.user.nome}!`)
-      router.push("/inicio")
       router.refresh()
+      router.push("/inicio")
     } catch {
       toast.error("Erro de conexão")
       setPin(["", "", "", ""])
