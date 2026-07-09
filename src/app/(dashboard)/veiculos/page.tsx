@@ -14,9 +14,9 @@ async function getVeiculos(): Promise<{ veiculos: VeiculoComMotorista[]; total: 
     .from("veiculos")
     .select(`
       *,
-      usuario_veiculo!inner (
+      usuario_veiculo (
         usuario_id,
-        usuarios!inner (
+        usuarios (
           id,
           nome
         )
@@ -30,8 +30,9 @@ async function getVeiculos(): Promise<{ veiculos: VeiculoComMotorista[]; total: 
   }
 
   const veiculos = (data ?? []).map((v) => {
-    const vinculo = Array.isArray(v.usuario_veiculo) ? v.usuario_veiculo[0] : v.usuario_veiculo
-    const usuario = vinculo?.usuarios
+    const vinculos = Array.isArray(v.usuario_veiculo) ? v.usuario_veiculo : []
+    const vinculoAtivo = vinculos.find((uv: { fim: string | null }) => !uv.fim) ?? vinculos[0]
+    const usuario = vinculoAtivo?.usuarios
 
     return {
       id: v.id,
@@ -41,7 +42,7 @@ async function getVeiculos(): Promise<{ veiculos: VeiculoComMotorista[]; total: 
       ativo: v.ativo,
       created_at: v.created_at,
       motorista_nome: usuario?.nome ?? null,
-      motorista_id: vinculo?.usuario_id ?? null,
+      motorista_id: vinculoAtivo?.usuario_id ?? null,
     } as VeiculoComMotorista
   })
 
