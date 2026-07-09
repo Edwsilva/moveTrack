@@ -244,6 +244,7 @@ export function VeiculosLista({ veiculos, motoristas, total }: VeiculosListaProp
             <div className="space-y-2">
               <label className="text-sm font-medium text-gray-700">Motorista</label>
               <select
+                key={`${veiculoSelecionado?.id}-${dialogOpen}`}
                 value={motoristaId}
                 onChange={(e) => setMotoristaId(e.target.value)}
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"

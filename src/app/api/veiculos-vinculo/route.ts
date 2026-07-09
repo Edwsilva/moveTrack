@@ -48,18 +48,39 @@ export async function POST(request: Request) {
     )
   }
 
+  // Verifica se o motorista já está vinculado a outro veículo
   const { data: vinculoExistente } = await supabase
     .from("usuario_veiculo")
-    .select("id")
+    .select("id, veiculo_id")
     .eq("usuario_id", usuario_id)
     .is("fim", null)
     .maybeSingle()
 
-  if (vinculoExistente) {
-    await supabase
-      .from("usuario_veiculo")
-      .update({ fim: new Date().toISOString() })
-      .eq("id", vinculoExistente.id)
+  if (vinculoExistente && vinculoExistente.veiculo_id !== veiculo_id) {
+    // Busca o nome do veículo para mensagem mais clara
+    const { data: veiculoAtual } = await supabase
+      .from("veiculos")
+      .select("nome, placa")
+      .eq("id", vinculoExistente.veiculo_id)
+      .single()
+
+    const nomeVeiculo = veiculoAtual ? `${veiculoAtual.nome} (${veiculoAtual.placa})` : "outro veículo"
+
+    return NextResponse.json(
+      { error: `Este motorista já está vinculado ao veículo ${nomeVeiculo}. Desvincule antes de criar um novo vínculo.` },
+      { status: 409 },
+    )
+  }
+
+  // Fecha vínculos anteriores do veículo (se houver)
+  const { error: updateError } = await supabase
+    .from("usuario_veiculo")
+    .update({ fim: new Date().toISOString() })
+    .eq("veiculo_id", veiculo_id)
+    .is("fim", null)
+
+  if (updateError) {
+    console.error("[veiculos-vinculo] erro ao fechar vinculos:", updateError.message)
   }
 
   const { error } = await supabase.from("usuario_veiculo").insert({
