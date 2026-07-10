@@ -51,6 +51,7 @@ export default function MinhaLocalizacaoPage() {
   const [compartilhando, setCompartilhando] = useState(false);
   const [posicao, setPosicao] = useState<Posicao | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  const [avisoGps, setAvisoGps] = useState<string | null>(null);
   const [veiculoId, setVeiculoId] = useState<string | null>(null);
   const [bases, setBases] = useState<Base[]>([]);
 
@@ -131,6 +132,16 @@ export default function MinhaLocalizacaoPage() {
         return;
       }
 
+      const isSecure = window.location.protocol === "https:";
+      if (!isSecure) {
+        setAvisoGps(
+          "Acesso via HTTP detectado. Em dispositivos móveis, a localização GPS de alta precisão só funciona via HTTPS. " +
+            "A precisão pode ser muito baixa (~2km). Use HTTPS para resultados precisos.",
+        );
+      } else {
+        setAvisoGps(null);
+      }
+
       const veiculo = veiculoId ?? (await buscarVeiculoAtivo());
       if (!veiculo) {
         setErro(
@@ -151,6 +162,19 @@ export default function MinhaLocalizacaoPage() {
         };
         setPosicao(p);
         enviarLocalizacao(p.latitude, p.longitude, p.precisao);
+
+        if (p.precisao && p.precisao > 500) {
+          setAvisoGps(
+            `Precisão GPS muito baixa (~${Math.round(p.precisao)}m). ` +
+              "A localização pode estar incorreta. Verifique se o GPS está ativado e se o acesso é via HTTPS.",
+          );
+        } else if (!isSecure) {
+          setAvisoGps(
+            "Acesso via HTTP detectado. A precisão pode ser baixa. Use HTTPS para melhor precisão.",
+          );
+        } else {
+          setAvisoGps(null);
+        }
       };
 
       const onError = (error: GeolocationPositionError) => {
@@ -212,6 +236,7 @@ export default function MinhaLocalizacaoPage() {
     watchIdRef.current = null;
     setCompartilhando(false);
     setPosicao(null);
+    setAvisoGps(null);
     localStorage.removeItem(STORAGE_KEY);
     geofenceStateRef.current.clear();
 
@@ -326,6 +351,12 @@ export default function MinhaLocalizacaoPage() {
       {erro && (
         <div className="rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">
           {erro}
+        </div>
+      )}
+
+      {avisoGps && !erro && (
+        <div className="rounded-lg border border-yellow-500/50 bg-yellow-500/10 p-3 text-sm text-yellow-600 dark:text-yellow-400">
+          {avisoGps}
         </div>
       )}
 
