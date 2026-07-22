@@ -29,7 +29,7 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const publicAuthRoutes = ["/auth/login", "/auth/pin"]
+  const publicAuthRoutes = ["/auth/login", "/auth/pin", "/auth/callback", "/auth/update-password"]
   const isAuthPage = publicAuthRoutes.includes(request.nextUrl.pathname)
 
   if (!user && !isAuthPage) {

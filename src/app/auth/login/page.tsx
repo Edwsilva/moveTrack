@@ -35,6 +35,41 @@ export default function LoginPage() {
     router.refresh()
   }
 
+  const handleForgotPassword = async () => {
+    if (!email) {
+      toast.error("Digite seu email primeiro")
+      return
+    }
+
+    setLoading(true)
+
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/auth/callback`,
+    })
+
+    if (error) {
+      const isRateLimit = error.message.includes("rate limit")
+
+      if (isRateLimit && process.env.NODE_ENV === "development") {
+        toast.success("Modo dev: redirecionando para redefinição de senha")
+        setLoading(false)
+        router.push("/auth/update-password")
+        return
+      }
+
+      toast.error(
+        isRateLimit
+          ? "Muitas tentativas. Aguarde um minuto e tente novamente."
+          : error.message
+      )
+      setLoading(false)
+      return
+    }
+
+    toast.success("Email de recuperação enviado! Verifique sua caixa de entrada.")
+    setLoading(false)
+  }
+
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-sm space-y-6">
@@ -63,9 +98,18 @@ export default function LoginPage() {
             />
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-medium" htmlFor="password">
-              Senha
-            </label>
+            <div className="flex items-center justify-between">
+              <label className="text-sm font-medium" htmlFor="password">
+                Senha
+              </label>
+              <button
+                type="button"
+                onClick={handleForgotPassword}
+                className="text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                Esqueceu a senha?
+              </button>
+            </div>
             <Input
               id="password"
               type="password"

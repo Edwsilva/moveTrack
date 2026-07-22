@@ -327,7 +327,6 @@ export default function MinhaLocalizacaoPage() {
         <div className="flex items-center gap-2">
           {compartilhando ? (
             <Button
-              variant="destructive"
               size="sm"
               onClick={pararCompartilhamento}
               className="gap-1.5"
