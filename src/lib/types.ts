@@ -42,6 +42,31 @@ export interface Motorista {
   cor: string
 }
 
+export type TipoCliente = "PF" | "PJ"
+
+export interface Cliente {
+  id: string
+  nome: string
+  tipo_cliente: TipoCliente
+  cpf: string | null
+  cnpj: string | null
+  telefone: string | null
+  whatsapp: string | null
+  email: string | null
+  email_financeiro: string | null
+  cep: string | null
+  endereco: string | null
+  numero: string | null
+  complemento: string | null
+  observacoes: string | null
+  observacoes_endereco: string | null
+  latitude: number | null
+  longitude: number | null
+  ativo: boolean
+  created_at: string
+  updated_at: string
+}
+
 export interface Localizacao {
   id: string
   usuario_id: string
