@@ -19,6 +19,7 @@ import {
 import { isValidCPF, isValidCNPJ, formatCPF, formatCNPJ, formatPhone, formatCEP } from "@/lib/cpf-cnpj"
 import type { Cliente } from "@/lib/types"
 import { useCepSearch } from "@/hooks/useCepSearch"
+import { useDebounce } from "@/hooks/useDebounce"
 
 // SCHEMA COM VALIDAÇÕES MELHORADAS
 const schema = z.object({
@@ -140,7 +141,7 @@ const DEFAULT_VALUES: FormInput = {
 
 export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteFormProps) {
   const [loading, setLoading] = useState(false)
-  const { buscarCep, buscando: buscandoCep } = useCepSearch()
+  const { buscarCep } = useCepSearch()
   const isEditing = !!cliente
 
   const {
@@ -159,6 +160,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
 
   const tipoCliente = watch("tipo_cliente")
   const cepValue = watch("cep")
+  const debouncedCepValue = useDebounce(cepValue, 500)
 
   // Memoizado para evitar recriação
   const isPF = tipoCliente === "PF"
@@ -192,32 +194,21 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
     }
   }, [open, cliente, reset])
 
-  // Efeito para buscar CEP com debounce
   useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      const cep = cepValue?.replace(/\D/g, "")
-      if (cep && cep.length === 8) {
-        handleBuscarCep()
-      }
-    }, 500) // Debounce de 500ms
-
-    return () => clearTimeout(timeoutId)
-  }, [cepValue])
-
-  // Handlers com useCallback para evitar recriação
-  const handleBuscarCep = useCallback(async () => {
-    const cep = cepValue?.replace(/\D/g, "")
+    const cep = debouncedCepValue?.replace(/\D/g, "")
     if (!cep || cep.length !== 8) return
 
-    const data = await buscarCep(cep)
-    if (data) {
-      setValue("endereco", data.endereco, { shouldValidate: true })
-      setValue("numero", data.numero)
-      setValue("complemento", data.complemento)
-      setValue("latitude", data.latitude)
-      setValue("longitude", data.longitude)
-    }
-  }, [cepValue, buscarCep, setValue])
+    ;(async () => {
+      const data = await buscarCep(cep)
+      if (data) {
+        setValue("endereco", data.endereco, { shouldValidate: true })
+        setValue("numero", data.numero)
+        setValue("complemento", data.complemento)
+        setValue("latitude", data.latitude)
+        setValue("longitude", data.longitude)
+      }
+    })()
+  }, [debouncedCepValue, buscarCep, setValue])
 
   const handleFormatField = useCallback((
     field: "cpf" | "cnpj" | "telefone" | "whatsapp" | "cep",
@@ -476,28 +467,12 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
                 <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
                 CEP
               </label>
-              <div className="flex gap-2">
-                <Input
-                  {...register("cep")}
-                  onChange={handleFormatField("cep", formatCEP)}
-                  placeholder="00000-000"
-                  maxLength={9}
-                  className="flex-1"
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={handleBuscarCep}
-                  disabled={buscandoCep}
-                  className="shrink-0"
-                >
-                  {buscandoCep ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    "Buscar"
-                  )}
-                </Button>
-              </div>
+              <Input
+                {...register("cep")}
+                onChange={handleFormatField("cep", formatCEP)}
+                placeholder="00000-000"
+                maxLength={9}
+              />
             </div>
 
             {/* Endereço */}
