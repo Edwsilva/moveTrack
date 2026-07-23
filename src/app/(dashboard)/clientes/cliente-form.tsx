@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo, useCallback } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
@@ -18,44 +18,98 @@ import {
 } from "@/components/ui/dialog"
 import { isValidCPF, isValidCNPJ, formatCPF, formatCNPJ, formatPhone, formatCEP } from "@/lib/cpf-cnpj"
 import type { Cliente } from "@/lib/types"
+import { useCepSearch } from "@/hooks/useCepSearch"
 
+// SCHEMA COM VALIDAÇÕES MELHORADAS
 const schema = z.object({
   tipo_cliente: z.enum(["PF", "PJ"]),
-  nome: z.string().min(2, "Nome deve ter ao menos 2 caracteres"),
+  nome: z.string()
+    .min(2, "Nome deve ter ao menos 2 caracteres")
+    .max(100, "Nome muito longo"),
   cpf: z.string().optional(),
   cnpj: z.string().optional(),
   telefone: z.string().optional(),
   whatsapp: z.string().optional(),
-  email: z.string().email("Email inválido").optional().or(z.literal("")),
-  email_financeiro: z.string().email("Email inválido").optional().or(z.literal("")),
-  observacoes: z.string().optional(),
+  email: z.string()
+    .email("Email inválido")
+    .optional()
+    .or(z.literal(""))
+    .transform(val => val || undefined),
+  email_financeiro: z.string()
+    .email("Email inválido")
+    .optional()
+    .or(z.literal(""))
+    .transform(val => val || undefined),
+  observacoes: z.string()
+    .max(500, "Observações muito longas (máx. 500 caracteres)")
+    .optional(),
   cep: z.string().optional(),
-  endereco: z.string().optional(),
+  endereco: z.string()
+    .max(200, "Endereço muito longo")
+    .optional(),
   numero: z.string().optional(),
   complemento: z.string().optional(),
-  observacoes_endereco: z.string().optional(),
+  observacoes_endereco: z.string()
+    .max(200, "Observações muito longas")
+    .optional(),
   latitude: z.string().optional(),
   longitude: z.string().optional(),
 }).superRefine((data, ctx) => {
-  if (data.tipo_cliente === "PF" && data.cpf) {
+  // Validação PF
+  if (data.tipo_cliente === "PF") {
+    if (!data.cpf) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "CPF é obrigatório para Pessoa Física",
+        path: ["cpf"]
+      })
+      return
+    }
     const cleaned = data.cpf.replace(/\D/g, "")
-    if (cleaned.length > 0 && cleaned.length !== 11) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "CPF deve ter 11 dígitos", path: ["cpf"] })
-    } else if (cleaned.length === 11 && !isValidCPF(data.cpf)) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "CPF inválido", path: ["cpf"] })
+    if (cleaned.length !== 11) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "CPF deve ter 11 dígitos",
+        path: ["cpf"]
+      })
+    } else if (!isValidCPF(data.cpf)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "CPF inválido",
+        path: ["cpf"]
+      })
     }
   }
-  if (data.tipo_cliente === "PJ" && data.cnpj) {
+
+  // Validação PJ
+  if (data.tipo_cliente === "PJ") {
+    if (!data.cnpj) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "CNPJ é obrigatório para Pessoa Jurídica",
+        path: ["cnpj"]
+      })
+      return
+    }
     const cleaned = data.cnpj.replace(/\D/g, "")
-    if (cleaned.length > 0 && cleaned.length !== 14) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "CNPJ deve ter 14 dígitos", path: ["cnpj"] })
-    } else if (cleaned.length === 14 && !isValidCNPJ(data.cnpj)) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "CNPJ inválido", path: ["cnpj"] })
+    if (cleaned.length !== 14) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "CNPJ deve ter 14 dígitos",
+        path: ["cnpj"]
+      })
+    } else if (!isValidCNPJ(data.cnpj)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "CNPJ inválido",
+        path: ["cnpj"]
+      })
     }
   }
 })
 
-type FormData = z.infer<typeof schema>
+type FormInput = z.input<typeof schema>
+type FormData = z.output<typeof schema>
 
 interface ClienteFormProps {
   open: boolean
@@ -64,9 +118,29 @@ interface ClienteFormProps {
   onSuccess: () => void
 }
 
+// CONSTANTES
+const DEFAULT_VALUES: FormInput = {
+  tipo_cliente: "PF",
+  nome: "",
+  cpf: "",
+  cnpj: "",
+  telefone: "",
+  whatsapp: "",
+  email: "",
+  email_financeiro: "",
+  observacoes: "",
+  cep: "",
+  endereco: "",
+  numero: "",
+  complemento: "",
+  observacoes_endereco: "",
+  latitude: "",
+  longitude: "",
+}
+
 export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteFormProps) {
   const [loading, setLoading] = useState(false)
-  const [buscandoCep, setBuscandoCep] = useState(false)
+  const { buscarCep, buscando: buscandoCep } = useCepSearch()
   const isEditing = !!cliente
 
   const {
@@ -75,19 +149,25 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
     reset,
     watch,
     setValue,
-    formState: { errors },
-  } = useForm<FormData>({
+    trigger,
+    formState: { errors, isDirty, isValid },
+  } = useForm<FormInput, any, FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { tipo_cliente: "PF" },
+    defaultValues: DEFAULT_VALUES,
+    mode: "onChange", // Valida em tempo real
   })
 
   const tipoCliente = watch("tipo_cliente")
   const cepValue = watch("cep")
 
+  // Memoizado para evitar recriação
+  const isPF = tipoCliente === "PF"
+
+  // Reset do formulário quando abre/fecha
   useEffect(() => {
     if (open) {
       if (cliente) {
-        reset({
+        const formData: FormInput = {
           tipo_cliente: cliente.tipo_cliente || "PF",
           nome: cliente.nome,
           cpf: cliente.cpf ?? "",
@@ -104,97 +184,90 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
           observacoes_endereco: cliente.observacoes_endereco ?? "",
           latitude: cliente.latitude != null ? String(cliente.latitude) : "",
           longitude: cliente.longitude != null ? String(cliente.longitude) : "",
-        })
+        }
+        reset(formData)
       } else {
-        reset({
-          tipo_cliente: "PF",
-          nome: "", cpf: "", cnpj: "", telefone: "", whatsapp: "",
-          email: "", email_financeiro: "", observacoes: "",
-          cep: "", endereco: "", numero: "", complemento: "", observacoes_endereco: "",
-          latitude: "", longitude: "",
-        })
+        reset(DEFAULT_VALUES)
       }
     }
   }, [open, cliente, reset])
 
-  function handleFormatCPF(e: React.ChangeEvent<HTMLInputElement>) {
-    setValue("cpf", formatCPF(e.target.value), { shouldValidate: true })
-  }
+  // Efeito para buscar CEP com debounce
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      const cep = cepValue?.replace(/\D/g, "")
+      if (cep && cep.length === 8) {
+        handleBuscarCep()
+      }
+    }, 500) // Debounce de 500ms
 
-  function handleFormatCNPJ(e: React.ChangeEvent<HTMLInputElement>) {
-    setValue("cnpj", formatCNPJ(e.target.value), { shouldValidate: true })
-  }
+    return () => clearTimeout(timeoutId)
+  }, [cepValue])
 
-  function handleFormatPhone(field: "telefone" | "whatsapp") {
-    return (e: React.ChangeEvent<HTMLInputElement>) => {
-      setValue(field, formatPhone(e.target.value), { shouldValidate: true })
-    }
-  }
-
-  function handleFormatCEP(e: React.ChangeEvent<HTMLInputElement>) {
-    setValue("cep", formatCEP(e.target.value), { shouldValidate: true })
-  }
-
-  async function buscaCep() {
+  // Handlers com useCallback para evitar recriação
+  const handleBuscarCep = useCallback(async () => {
     const cep = cepValue?.replace(/\D/g, "")
     if (!cep || cep.length !== 8) return
 
-    setBuscandoCep(true)
-    try {
-      const res = await fetch(`https://cep.awesomeapi.com.br/json/${cep}`)
-      const data = await res.json()
-
-      if (data.status === 400 || data.status === 404) {
-        toast.error("CEP não encontrado")
-        return
-      }
-
-      setValue("endereco", `${data.address}, ${data.district} - ${data.city}/${data.state}`)
-      setValue("numero", "")
-      setValue("complemento", "")
-      setValue("latitude", data.lat ? data.lat : "")
-      setValue("longitude", data.lng ? data.lng : "")
-    } catch {
-      toast.error("Erro ao buscar CEP")
-    } finally {
-      setBuscandoCep(false)
+    const data = await buscarCep(cep)
+    if (data) {
+      setValue("endereco", data.endereco, { shouldValidate: true })
+      setValue("numero", data.numero)
+      setValue("complemento", data.complemento)
+      setValue("latitude", data.latitude)
+      setValue("longitude", data.longitude)
     }
-  }
+  }, [cepValue, buscarCep, setValue])
 
-  async function onSubmit(data: FormData) {
+  const handleFormatField = useCallback((
+    field: "cpf" | "cnpj" | "telefone" | "whatsapp" | "cep",
+    formatter: (value: string) => string
+  ) => {
+    return (e: React.ChangeEvent<HTMLInputElement>) => {
+      const formatted = formatter(e.target.value)
+      setValue(field, formatted, { shouldValidate: true })
+    }
+  }, [setValue])
+
+  const onSubmit = useCallback(async (data: FormData) => {
     setLoading(true)
 
-    const body = isEditing
-      ? { id: cliente.id, ...data, ativo: cliente.ativo }
-      : data
+    try {
+      const body = isEditing
+        ? { id: cliente!.id, ...data, ativo: cliente!.ativo }
+        : data
 
-    const bodyWithCoords = {
-      ...body,
-      latitude: data.latitude ? parseFloat(data.latitude) : null,
-      longitude: data.longitude ? parseFloat(data.longitude) : null,
-    }
+      const bodyWithCoords = {
+        ...body,
+        latitude: data.latitude ? parseFloat(data.latitude) : null,
+        longitude: data.longitude ? parseFloat(data.longitude) : null,
+      }
 
-    const response = await fetch("/api/clientes", {
-      method: isEditing ? "PUT" : "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(bodyWithCoords),
-    })
-
-    const result = await response.json()
-    setLoading(false)
-
-    if (!response.ok) {
-      toast.error(isEditing ? "Erro ao atualizar cliente" : "Erro ao cadastrar cliente", {
-        description: result.error || result.details,
+      const response = await fetch("/api/clientes", {
+        method: isEditing ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bodyWithCoords),
       })
-      return
-    }
 
-    toast.success(isEditing ? "Cliente atualizado!" : "Cliente cadastrado!")
-    reset()
-    onOpenChange(false)
-    onSuccess()
-  }
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.error || result.details || "Erro desconhecido")
+      }
+
+      toast.success(isEditing ? "Cliente atualizado com sucesso!" : "Cliente cadastrado com sucesso!")
+      reset()
+      onOpenChange(false)
+      onSuccess()
+    } catch (error) {
+      toast.error(
+        isEditing ? "Erro ao atualizar cliente" : "Erro ao cadastrar cliente",
+        { description: error instanceof Error ? error.message : "Tente novamente" }
+      )
+    } finally {
+      setLoading(false)
+    }
+  }, [isEditing, cliente, reset, onOpenChange, onSuccess])
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -209,7 +282,9 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
                 {isEditing ? "Editar Cliente" : "Novo Cliente"}
               </DialogTitle>
               <DialogDescription className="text-xs mt-0.5">
-                {isEditing ? "Altere os dados do cliente" : "Você pode completar os campos não obrigatórios mais tarde"}
+                {isEditing 
+                  ? "Altere os dados do cliente" 
+                  : "Preencha os campos obrigatórios (*) para cadastrar"}
               </DialogDescription>
             </div>
           </div>
@@ -219,13 +294,17 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
           {/* Tipo de Cliente */}
           <div className="space-y-2">
             <label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Tipo de Cliente
+              Tipo de Cliente <span className="text-destructive">*</span>
             </label>
             <div className="flex gap-2">
               <Button
                 type="button"
-                variant={tipoCliente === "PF" ? "default" : "outline"}
-                onClick={() => setValue("tipo_cliente", "PF")}
+                variant={isPF ? "default" : "outline"}
+                onClick={() => {
+                  setValue("tipo_cliente", "PF")
+                  setValue("cnpj", "")
+                  trigger(["cpf", "cnpj"])
+                }}
                 className="flex-1"
               >
                 <User className="mr-2 h-4 w-4" />
@@ -233,8 +312,12 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
               </Button>
               <Button
                 type="button"
-                variant={tipoCliente === "PJ" ? "default" : "outline"}
-                onClick={() => setValue("tipo_cliente", "PJ")}
+                variant={!isPF ? "default" : "outline"}
+                onClick={() => {
+                  setValue("tipo_cliente", "PJ")
+                  setValue("cpf", "")
+                  trigger(["cpf", "cnpj"])
+                }}
                 className="flex-1"
               >
                 <Building2 className="mr-2 h-4 w-4" />
@@ -257,11 +340,14 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
               </label>
               <Input
                 {...register("nome")}
-                placeholder={tipoCliente === "PF" ? "Nome completo do cliente" : "Razão social"}
+                placeholder={isPF ? "Nome completo do cliente" : "Razão social"}
                 className={errors.nome ? "border-destructive" : ""}
+                aria-invalid={!!errors.nome}
               />
               {errors.nome && (
-                <p className="text-xs text-destructive">{errors.nome.message}</p>
+                <p className="text-xs text-destructive" role="alert">
+                  {errors.nome.message}
+                </p>
               )}
             </div>
 
@@ -273,7 +359,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
               </label>
               <Input
                 {...register("telefone")}
-                onChange={handleFormatPhone("telefone")}
+                onChange={handleFormatField("telefone", formatPhone)}
                 placeholder="(00) 00000-0000"
                 maxLength={15}
               />
@@ -283,20 +369,28 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
                 <Hash className="h-3.5 w-3.5 text-muted-foreground" />
-                {tipoCliente === "PF" ? "CPF" : "CNPJ"}
+                {isPF ? "CPF" : "CNPJ"} <span className="text-destructive">*</span>
               </label>
               <Input
-                {...register(tipoCliente === "PF" ? "cpf" : "cnpj")}
-                onChange={tipoCliente === "PF" ? handleFormatCPF : handleFormatCNPJ}
-                placeholder={tipoCliente === "PF" ? "000.000.000-00" : "00.000.000/0001-00"}
-                maxLength={tipoCliente === "PF" ? 14 : 18}
+                {...register(isPF ? "cpf" : "cnpj")}
+                onChange={handleFormatField(
+                  isPF ? "cpf" : "cnpj",
+                  isPF ? formatCPF : formatCNPJ
+                )}
+                placeholder={isPF ? "000.000.000-00" : "00.000.000/0001-00"}
+                maxLength={isPF ? 14 : 18}
                 className={errors.cpf || errors.cnpj ? "border-destructive" : ""}
+                aria-invalid={!!(errors.cpf || errors.cnpj)}
               />
               {errors.cpf && (
-                <p className="text-xs text-destructive">{errors.cpf.message}</p>
+                <p className="text-xs text-destructive" role="alert">
+                  {errors.cpf.message}
+                </p>
               )}
               {errors.cnpj && (
-                <p className="text-xs text-destructive">{errors.cnpj.message}</p>
+                <p className="text-xs text-destructive" role="alert">
+                  {errors.cnpj.message}
+                </p>
               )}
             </div>
 
@@ -311,9 +405,12 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
                 type="email"
                 placeholder="Email do responsável"
                 className={errors.email ? "border-destructive" : ""}
+                aria-invalid={!!errors.email}
               />
               {errors.email && (
-                <p className="text-xs text-destructive">{errors.email.message}</p>
+                <p className="text-xs text-destructive" role="alert">
+                  {errors.email.message}
+                </p>
               )}
             </div>
 
@@ -328,9 +425,12 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
                 type="email"
                 placeholder="Email para cobranças e notas fiscais"
                 className={errors.email_financeiro ? "border-destructive" : ""}
+                aria-invalid={!!errors.email_financeiro}
               />
               {errors.email_financeiro && (
-                <p className="text-xs text-destructive">{errors.email_financeiro.message}</p>
+                <p className="text-xs text-destructive" role="alert">
+                  {errors.email_financeiro.message}
+                </p>
               )}
             </div>
 
@@ -342,7 +442,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
               </label>
               <Input
                 {...register("whatsapp")}
-                onChange={handleFormatPhone("whatsapp")}
+                onChange={handleFormatField("whatsapp", formatPhone)}
                 placeholder="(00) 00000-0000"
                 maxLength={15}
               />
@@ -367,7 +467,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
               Endereço Principal
             </p>
             <p className="text-xs text-muted-foreground">
-              Busque por CEP para preenchimento automático
+              Digite o CEP para preenchimento automático
             </p>
 
             {/* CEP */}
@@ -379,7 +479,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
               <div className="flex gap-2">
                 <Input
                   {...register("cep")}
-                  onChange={handleFormatCEP}
+                  onChange={handleFormatField("cep", formatCEP)}
                   placeholder="00000-000"
                   maxLength={9}
                   className="flex-1"
@@ -387,7 +487,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={buscaCep}
+                  onClick={handleBuscarCep}
                   disabled={buscandoCep}
                   className="shrink-0"
                 >
@@ -457,9 +557,6 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
                   type="number"
                   step="any"
                 />
-                {errors.latitude && (
-                  <p className="text-xs text-destructive">{errors.latitude.message}</p>
-                )}
               </div>
               <div className="space-y-1.5">
                 <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
@@ -472,9 +569,6 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
                   type="number"
                   step="any"
                 />
-                {errors.longitude && (
-                  <p className="text-xs text-destructive">{errors.longitude.message}</p>
-                )}
               </div>
             </div>
           </div>
@@ -483,12 +577,19 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
             <Button
               type="button"
               variant="outline"
-              onClick={() => { reset(); onOpenChange(false) }}
+              onClick={() => {
+                reset()
+                onOpenChange(false)
+              }}
               disabled={loading}
             >
               Cancelar
             </Button>
-            <Button type="submit" disabled={loading} className="min-w-[100px]">
+            <Button 
+              type="submit" 
+              disabled={loading || !isDirty || !isValid}
+              className="min-w-[100px]"
+            >
               {loading ? (
                 <span className="inline-flex items-center gap-2">
                   <Loader2 className="h-4 w-4 animate-spin" />
