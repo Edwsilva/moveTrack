@@ -37,6 +37,9 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
   const [dialogExcluir, setDialogExcluir] = useState(false)
   const [clienteExcluindo, setClienteExcluindo] = useState<Cliente | null>(null)
   const [excluindo, setExcluindo] = useState(false)
+  const [dialogDeletePermanente, setDialogDeletePermanente] = useState(false)
+  const [clienteDeletePermanente, setClienteDeletePermanente] = useState<Cliente | null>(null)
+  const [deletandoPermanente, setDeletandoPermanente] = useState(false)
 
   function handleSuccess() {
     startTransition(() => {
@@ -49,28 +52,61 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
     setFormOpen(true)
   }
 
-  function handleDeleteClick(cliente: Cliente) {
+  function handleToggleAtivoClick(cliente: Cliente) {
     setClienteExcluindo(cliente)
     setDialogExcluir(true)
   }
 
-  async function handleConfirmDelete() {
+  async function handleConfirmToggleAtivo() {
     if (!clienteExcluindo) return
 
     setExcluindo(true)
-    const res = await fetch(`/api/clientes?id=${clienteExcluindo.id}`, { method: "DELETE" })
+
+    const reativando = !clienteExcluindo.ativo
+    const res = reativando
+      ? await fetch("/api/clientes", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: clienteExcluindo.id, ativo: true }),
+        })
+      : await fetch(`/api/clientes?id=${clienteExcluindo.id}`, { method: "DELETE" })
 
     if (!res.ok) {
       const data = await res.json()
-      toast.error(data.error || "Erro ao excluir cliente")
+      toast.error(data.error || `Erro ao ${reativando ? "reativar" : "desativar"} cliente`)
       setExcluindo(false)
       return
     }
 
-    toast.success("Cliente desativado!")
+    toast.success(reativando ? "Cliente reativado!" : "Cliente desativado!")
     setDialogExcluir(false)
     setClienteExcluindo(null)
     setExcluindo(false)
+    handleSuccess()
+  }
+
+  function handleDeletePermanenteClick(cliente: Cliente) {
+    setClienteDeletePermanente(cliente)
+    setDialogDeletePermanente(true)
+  }
+
+  async function handleConfirmDeletePermanente() {
+    if (!clienteDeletePermanente) return
+
+    setDeletandoPermanente(true)
+    const res = await fetch(`/api/clientes?id=${clienteDeletePermanente.id}&permanente=true`, { method: "DELETE" })
+
+    if (!res.ok) {
+      const data = await res.json()
+      toast.error(data.error || "Erro ao excluir cliente")
+      setDeletandoPermanente(false)
+      return
+    }
+
+    toast.success("Cliente excluído permanentemente!")
+    setDialogDeletePermanente(false)
+    setClienteDeletePermanente(null)
+    setDeletandoPermanente(false)
     handleSuccess()
   }
 
@@ -221,11 +257,18 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
                     Editar
                   </DropdownMenuItem>
                   <DropdownMenuItem
-                    onClick={() => handleDeleteClick(cliente)}
+                    onClick={() => handleToggleAtivoClick(cliente)}
+                    className={cliente.ativo ? "text-red-600 focus:text-red-600" : ""}
+                  >
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    {cliente.ativo ? "Desativar" : "Ativar"}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => handleDeletePermanenteClick(cliente)}
                     className="text-red-600 focus:text-red-600"
                   >
                     <Trash2 className="mr-2 h-4 w-4" />
-                    Desativar
+                    Excluir
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -242,28 +285,59 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
         onSuccess={handleSuccess}
       />
 
-      {/* Dialog de confirmação de exclusão */}
+      {/* Dialog de exclusão permanente */}
+      <Dialog open={dialogDeletePermanente} onOpenChange={setDialogDeletePermanente}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Excluir Cliente</DialogTitle>
+            <DialogDescription>
+              Tem certeza que deseja excluir permanentemente o cliente <strong>{clienteDeletePermanente?.nome}</strong>?
+              Esta ação não pode ser desfeita.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDialogDeletePermanente(false)} disabled={deletandoPermanente}>
+              Cancelar
+            </Button>
+            <Button variant="destructive" onClick={handleConfirmDeletePermanente} disabled={deletandoPermanente}>
+              {deletandoPermanente ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                  Excluindo...
+                </>
+              ) : (
+                "Excluir"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog de confirmação de ativar/desativar */}
       <Dialog open={dialogExcluir} onOpenChange={setDialogExcluir}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Desativar Cliente</DialogTitle>
+            <DialogTitle>
+              {clienteExcluindo?.ativo ? "Desativar Cliente" : "Reativar Cliente"}
+            </DialogTitle>
             <DialogDescription>
-              Tem certeza que deseja desativar o cliente <strong>{clienteExcluindo?.nome}</strong>?
-              Ele não aparecerá mais nas listagens.
+              {clienteExcluindo?.ativo
+                ? `Tem certeza que deseja desativar o cliente ${clienteExcluindo.nome}? Ele não aparecerá mais nas listagens.`
+                : `Tem certeza que deseja reativar o cliente ${clienteExcluindo?.nome}? Ele voltará a aparecer nas listagens.`}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDialogExcluir(false)} disabled={excluindo}>
               Cancelar
             </Button>
-            <Button variant="destructive" onClick={handleConfirmDelete} disabled={excluindo}>
+            <Button variant={clienteExcluindo?.ativo ? "destructive" : "default"} onClick={handleConfirmToggleAtivo} disabled={excluindo}>
               {excluindo ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  Desativando...
+                  {clienteExcluindo?.ativo ? "Desativando..." : "Reativando..."}
                 </>
               ) : (
-                "Desativar"
+                clienteExcluindo?.ativo ? "Desativar" : "Reativar"
               )}
             </Button>
           </DialogFooter>
