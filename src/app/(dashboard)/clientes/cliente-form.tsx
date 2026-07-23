@@ -107,6 +107,24 @@ const schema = z.object({
       })
     }
   }
+
+  // Telefone obrigatório para ambos
+  if (!data.telefone || data.telefone.replace(/\D/g, "").length < 10) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "Telefone é obrigatório (mín. 10 dígitos)",
+      path: ["telefone"]
+    })
+  }
+
+  // CEP obrigatório para ambos
+  if (!data.cep || data.cep.replace(/\D/g, "").length !== 8) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "CEP é obrigatório (8 dígitos)",
+      path: ["cep"]
+    })
+  }
 })
 
 type FormInput = z.input<typeof schema>
@@ -346,14 +364,21 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
                 <Phone className="h-3.5 w-3.5 text-muted-foreground" />
-                Telefone Principal
+                Telefone Principal <span className="text-destructive">*</span>
               </label>
               <Input
                 {...register("telefone")}
                 onChange={handleFormatField("telefone", formatPhone)}
                 placeholder="(00) 00000-0000"
                 maxLength={15}
+                className={errors.telefone ? "border-destructive" : ""}
+                aria-invalid={!!errors.telefone}
               />
+              {errors.telefone && (
+                <p className="text-xs text-destructive" role="alert">
+                  {errors.telefone.message}
+                </p>
+              )}
             </div>
 
             {/* CPF ou CNPJ */}
@@ -465,14 +490,21 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
-                CEP
+                CEP <span className="text-destructive">*</span>
               </label>
               <Input
                 {...register("cep")}
                 onChange={handleFormatField("cep", formatCEP)}
                 placeholder="00000-000"
                 maxLength={9}
+                className={errors.cep ? "border-destructive" : ""}
+                aria-invalid={!!errors.cep}
               />
+              {errors.cep && (
+                <p className="text-xs text-destructive" role="alert">
+                  {errors.cep.message}
+                </p>
+              )}
             </div>
 
             {/* Endereço */}
