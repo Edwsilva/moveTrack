@@ -18,6 +18,8 @@ interface ClienteBody {
   complemento?: string
   observacoes?: string
   observacoes_endereco?: string
+  latitude?: number | null
+  longitude?: number | null
   ativo?: boolean
 }
 
@@ -50,7 +52,8 @@ async function verifyAdmin(supabase: Awaited<ReturnType<typeof createClient>>) {
 export async function POST(request: Request) {
   const body = await request.json()
   const { nome, tipo_cliente, cpf, cnpj, telefone, whatsapp, email, email_financeiro,
-    cep, endereco, numero, complemento, observacoes, observacoes_endereco } = body as ClienteBody
+    cep, endereco, numero, complemento, observacoes, observacoes_endereco,
+    latitude, longitude } = body as ClienteBody
 
   if (!nome) {
     return NextResponse.json({ error: "Nome é obrigatório" }, { status: 400 })
@@ -95,6 +98,8 @@ export async function POST(request: Request) {
     complemento: clean(complemento),
     observacoes: clean(observacoes),
     observacoes_endereco: clean(observacoes_endereco),
+    latitude: latitude ?? null,
+    longitude: longitude ?? null,
     ativo: true,
   })
 
@@ -111,7 +116,8 @@ export async function POST(request: Request) {
 export async function PUT(request: Request) {
   const body = await request.json()
   const { id, nome, tipo_cliente, cpf, cnpj, telefone, whatsapp, email, email_financeiro,
-    cep, endereco, numero, complemento, observacoes, observacoes_endereco, ativo } = body as ClienteBody
+    cep, endereco, numero, complemento, observacoes, observacoes_endereco,
+    latitude, longitude, ativo } = body as ClienteBody
 
   if (!id || !nome) {
     return NextResponse.json({ error: "ID e nome são obrigatórios" }, { status: 400 })
@@ -158,6 +164,8 @@ export async function PUT(request: Request) {
       complemento: clean(complemento),
       observacoes: clean(observacoes),
       observacoes_endereco: clean(observacoes_endereco),
+      latitude: latitude ?? null,
+      longitude: longitude ?? null,
       ativo: ativo ?? true,
     })
     .eq("id", id)

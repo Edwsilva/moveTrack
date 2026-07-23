@@ -34,6 +34,8 @@ const schema = z.object({
   numero: z.string().optional(),
   complemento: z.string().optional(),
   observacoes_endereco: z.string().optional(),
+  latitude: z.string().optional(),
+  longitude: z.string().optional(),
 }).superRefine((data, ctx) => {
   if (data.tipo_cliente === "PF" && data.cpf) {
     const cleaned = data.cpf.replace(/\D/g, "")
@@ -100,6 +102,8 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
           numero: cliente.numero ?? "",
           complemento: cliente.complemento ?? "",
           observacoes_endereco: cliente.observacoes_endereco ?? "",
+          latitude: cliente.latitude != null ? String(cliente.latitude) : "",
+          longitude: cliente.longitude != null ? String(cliente.longitude) : "",
         })
       } else {
         reset({
@@ -107,6 +111,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
           nome: "", cpf: "", cnpj: "", telefone: "", whatsapp: "",
           email: "", email_financeiro: "", observacoes: "",
           cep: "", endereco: "", numero: "", complemento: "", observacoes_endereco: "",
+          latitude: "", longitude: "",
         })
       }
     }
@@ -136,17 +141,19 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
 
     setBuscandoCep(true)
     try {
-      const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`)
+      const res = await fetch(`https://cep.awesomeapi.com.br/json/${cep}`)
       const data = await res.json()
 
-      if (data.erro) {
+      if (data.status === 400 || data.status === 404) {
         toast.error("CEP não encontrado")
         return
       }
 
-      setValue("endereco", `${data.logradouro}, ${data.bairro} - ${data.localidade}/${data.uf}`)
+      setValue("endereco", `${data.address}, ${data.district} - ${data.city}/${data.state}`)
       setValue("numero", "")
       setValue("complemento", "")
+      setValue("latitude", data.lat ? data.lat : "")
+      setValue("longitude", data.lng ? data.lng : "")
     } catch {
       toast.error("Erro ao buscar CEP")
     } finally {
@@ -161,10 +168,16 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
       ? { id: cliente.id, ...data, ativo: cliente.ativo }
       : data
 
+    const bodyWithCoords = {
+      ...body,
+      latitude: data.latitude ? parseFloat(data.latitude) : null,
+      longitude: data.longitude ? parseFloat(data.longitude) : null,
+    }
+
     const response = await fetch("/api/clientes", {
       method: isEditing ? "PUT" : "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify(bodyWithCoords),
     })
 
     const result = await response.json()
@@ -429,6 +442,40 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
                 {...register("observacoes_endereco")}
                 placeholder="Informações adicionais para entrega"
               />
+            </div>
+
+            {/* Latitude e Longitude */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
+                  Latitude
+                </label>
+                <Input
+                  {...register("latitude")}
+                  placeholder="-23.5632188"
+                  type="number"
+                  step="any"
+                />
+                {errors.latitude && (
+                  <p className="text-xs text-destructive">{errors.latitude.message}</p>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
+                  Longitude
+                </label>
+                <Input
+                  {...register("longitude")}
+                  placeholder="-46.6542596"
+                  type="number"
+                  step="any"
+                />
+                {errors.longitude && (
+                  <p className="text-xs text-destructive">{errors.longitude.message}</p>
+                )}
+              </div>
             </div>
           </div>
 
