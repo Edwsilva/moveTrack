@@ -89,7 +89,7 @@ export async function POST(request: NextRequest) {
     const { data: authData, error: authError } =
       await supabase.auth.signInWithPassword({
         email: authEmail,
-        password: pin,
+        password: pinHashed,
       })
 
     if (authError) {

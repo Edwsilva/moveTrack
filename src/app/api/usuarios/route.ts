@@ -52,7 +52,7 @@ export async function POST(request: Request) {
 
   const { data: authUser, error: authError } = await admin.auth.admin.createUser({
     email: authEmail,
-    password: pin,
+    password: pinHashed,
     email_confirm: true,
   })
 
