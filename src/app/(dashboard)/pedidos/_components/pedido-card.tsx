@@ -38,10 +38,12 @@ export function PedidoCard({ pedido }: PedidoCardProps) {
 
       {/* Linha 2: distância + número */}
       <div className="flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="flex items-center gap-1">
-          <Navigation className="h-3 w-3" />
-          {pedido.distanciaKm}km
-        </span>
+        {pedido.distanciaKm !== undefined && (
+          <span className="flex items-center gap-1">
+            <Navigation className="h-3 w-3" />
+            {pedido.distanciaKm}km
+          </span>
+        )}
         <span className="flex items-center gap-1">
           <Hash className="h-3 w-3" />
           {pedido.numero}
@@ -66,7 +68,7 @@ export function PedidoCard({ pedido }: PedidoCardProps) {
       )}
 
       {/* Reagendamentos */}
-      {pedido.reagendamentos && pedido.reagendamentos > 0 && (
+      {pedido.reagendamentos !== undefined && pedido.reagendamentos > 0 && (
         <div className="flex items-center gap-1 rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700 dark:bg-amber-950 dark:text-amber-300">
           <RefreshCw className="h-3 w-3" />
           {pedido.reagendamentos} Reagendamento{pedido.reagendamentos > 1 ? "s" : ""}
