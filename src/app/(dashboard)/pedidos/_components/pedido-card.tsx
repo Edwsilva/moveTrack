@@ -1,5 +1,6 @@
-import { MapPin, Hash, Navigation, Droplets, RefreshCw, AlertTriangle, Truck } from "lucide-react"
+import { MapPin, Hash, Navigation, Droplets, RefreshCw, AlertTriangle, Truck, XCircle } from "lucide-react"
 import type { PedidoCompleto } from "@/lib/types"
+import { PedidoAcoes } from "./pedido-acoes"
 
 interface PedidoCardProps {
   pedido: PedidoCompleto
@@ -27,13 +28,16 @@ export function PedidoCard({ pedido }: PedidoCardProps) {
       {/* Linha 1: cliente + motorista */}
       <div className="flex items-start justify-between gap-2">
         <span className="text-sm font-semibold leading-tight">{pedido.cliente}</span>
-        {pedido.motorista && (
-          <BadgeMotorista
-            nome={pedido.motorista.nome}
-            iniciais={pedido.motorista.iniciais}
-            cor={pedido.motorista.cor}
-          />
-        )}
+        <div className="flex items-center gap-1">
+          {pedido.motorista && (
+            <BadgeMotorista
+              nome={pedido.motorista.nome}
+              iniciais={pedido.motorista.iniciais}
+              cor={pedido.motorista.cor}
+            />
+          )}
+          <PedidoAcoes pedido={pedido} />
+        </div>
       </div>
 
       {/* Linha 2: distância + número */}
@@ -64,6 +68,13 @@ export function PedidoCard({ pedido }: PedidoCardProps) {
         <div className="flex items-center gap-1 text-xs text-amber-600">
           <AlertTriangle className="h-3 w-3 shrink-0" />
           <span>{pedido.observacao}</span>
+        </div>
+      )}
+
+      {pedido.motivoCancelamento && (
+        <div className="flex items-start gap-1 rounded-md bg-red-50 px-2 py-1 text-xs text-red-700 dark:bg-red-950 dark:text-red-300">
+          <XCircle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+          <span>Cancelado: {pedido.motivoCancelamento}</span>
         </div>
       )}
 
