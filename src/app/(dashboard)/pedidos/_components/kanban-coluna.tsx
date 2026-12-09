@@ -1,6 +1,7 @@
 import { XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { PedidoCompleto } from "@/lib/types";
+import { podeSerPriorizado } from "../_domain/pedido.filters";
 import { PedidoCard } from "./pedido-card";
 
 interface KanbanColunaProps {
@@ -12,6 +13,7 @@ interface KanbanColunaProps {
   emptyLabel?: string;
   emptySubLabel?: string;
   emptyAction?: React.ReactNode;
+  onPriorizar?: (pedido: PedidoCompleto) => void;
 }
 
 const VARIANT_STYLES = {
@@ -54,6 +56,7 @@ export function KanbanColuna({
   emptyLabel,
   emptySubLabel,
   emptyAction,
+  onPriorizar,
 }: KanbanColunaProps) {
   const styles = VARIANT_STYLES[variant];
 
@@ -119,7 +122,11 @@ export function KanbanColuna({
         ) : (
           <>
             {pedidos.map((pedido) => (
-              <PedidoCard key={pedido.id} pedido={pedido} />
+              <PedidoCard
+                key={pedido.id}
+                pedido={pedido}
+                onPriorizar={podeSerPriorizado(pedido) ? onPriorizar : undefined}
+              />
             ))}
             {total > pedidos.length && (
               <p className="py-2 text-center text-xs text-muted-foreground">

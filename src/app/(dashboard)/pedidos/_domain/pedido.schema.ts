@@ -22,6 +22,13 @@ export const novoPedidoSchema = z.object({
     .number({ error: "Informe o volume" })
     .positive("O volume deve ser maior que zero"),
   observacao: textoOpcional(500),
+  urgente: z.boolean(),
 })
 
 export type NovoPedidoInput = z.infer<typeof novoPedidoSchema>
+
+export const priorizarPedidoSchema = z.object({
+  pedidoEmAndamentoId: z.uuid({ error: "Selecione a viagem em andamento" }),
+})
+
+export type PriorizarPedidoInput = z.infer<typeof priorizarPedidoSchema>

@@ -26,6 +26,7 @@ export function mapPedidoRow(row: PedidoRow): PedidoCompleto {
     }),
     reagendamentos: row.reagendamentos ?? undefined,
     observacao: row.observacao ?? undefined,
+    urgente: row.urgente ?? false,
   }
 }
 

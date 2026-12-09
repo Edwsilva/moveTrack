@@ -115,6 +115,39 @@ export function CamposAgenda({ form }: CamposProps) {
   )
 }
 
+const PRIORIDADES = [
+  { valor: "normal", label: "Normal" },
+  { valor: "urgente", label: "Urgente" },
+] as const
+
+export function CampoPrioridade({ form }: CamposProps) {
+  return (
+    <CampoFormulario id="urgente" label="Prioridade">
+      <Controller
+        control={form.control}
+        name="urgente"
+        render={({ field }) => (
+          <Select
+            value={field.value ? "urgente" : "normal"}
+            onValueChange={(valor) => field.onChange(valor === "urgente")}
+          >
+            <SelectTrigger id="urgente">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {PRIORIDADES.map((prioridade) => (
+                <SelectItem key={prioridade.valor} value={prioridade.valor}>
+                  {prioridade.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      />
+    </CampoFormulario>
+  )
+}
+
 export function CamposItem({ form }: CamposProps) {
   const { control, register, formState } = form
   const { errors } = formState
