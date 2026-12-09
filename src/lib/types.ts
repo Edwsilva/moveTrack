@@ -109,7 +109,7 @@ export interface PedidoCompleto {
   cliente: string
   endereco: string
   complemento?: string
-  distanciaKm: number
+  distanciaKm?: number
   volumeLitros: number
   itens: ItemEntrega[]
   motorista?: Motorista

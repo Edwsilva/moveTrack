@@ -1,6 +1,7 @@
 "use client";
 
 import { MoreHorizontal, Map } from "lucide-react";
+import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import {
@@ -10,22 +11,16 @@ import {
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 
-interface DiaNav {
-  label: string;
-  data: string;
-  abrev: string;
-  total: number;
-  isHoje: boolean;
-}
+import type { DiaNavegacao } from "../_domain/datas";
 
 interface NavDatasProps {
-  dias: DiaNav[];
+  dias: DiaNavegacao[];
   dataSelecionada: string;
   onSelect: (data: string) => void;
 }
 
 function toLocalDateStr(date: Date): string {
-  return date.toISOString().split("T")[0];
+  return format(date, "yyyy-MM-dd");
 }
 
 function parseDateStr(str: string): Date {
@@ -110,5 +105,3 @@ export function NavDatas({ dias, dataSelecionada, onSelect }: NavDatasProps) {
     </div>
   );
 }
-
-export type { DiaNav };
