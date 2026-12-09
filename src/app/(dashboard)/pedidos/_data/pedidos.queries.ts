@@ -10,7 +10,7 @@ import type {
 } from "../_domain/pedido.types"
 
 const PEDIDO_SELECT = `
-  id, numero, status, data_entrega, endereco, complemento, distancia_km,
+  id, numero, status, data_entrega, hora_entrega, endereco, complemento, distancia_km,
   volume_litros, observacao, reagendamentos, updated_at,
   cliente:clientes(nome),
   motorista:usuarios(id, nome, iniciais, cor),

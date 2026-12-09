@@ -1,5 +1,6 @@
 import { MapPin, Hash, Navigation, Droplets, RefreshCw, AlertTriangle, Truck } from "lucide-react"
 import type { PedidoCompleto } from "@/lib/types"
+import { ReagendarPedidoBotao } from "./reagendar-pedido-botao"
 
 interface PedidoCardProps {
   pedido: PedidoCompleto
@@ -95,6 +96,8 @@ export function PedidoCard({ pedido }: PedidoCardProps) {
           </div>
         ))}
       </div>
+
+      <ReagendarPedidoBotao pedido={pedido} />
     </div>
   )
 }

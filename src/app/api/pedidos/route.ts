@@ -4,34 +4,11 @@ import {
   novoPedidoSchema,
   type NovoPedidoInput,
 } from "@/app/(dashboard)/pedidos/_domain/pedido.schema"
-
-type SupabaseServer = Awaited<ReturnType<typeof createClient>>
+import { lerCorpoJson, respostaErro as erro, verificarAdmin } from "./_lib/verificar-admin"
 
 interface PedidoCriado {
   id: string
   numero: number
-}
-
-function erro(mensagem: string, status: number, details?: string) {
-  return NextResponse.json({ error: mensagem, details }, { status })
-}
-
-async function verificarAdmin(supabase: SupabaseServer): Promise<NextResponse | null> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) return erro("Não autenticado", 401)
-
-  const { data } = await supabase
-    .from("usuarios")
-    .select("perfis")
-    .eq("user_id", user.id)
-    .single<{ perfis: string[] | null }>()
-
-  if (!data?.perfis?.includes("admin")) return erro("Sem permissão", 403)
-
-  return null
 }
 
 function montarPedido(input: NovoPedidoInput) {
@@ -49,16 +26,8 @@ function montarPedido(input: NovoPedidoInput) {
   }
 }
 
-async function lerCorpo(request: Request): Promise<unknown> {
-  try {
-    return await request.json()
-  } catch {
-    return null
-  }
-}
-
 export async function POST(request: Request) {
-  const parsed = novoPedidoSchema.safeParse(await lerCorpo(request))
+  const parsed = novoPedidoSchema.safeParse(await lerCorpoJson(request))
 
   if (!parsed.success) {
     return erro("Dados do pedido inválidos", 400, parsed.error.issues[0]?.message)
