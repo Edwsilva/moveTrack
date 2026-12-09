@@ -27,12 +27,14 @@ interface NovoPedidoDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   dataInicial: string
+  hoje: string
   opcoes: OpcoesNovoPedido
   onCriado: (dataEntrega: string) => void
 }
 
 interface NovoPedidoFormProps {
   dataInicial: string
+  hoje: string
   opcoes: OpcoesNovoPedido
   onCancelar: () => void
   onCriado: (dataEntrega: string) => void
@@ -49,12 +51,19 @@ function SecaoFormulario({ titulo, children }: { titulo: string; children: React
   )
 }
 
-function NovoPedidoForm({ dataInicial, opcoes, onCancelar, onCriado }: NovoPedidoFormProps) {
+type AgendaInicial = Pick<NovoPedidoInput, "modoAgendamento" | "dataEntrega">
+
+function valoresIniciaisAgenda(dataInicial: string, hoje: string): AgendaInicial {
+  if (dataInicial > hoje) return { modoAgendamento: "futuro", dataEntrega: dataInicial }
+  return { modoAgendamento: "hoje", dataEntrega: hoje }
+}
+
+function NovoPedidoForm({ dataInicial, hoje, opcoes, onCancelar, onCriado }: NovoPedidoFormProps) {
   const { criarPedido, salvando } = useCriarPedido()
   const form = useForm<NovoPedidoInput>({
     resolver: zodResolver(novoPedidoSchema),
     defaultValues: {
-      dataEntrega: dataInicial,
+      ...valoresIniciaisAgenda(dataInicial, hoje),
       horaEntrega: "",
       endereco: "",
       complemento: "",
@@ -77,7 +86,7 @@ function NovoPedidoForm({ dataInicial, opcoes, onCancelar, onCriado }: NovoPedid
       </SecaoFormulario>
 
       <SecaoFormulario titulo="Agendamento">
-        <CamposAgenda form={form} />
+        <CamposAgenda form={form} hoje={hoje} />
         <CamposAtribuicao form={form} opcoes={opcoes} />
       </SecaoFormulario>
 
@@ -103,6 +112,7 @@ export function NovoPedidoDialog({
   open,
   onOpenChange,
   dataInicial,
+  hoje,
   opcoes,
   onCriado,
 }: NovoPedidoDialogProps) {
@@ -125,6 +135,7 @@ export function NovoPedidoDialog({
 
         <NovoPedidoForm
           dataInicial={dataInicial}
+          hoje={hoje}
           opcoes={opcoes}
           onCancelar={() => onOpenChange(false)}
           onCriado={onCriado}

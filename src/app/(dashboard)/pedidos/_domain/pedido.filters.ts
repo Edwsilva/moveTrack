@@ -59,3 +59,18 @@ export function contarPorData(pedidos: PedidoCompleto[]): Record<string, number>
     return acc
   }, {})
 }
+
+export interface GrupoPorData {
+  data: string
+  pedidos: PedidoCompleto[]
+}
+
+export function agruparPorData(pedidos: PedidoCompleto[]): GrupoPorData[] {
+  const grupos = new Map<string, PedidoCompleto[]>()
+
+  for (const pedido of pedidos) {
+    grupos.set(pedido.dataEntrega, [...(grupos.get(pedido.dataEntrega) ?? []), pedido])
+  }
+
+  return Array.from(grupos, ([data, itens]) => ({ data, pedidos: itens }))
+}

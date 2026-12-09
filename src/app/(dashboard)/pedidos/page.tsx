@@ -1,4 +1,8 @@
-import { buscarOpcoesNovoPedido, buscarPedidos } from "./_data/pedidos.queries"
+import {
+  buscarAgendadosFuturos,
+  buscarOpcoesNovoPedido,
+  buscarPedidos,
+} from "./_data/pedidos.queries"
 import { PedidosBoard } from "./_components/pedidos-board"
 import { hojeISO, intervaloNavegacao, isDataValida, montarDiasNavegacao } from "./_domain/datas"
 import { contarPorData } from "./_domain/pedido.filters"
@@ -13,8 +17,9 @@ export default async function PedidosPage({ searchParams }: PedidosPageProps) {
   const dataSelecionada = isDataValida(data) ? data : hoje
   const { inicio, fim } = intervaloNavegacao(hoje)
 
-  const [pedidos, opcoes] = await Promise.all([
+  const [pedidos, agendadosFuturos, opcoes] = await Promise.all([
     buscarPedidos({ inicio, fim, dataSelecionada }),
+    buscarAgendadosFuturos(fim),
     buscarOpcoesNovoPedido(),
   ])
 
@@ -26,6 +31,8 @@ export default async function PedidosPage({ searchParams }: PedidosPageProps) {
       pedidosDoDia={pedidosDoDia}
       dias={dias}
       dataSelecionada={dataSelecionada}
+      hoje={hoje}
+      agendadosFuturos={agendadosFuturos}
       opcoes={opcoes}
     />
   )
