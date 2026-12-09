@@ -12,10 +12,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import type { Motorista, PedidoCompleto } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { cancelarPedidoSchema, type CancelarPedidoInput } from "../_domain/pedido.cancelamento"
 import { useCancelarPedido } from "../_hooks/use-cancelar-pedido"
 import { CampoFormulario, erroId } from "./campo-formulario"
+import { CampoNovaViagem } from "./campo-nova-viagem"
 
 const CAMPO_MOTIVO_ID = "motivo-cancelamento"
 
@@ -25,16 +27,26 @@ interface CancelarPedidoDialogProps {
   pedidoId: string
   numero: string
   cliente: string
+  motorista?: Motorista
+  viagensDisponiveis: PedidoCompleto[]
   onCancelado: () => void
 }
 
 interface CancelarPedidoFormProps {
   pedidoId: string
+  motorista?: Motorista
+  viagensDisponiveis: PedidoCompleto[]
   onFechar: () => void
   onCancelado: () => void
 }
 
-function CancelarPedidoForm({ pedidoId, onFechar, onCancelado }: CancelarPedidoFormProps) {
+function CancelarPedidoForm({
+  pedidoId,
+  motorista,
+  viagensDisponiveis,
+  onFechar,
+  onCancelado,
+}: CancelarPedidoFormProps) {
   const { cancelarPedido, cancelando } = useCancelarPedido()
   const form = useForm<CancelarPedidoInput>({
     resolver: zodResolver(cancelarPedidoSchema),
@@ -65,6 +77,10 @@ function CancelarPedidoForm({ pedidoId, onFechar, onCancelado }: CancelarPedidoF
         />
       </CampoFormulario>
 
+      {motorista && viagensDisponiveis.length > 0 && (
+        <CampoNovaViagem form={form} motoristaNome={motorista.nome} viagens={viagensDisponiveis} />
+      )}
+
       <DialogFooter className="gap-2">
         <Button type="button" variant="outline" onClick={onFechar} disabled={cancelando}>
           Voltar
@@ -84,6 +100,8 @@ export function CancelarPedidoDialog({
   pedidoId,
   numero,
   cliente,
+  motorista,
+  viagensDisponiveis,
   onCancelado,
 }: CancelarPedidoDialogProps) {
   return (
@@ -106,6 +124,8 @@ export function CancelarPedidoDialog({
         {open && (
           <CancelarPedidoForm
             pedidoId={pedidoId}
+            motorista={motorista}
+            viagensDisponiveis={viagensDisponiveis}
             onFechar={() => onOpenChange(false)}
             onCancelado={onCancelado}
           />

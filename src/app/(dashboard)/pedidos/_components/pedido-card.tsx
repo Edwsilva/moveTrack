@@ -4,6 +4,7 @@ import { PedidoAcoes } from "./pedido-acoes"
 
 interface PedidoCardProps {
   pedido: PedidoCompleto
+  pedidosDoDia?: PedidoCompleto[]
 }
 
 function BadgeMotorista({ nome, iniciais, cor }: { nome: string; iniciais: string; cor: string }) {
@@ -20,7 +21,7 @@ function BadgeMotorista({ nome, iniciais, cor }: { nome: string; iniciais: strin
   )
 }
 
-export function PedidoCard({ pedido }: PedidoCardProps) {
+export function PedidoCard({ pedido, pedidosDoDia = [] }: PedidoCardProps) {
   const totalLitros = pedido.volumeLitros.toLocaleString("pt-BR")
 
   return (
@@ -36,7 +37,7 @@ export function PedidoCard({ pedido }: PedidoCardProps) {
               cor={pedido.motorista.cor}
             />
           )}
-          <PedidoAcoes pedido={pedido} />
+          <PedidoAcoes pedido={pedido} pedidosDoDia={pedidosDoDia} />
         </div>
       </div>
 

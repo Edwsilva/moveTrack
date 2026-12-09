@@ -11,14 +11,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import type { PedidoCompleto } from "@/lib/types"
-import { podeCancelar } from "../_domain/pedido.cancelamento"
+import { podeCancelar, viagensParaReatribuir } from "../_domain/pedido.cancelamento"
 import { CancelarPedidoDialog } from "./cancelar-pedido-dialog"
 
 interface PedidoAcoesProps {
-  pedido: Pick<PedidoCompleto, "id" | "numero" | "cliente" | "status">
+  pedido: Pick<PedidoCompleto, "id" | "numero" | "cliente" | "status" | "motorista">
+  pedidosDoDia: PedidoCompleto[]
 }
 
-export function PedidoAcoes({ pedido }: PedidoAcoesProps) {
+export function PedidoAcoes({ pedido, pedidosDoDia }: PedidoAcoesProps) {
   const router = useRouter()
   const [, startTransition] = useTransition()
   const [cancelarAberto, setCancelarAberto] = useState(false)
@@ -60,6 +61,8 @@ export function PedidoAcoes({ pedido }: PedidoAcoesProps) {
         pedidoId={pedido.id}
         numero={pedido.numero}
         cliente={pedido.cliente}
+        motorista={pedido.motorista}
+        viagensDisponiveis={viagensParaReatribuir(pedidosDoDia, pedido)}
         onCancelado={handleCancelado}
       />
     </>

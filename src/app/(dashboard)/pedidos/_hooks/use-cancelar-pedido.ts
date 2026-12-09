@@ -4,11 +4,18 @@ import { useState } from "react"
 import { toast } from "sonner"
 import type { CancelarPedidoInput } from "../_domain/pedido.cancelamento"
 
+interface PedidoResumo {
+  id: string
+  numero: number
+}
+
 interface RespostaCancelarPedido {
   success?: boolean
   error?: string
   details?: string
-  pedido?: { id: string; numero: number }
+  pedido?: PedidoResumo
+  novaViagem?: PedidoResumo | null
+  aviso?: string
 }
 
 async function lerResposta(response: Response): Promise<RespostaCancelarPedido> {
@@ -17,6 +24,12 @@ async function lerResposta(response: Response): Promise<RespostaCancelarPedido> 
   } catch {
     return {}
   }
+}
+
+function mensagemSucesso({ pedido, novaViagem }: RespostaCancelarPedido): string {
+  const cancelado = `Pedido #${pedido?.numero ?? ""} cancelado`
+  if (!novaViagem) return cancelado
+  return `${cancelado}. Viagem #${novaViagem.numero} atribuída ao motorista.`
 }
 
 export function useCancelarPedido() {
@@ -40,7 +53,8 @@ export function useCancelarPedido() {
         return false
       }
 
-      toast.success(`Pedido #${resultado.pedido?.numero ?? ""} cancelado`)
+      toast.success(mensagemSucesso(resultado))
+      if (resultado.aviso) toast.warning(resultado.aviso)
       return true
     } catch {
       toast.error("Não foi possível conectar ao servidor. Tente novamente.")
