@@ -11,7 +11,7 @@ import type {
 
 const PEDIDO_SELECT = `
   id, numero, status, data_entrega, endereco, complemento, distancia_km,
-  volume_litros, observacao, motivo_cancelamento, reagendamentos, updated_at,
+  volume_litros, observacao, motivo_cancelamento, reagendamentos, urgente, updated_at,
   cliente:clientes(nome),
   motorista:usuarios(id, nome, iniciais, cor),
   itens:pedido_itens(tipo, quantidade, volume_litros)

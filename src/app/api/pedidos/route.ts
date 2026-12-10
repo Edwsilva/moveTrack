@@ -23,6 +23,7 @@ function montarPedido(input: NovoPedidoInput) {
     complemento: input.complemento || null,
     volume_litros: input.quantidade * input.volumeLitros,
     observacao: input.observacao || null,
+    urgente: input.urgente,
   }
 }
 

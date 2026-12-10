@@ -119,4 +119,5 @@ export interface PedidoCompleto {
   reagendamentos?: number
   observacao?: string
   motivoCancelamento?: string
+  urgente: boolean
 }

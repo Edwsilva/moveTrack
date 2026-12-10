@@ -17,6 +17,7 @@ import type { OpcoesNovoPedido } from "../_domain/pedido.types"
 import { useCriarPedido } from "../_hooks/use-criar-pedido"
 import {
   CampoObservacao,
+  CampoPrioridade,
   CamposAgenda,
   CamposAtribuicao,
   CamposCliente,
@@ -61,6 +62,7 @@ function NovoPedidoForm({ dataInicial, opcoes, onCancelar, onCriado }: NovoPedid
       tipo: "ENTREGA",
       quantidade: 1,
       observacao: "",
+      urgente: false,
     },
   })
 
@@ -79,6 +81,7 @@ function NovoPedidoForm({ dataInicial, opcoes, onCancelar, onCriado }: NovoPedid
       <SecaoFormulario titulo="Agendamento">
         <CamposAgenda form={form} />
         <CamposAtribuicao form={form} opcoes={opcoes} />
+        <CampoPrioridade form={form} />
       </SecaoFormulario>
 
       <SecaoFormulario titulo="Item">
