@@ -28,6 +28,7 @@ export const novoPedidoSchema = z
       .number({ error: "Informe o volume" })
       .positive("O volume deve ser maior que zero"),
     observacao: textoOpcional(500),
+    urgente: z.boolean(),
   })
   .superRefine(({ modoAgendamento, dataEntrega }, ctx) => {
     const hoje = hojeISO()
@@ -44,3 +45,9 @@ export const novoPedidoSchema = z
   })
 
 export type NovoPedidoInput = z.infer<typeof novoPedidoSchema>
+
+export const priorizarPedidoSchema = z.object({
+  pedidoEmAndamentoId: z.uuid({ error: "Selecione a viagem em andamento" }),
+})
+
+export type PriorizarPedidoInput = z.infer<typeof priorizarPedidoSchema>

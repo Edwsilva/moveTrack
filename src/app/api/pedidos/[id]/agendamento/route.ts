@@ -6,7 +6,7 @@ import {
   reagendamentoSchema,
   STATUS_REAGENDAVEIS,
 } from "@/app/(dashboard)/pedidos/_domain/reagendamento.schema"
-import { lerCorpoJson, respostaErro, verificarAdmin } from "../../_lib/verificar-admin"
+import { erro, lerCorpo, verificarAdmin } from "../../_lib/respostas"
 
 interface RotaAgendamentoContext {
   params: Promise<{ id: string }>
@@ -41,11 +41,11 @@ function mesmoAgendamento(
 
 export async function PATCH(request: Request, { params }: RotaAgendamentoContext) {
   const { id } = await params
-  if (!z.uuid().safeParse(id).success) return respostaErro("Pedido inválido", 400)
+  if (!z.uuid().safeParse(id).success) return erro("Pedido inválido", 400)
 
-  const parsed = reagendamentoSchema.safeParse(await lerCorpoJson(request))
+  const parsed = reagendamentoSchema.safeParse(await lerCorpo(request))
   if (!parsed.success) {
-    return respostaErro("Dados de agendamento inválidos", 400, parsed.error.issues[0]?.message)
+    return erro("Dados de agendamento inválidos", 400, parsed.error.issues[0]?.message)
   }
 
   const supabase = await createClient()
@@ -58,18 +58,18 @@ export async function PATCH(request: Request, { params }: RotaAgendamentoContext
     .eq("id", id)
     .maybeSingle<PedidoAgendamento>()
 
-  if (buscaError) return respostaErro("Erro ao buscar pedido", 500, buscaError.message)
-  if (!pedido) return respostaErro("Pedido não encontrado", 404)
+  if (buscaError) return erro("Erro ao buscar pedido", 500, buscaError.message)
+  if (!pedido) return erro("Pedido não encontrado", 404)
 
   if (!STATUS_PERMITIDOS.includes(pedido.status)) {
-    return respostaErro("Este pedido não pode ser reagendado", 409, `Status atual: ${pedido.status}`)
+    return erro("Este pedido não pode ser reagendado", 409, `Status atual: ${pedido.status}`)
   }
 
   const dataEntrega = parsed.data.dataEntrega
   const horaEntrega = parsed.data.horaEntrega || null
 
   if (mesmoAgendamento(pedido, dataEntrega, horaEntrega)) {
-    return respostaErro("Escolha uma data ou hora diferente da atual", 400)
+    return erro("Escolha uma data ou hora diferente da atual", 400)
   }
 
   const { data: atualizado, error: updateError } = await supabase
@@ -85,7 +85,7 @@ export async function PATCH(request: Request, { params }: RotaAgendamentoContext
     .single<{ id: string; numero: number; data_entrega: string }>()
 
   if (updateError || !atualizado) {
-    return respostaErro("Erro ao reagendar pedido", 500, updateError?.message)
+    return erro("Erro ao reagendar pedido", 500, updateError?.message)
   }
 
   return NextResponse.json({ success: true, pedido: atualizado })

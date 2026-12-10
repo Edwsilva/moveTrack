@@ -6,7 +6,7 @@ import { CalendarX, Plus, SearchX, SlidersHorizontal } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { PedidoCompleto } from "@/lib/types"
 import { formatarDataBR, type DiaNavegacao } from "../_domain/datas"
-import { agruparPorColuna, filtrarPedidos } from "../_domain/pedido.filters"
+import { agruparPorColuna, filtrarPedidos, viagensRealocaveis } from "../_domain/pedido.filters"
 import type { OpcoesNovoPedido } from "../_domain/pedido.types"
 import { AbasPedidos, type AbaPedidos } from "./abas-pedidos"
 import { AgendadosFuturosSheet } from "./agendados-futuros-sheet"
@@ -14,6 +14,7 @@ import { BuscaPedidos } from "./busca-pedidos"
 import { KanbanColuna } from "./kanban-coluna"
 import { NavDatas } from "./nav-datas"
 import { NovoPedidoDialog } from "./novo-pedido-dialog"
+import { PriorizarPedidoDialog } from "./priorizar-pedido-dialog"
 
 interface PedidosBoardProps {
   pedidosDoDia: PedidoCompleto[]
@@ -37,11 +38,13 @@ export function PedidosBoard({
   const [abaAtiva, setAbaAtiva] = useState<AbaPedidos>("pedidos")
   const [busca, setBusca] = useState("")
   const [novoPedidoAberto, setNovoPedidoAberto] = useState(false)
+  const [pedidoUrgente, setPedidoUrgente] = useState<PedidoCompleto | null>(null)
 
   const colunas = useMemo(
     () => agruparPorColuna(filtrarPedidos(pedidosDoDia, busca)),
     [pedidosDoDia, busca],
   )
+  const viagensEmAndamento = viagensRealocaveis(pedidosDoDia)
 
   const dataFormatada = formatarDataBR(dataSelecionada)
   const buscando = busca.trim().length > 0
@@ -55,6 +58,15 @@ export function PedidosBoard({
   function handlePedidoCriado(dataEntrega: string) {
     setNovoPedidoAberto(false)
     if (dataEntrega !== dataSelecionada) return selecionarData(dataEntrega)
+    startTransition(() => router.refresh())
+  }
+
+  function handlePriorizacaoAberta(open: boolean) {
+    if (!open) setPedidoUrgente(null)
+  }
+
+  function handlePedidoPriorizado() {
+    setPedidoUrgente(null)
     startTransition(() => router.refresh())
   }
 
@@ -98,16 +110,19 @@ export function PedidosBoard({
           pedidos={colunas.agendado}
           total={colunas.agendado.length}
           variant="agendado"
+          pedidosDoDia={pedidosDoDia}
           emptyIcon={emptyIcon}
           emptyLabel={buscando ? "Nenhum pedido encontrado" : "Nenhum pedido agendado"}
           emptySubLabel={buscando ? undefined : `Não há pedidos agendados para ${dataFormatada}`}
           emptyAction={botaoNovoPedidoVazio}
+          onPriorizar={setPedidoUrgente}
         />
         <KanbanColuna
           titulo="Em Andamento"
           pedidos={colunas.em_andamento}
           total={colunas.em_andamento.length}
           variant="em_andamento"
+          pedidosDoDia={pedidosDoDia}
           emptyIcon={emptyIcon}
           emptyLabel={buscando ? "Nenhum pedido encontrado" : "Nenhum pedido em andamento"}
         />
@@ -136,6 +151,13 @@ export function PedidosBoard({
         hoje={hoje}
         opcoes={opcoes}
         onCriado={handlePedidoCriado}
+      />
+
+      <PriorizarPedidoDialog
+        pedidoUrgente={pedidoUrgente}
+        viagensEmAndamento={viagensEmAndamento}
+        onOpenChange={handlePriorizacaoAberta}
+        onPriorizado={handlePedidoPriorizado}
       />
     </div>
   )

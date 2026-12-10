@@ -119,4 +119,6 @@ export interface PedidoCompleto {
   atualizadoEm: string // texto relativo: "há 35 minutos"
   reagendamentos?: number
   observacao?: string
+  motivoCancelamento?: string
+  urgente: boolean
 }

@@ -50,7 +50,21 @@ export function agruparPorColuna(
     grupos[COLUNA_POR_STATUS[pedido.status]].push(pedido)
   }
 
+  grupos.agendado = urgentesPrimeiro(grupos.agendado)
+
   return grupos
+}
+
+function urgentesPrimeiro(pedidos: PedidoCompleto[]): PedidoCompleto[] {
+  return [...pedidos].sort((a, b) => Number(b.urgente) - Number(a.urgente))
+}
+
+export function podeSerPriorizado(pedido: PedidoCompleto): boolean {
+  return pedido.urgente && COLUNA_POR_STATUS[pedido.status] === "agendado"
+}
+
+export function viagensRealocaveis(pedidos: PedidoCompleto[]): PedidoCompleto[] {
+  return pedidos.filter((pedido) => pedido.status === "em_andamento" && pedido.motorista)
 }
 
 export function contarPorData(pedidos: PedidoCompleto[]): Record<string, number> {

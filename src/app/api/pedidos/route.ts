@@ -4,7 +4,7 @@ import {
   novoPedidoSchema,
   type NovoPedidoInput,
 } from "@/app/(dashboard)/pedidos/_domain/pedido.schema"
-import { lerCorpoJson, respostaErro as erro, verificarAdmin } from "./_lib/verificar-admin"
+import { erro, lerCorpo, verificarAdmin } from "./_lib/respostas"
 
 interface PedidoCriado {
   id: string
@@ -23,11 +23,12 @@ function montarPedido(input: NovoPedidoInput) {
     complemento: input.complemento || null,
     volume_litros: input.quantidade * input.volumeLitros,
     observacao: input.observacao || null,
+    urgente: input.urgente,
   }
 }
 
 export async function POST(request: Request) {
-  const parsed = novoPedidoSchema.safeParse(await lerCorpoJson(request))
+  const parsed = novoPedidoSchema.safeParse(await lerCorpo(request))
 
   if (!parsed.success) {
     return erro("Dados do pedido inválidos", 400, parsed.error.issues[0]?.message)
