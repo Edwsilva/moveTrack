@@ -12,6 +12,7 @@ interface KanbanColunaProps {
   emptyLabel?: string;
   emptySubLabel?: string;
   emptyAction?: React.ReactNode;
+  pedidosDoDia?: PedidoCompleto[];
 }
 
 const VARIANT_STYLES = {
@@ -54,6 +55,7 @@ export function KanbanColuna({
   emptyLabel,
   emptySubLabel,
   emptyAction,
+  pedidosDoDia,
 }: KanbanColunaProps) {
   const styles = VARIANT_STYLES[variant];
 
@@ -119,7 +121,7 @@ export function KanbanColuna({
         ) : (
           <>
             {pedidos.map((pedido) => (
-              <PedidoCard key={pedido.id} pedido={pedido} />
+              <PedidoCard key={pedido.id} pedido={pedido} pedidosDoDia={pedidosDoDia} />
             ))}
             {total > pedidos.length && (
               <p className="py-2 text-center text-xs text-muted-foreground">
