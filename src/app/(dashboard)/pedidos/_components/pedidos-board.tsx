@@ -9,6 +9,7 @@ import { formatarDataBR, type DiaNavegacao } from "../_domain/datas"
 import { agruparPorColuna, filtrarPedidos, viagensRealocaveis } from "../_domain/pedido.filters"
 import type { OpcoesNovoPedido } from "../_domain/pedido.types"
 import { AbasPedidos, type AbaPedidos } from "./abas-pedidos"
+import { AgendadosFuturosSheet } from "./agendados-futuros-sheet"
 import { BuscaPedidos } from "./busca-pedidos"
 import { KanbanColuna } from "./kanban-coluna"
 import { NavDatas } from "./nav-datas"
@@ -19,10 +20,19 @@ interface PedidosBoardProps {
   pedidosDoDia: PedidoCompleto[]
   dias: DiaNavegacao[]
   dataSelecionada: string
+  hoje: string
+  agendadosFuturos: PedidoCompleto[]
   opcoes: OpcoesNovoPedido
 }
 
-export function PedidosBoard({ pedidosDoDia, dias, dataSelecionada, opcoes }: PedidosBoardProps) {
+export function PedidosBoard({
+  pedidosDoDia,
+  dias,
+  dataSelecionada,
+  hoje,
+  agendadosFuturos,
+  opcoes,
+}: PedidosBoardProps) {
   const router = useRouter()
   const [carregando, startTransition] = useTransition()
   const [abaAtiva, setAbaAtiva] = useState<AbaPedidos>("pedidos")
@@ -78,6 +88,7 @@ export function PedidosBoard({ pedidosDoDia, dias, dataSelecionada, opcoes }: Pe
 
         <div className="ml-auto flex flex-1 items-center gap-2 sm:flex-none">
           <BuscaPedidos valor={busca} onChange={setBusca} />
+          <AgendadosFuturosSheet pedidos={agendadosFuturos} onSelecionarData={selecionarData} />
           <Button size="icon" variant="outline" className="h-8 w-8 shrink-0" aria-label="Filtros">
             <SlidersHorizontal className="h-3.5 w-3.5" />
           </Button>
@@ -137,6 +148,7 @@ export function PedidosBoard({ pedidosDoDia, dias, dataSelecionada, opcoes }: Pe
         open={novoPedidoAberto}
         onOpenChange={setNovoPedidoAberto}
         dataInicial={dataSelecionada}
+        hoje={hoje}
         opcoes={opcoes}
         onCriado={handlePedidoCriado}
       />

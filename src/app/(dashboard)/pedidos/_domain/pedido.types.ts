@@ -33,6 +33,7 @@ export interface PedidoRow {
   numero: number
   status: StatusPedido
   data_entrega: string | null
+  hora_entrega: string | null
   endereco: string
   complemento: string | null
   distancia_km: number | null

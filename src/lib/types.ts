@@ -115,6 +115,7 @@ export interface PedidoCompleto {
   motorista?: Motorista
   status: StatusPedido
   dataEntrega: string // ISO date string
+  horaEntrega?: string // HH:mm
   atualizadoEm: string // texto relativo: "há 35 minutos"
   reagendamentos?: number
   observacao?: string

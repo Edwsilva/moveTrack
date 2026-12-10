@@ -14,6 +14,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { PedidoCompleto } from "@/lib/types"
+import { ReagendarPedidoBotao } from "./reagendar-pedido-botao"
 import { PedidoAcoes } from "./pedido-acoes"
 
 interface PedidoCardProps {
@@ -139,6 +140,7 @@ export function PedidoCard({ pedido, pedidosDoDia = [], onPriorizar }: PedidoCar
         ))}
       </div>
 
+      <ReagendarPedidoBotao pedido={pedido} />
       {onPriorizar && (
         <Button
           size="sm"

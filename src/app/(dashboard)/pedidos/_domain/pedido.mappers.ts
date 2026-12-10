@@ -20,6 +20,7 @@ export function mapPedidoRow(row: PedidoRow): PedidoCompleto {
     motorista: row.motorista ?? undefined,
     status: row.status,
     dataEntrega: row.data_entrega ?? "",
+    horaEntrega: row.hora_entrega?.slice(0, 5) ?? undefined,
     atualizadoEm: formatDistanceToNow(new Date(row.updated_at), {
       addSuffix: true,
       locale: ptBR,

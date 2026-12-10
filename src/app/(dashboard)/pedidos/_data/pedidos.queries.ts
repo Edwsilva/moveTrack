@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase-server"
 import type { PedidoCompleto } from "@/lib/types"
 import { mapPedidoRow } from "../_domain/pedido.mappers"
+import { STATUS_REAGENDAVEIS } from "../_domain/reagendamento.schema"
 import type {
   OpcaoCliente,
   OpcaoMotorista,
@@ -10,7 +11,7 @@ import type {
 } from "../_domain/pedido.types"
 
 const PEDIDO_SELECT = `
-  id, numero, status, data_entrega, endereco, complemento, distancia_km,
+  id, numero, status, data_entrega, hora_entrega, endereco, complemento, distancia_km,
   volume_litros, observacao, motivo_cancelamento, reagendamentos, urgente, updated_at,
   cliente:clientes(nome),
   motorista:usuarios(id, nome, iniciais, cor),
@@ -42,6 +43,29 @@ export async function buscarPedidos({
 
   if (error) {
     console.error("[pedidos] erro ao buscar pedidos:", error.message)
+    return []
+  }
+
+  return (data ?? []).map(mapPedidoRow)
+}
+
+const LIMITE_AGENDADOS_FUTUROS = 200
+
+export async function buscarAgendadosFuturos(aposData: string): Promise<PedidoCompleto[]> {
+  const supabase = await createClient()
+
+  const { data, error } = await supabase
+    .from("pedidos")
+    .select(PEDIDO_SELECT)
+    .gt("data_entrega", aposData)
+    .in("status", [...STATUS_REAGENDAVEIS])
+    .order("data_entrega", { ascending: true })
+    .order("hora_entrega", { ascending: true, nullsFirst: false })
+    .limit(LIMITE_AGENDADOS_FUTUROS)
+    .returns<PedidoRow[]>()
+
+  if (error) {
+    console.error("[pedidos] erro ao buscar agendamentos futuros:", error.message)
     return []
   }
 

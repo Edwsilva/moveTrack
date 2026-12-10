@@ -1,5 +1,7 @@
 "use client"
 
+import { cva } from "class-variance-authority"
+import { CalendarClock, Zap, type LucideIcon } from "lucide-react"
 import { Controller, type UseFormReturn } from "react-hook-form"
 import { Input } from "@/components/ui/input"
 import {
@@ -9,8 +11,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { somarDias } from "../_domain/datas"
 import { enderecoDoCliente } from "../_domain/pedido.mappers"
-import { TIPOS_ENTREGA, type NovoPedidoInput } from "../_domain/pedido.schema"
+import {
+  TIPOS_ENTREGA,
+  type ModoAgendamento,
+  type NovoPedidoInput,
+} from "../_domain/pedido.schema"
 import type { OpcoesNovoPedido } from "../_domain/pedido.types"
 import { CampoFormulario, erroId } from "./campo-formulario"
 
@@ -88,29 +95,90 @@ export function CamposCliente({ form, opcoes }: CamposComOpcoesProps) {
   )
 }
 
-export function CamposAgenda({ form }: CamposProps) {
-  const { register, formState } = form
+const modoVariants = cva(
+  "flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+  {
+    variants: {
+      ativo: {
+        true: "bg-foreground text-background shadow-sm",
+        false: "text-muted-foreground hover:text-foreground",
+      },
+    },
+  },
+)
+
+const MODOS: { valor: ModoAgendamento; label: string; icone: LucideIcon }[] = [
+  { valor: "hoje", label: "Para hoje", icone: Zap },
+  { valor: "futuro", label: "Agendar data futura", icone: CalendarClock },
+]
+
+interface CamposAgendaProps extends CamposProps {
+  hoje: string
+}
+
+export function CamposAgenda({ form, hoje }: CamposAgendaProps) {
+  const { register, setValue, getValues, watch, formState } = form
   const { errors } = formState
+  const modo = watch("modoAgendamento")
+  const amanha = somarDias(hoje, 1)
+  const agendandoFuturo = modo === "futuro"
+
+  function selecionarModo(novoModo: ModoAgendamento) {
+    setValue("modoAgendamento", novoModo)
+    if (novoModo === "hoje") return setValue("dataEntrega", hoje, { shouldValidate: true })
+    if (getValues("dataEntrega") > hoje) return
+    setValue("dataEntrega", amanha, { shouldValidate: true })
+  }
 
   return (
-    <div className="grid grid-cols-2 gap-3">
-      <CampoFormulario id="dataEntrega" label="Data" obrigatorio erro={errors.dataEntrega?.message}>
-        <Input
-          id="dataEntrega"
-          type="date"
-          {...ariaErro("dataEntrega", errors.dataEntrega?.message)}
-          {...register("dataEntrega")}
-        />
-      </CampoFormulario>
+    <div className="grid gap-3">
+      <div
+        role="radiogroup"
+        aria-label="Quando será a viagem"
+        className="flex gap-1 rounded-lg border bg-muted/40 p-1"
+      >
+        {MODOS.map(({ valor, label, icone: Icone }) => (
+          <button
+            key={valor}
+            type="button"
+            role="radio"
+            aria-checked={modo === valor}
+            onClick={() => selecionarModo(valor)}
+            className={modoVariants({ ativo: modo === valor })}
+          >
+            <Icone className="h-4 w-4" aria-hidden="true" />
+            {label}
+          </button>
+        ))}
+      </div>
 
-      <CampoFormulario id="horaEntrega" label="Hora" erro={errors.horaEntrega?.message}>
-        <Input
-          id="horaEntrega"
-          type="time"
-          {...ariaErro("horaEntrega", errors.horaEntrega?.message)}
-          {...register("horaEntrega")}
-        />
-      </CampoFormulario>
+      <div className="grid grid-cols-2 gap-3">
+        <CampoFormulario id="dataEntrega" label="Data" obrigatorio erro={errors.dataEntrega?.message}>
+          <Input
+            id="dataEntrega"
+            type="date"
+            min={agendandoFuturo ? amanha : hoje}
+            readOnly={!agendandoFuturo}
+            {...ariaErro("dataEntrega", errors.dataEntrega?.message)}
+            {...register("dataEntrega")}
+          />
+        </CampoFormulario>
+
+        <CampoFormulario id="horaEntrega" label="Hora" erro={errors.horaEntrega?.message}>
+          <Input
+            id="horaEntrega"
+            type="time"
+            {...ariaErro("horaEntrega", errors.horaEntrega?.message)}
+            {...register("horaEntrega")}
+          />
+        </CampoFormulario>
+      </div>
+
+      {agendandoFuturo && (
+        <p className="text-xs text-muted-foreground">
+          A viagem fica na lista de agendadas e aparece no quadro conforme a data se aproxima.
+        </p>
+      )}
     </div>
   )
 }
