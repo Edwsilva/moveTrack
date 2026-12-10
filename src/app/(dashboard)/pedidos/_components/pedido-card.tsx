@@ -8,15 +8,18 @@ import {
   RefreshCw,
   Siren,
   Truck,
+  XCircle,
   Zap,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { PedidoCompleto } from "@/lib/types"
+import { PedidoAcoes } from "./pedido-acoes"
 
 interface PedidoCardProps {
   pedido: PedidoCompleto
   onPriorizar?: (pedido: PedidoCompleto) => void
+  pedidosDoDia?: PedidoCompleto[]
 }
 
 const cardVariants = cva("space-y-2 rounded-lg border bg-card p-3 shadow-sm", {
@@ -42,7 +45,7 @@ function BadgeMotorista({ nome, iniciais, cor }: { nome: string; iniciais: strin
   )
 }
 
-export function PedidoCard({ pedido, onPriorizar }: PedidoCardProps) {
+export function PedidoCard({ pedido, pedidosDoDia = [], onPriorizar }: PedidoCardProps) {
   const totalLitros = pedido.volumeLitros.toLocaleString("pt-BR")
 
   return (
@@ -57,13 +60,16 @@ export function PedidoCard({ pedido, onPriorizar }: PedidoCardProps) {
       {/* Linha 1: cliente + motorista */}
       <div className="flex items-start justify-between gap-2">
         <span className="text-sm font-semibold leading-tight">{pedido.cliente}</span>
-        {pedido.motorista && (
-          <BadgeMotorista
-            nome={pedido.motorista.nome}
-            iniciais={pedido.motorista.iniciais}
-            cor={pedido.motorista.cor}
-          />
-        )}
+        <div className="flex items-center gap-1">
+          {pedido.motorista && (
+            <BadgeMotorista
+              nome={pedido.motorista.nome}
+              iniciais={pedido.motorista.iniciais}
+              cor={pedido.motorista.cor}
+            />
+          )}
+          <PedidoAcoes pedido={pedido} pedidosDoDia={pedidosDoDia} />
+        </div>
       </div>
 
       {/* Linha 2: distância + número */}
@@ -94,6 +100,13 @@ export function PedidoCard({ pedido, onPriorizar }: PedidoCardProps) {
         <div className="flex items-center gap-1 text-xs text-amber-600">
           <AlertTriangle className="h-3 w-3 shrink-0" />
           <span>{pedido.observacao}</span>
+        </div>
+      )}
+
+      {pedido.motivoCancelamento && (
+        <div className="flex items-start gap-1 rounded-md bg-red-50 px-2 py-1 text-xs text-red-700 dark:bg-red-950 dark:text-red-300">
+          <XCircle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+          <span>Cancelado: {pedido.motivoCancelamento}</span>
         </div>
       )}
 

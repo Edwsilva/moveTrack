@@ -38,6 +38,7 @@ export interface PedidoRow {
   distancia_km: number | null
   volume_litros: number | null
   observacao: string | null
+  motivo_cancelamento: string | null
   reagendamentos: number | null
   urgente: boolean | null
   updated_at: string

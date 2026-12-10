@@ -99,6 +99,7 @@ export function PedidosBoard({ pedidosDoDia, dias, dataSelecionada, opcoes }: Pe
           pedidos={colunas.agendado}
           total={colunas.agendado.length}
           variant="agendado"
+          pedidosDoDia={pedidosDoDia}
           emptyIcon={emptyIcon}
           emptyLabel={buscando ? "Nenhum pedido encontrado" : "Nenhum pedido agendado"}
           emptySubLabel={buscando ? undefined : `Não há pedidos agendados para ${dataFormatada}`}
@@ -110,6 +111,7 @@ export function PedidosBoard({ pedidosDoDia, dias, dataSelecionada, opcoes }: Pe
           pedidos={colunas.em_andamento}
           total={colunas.em_andamento.length}
           variant="em_andamento"
+          pedidosDoDia={pedidosDoDia}
           emptyIcon={emptyIcon}
           emptyLabel={buscando ? "Nenhum pedido encontrado" : "Nenhum pedido em andamento"}
         />

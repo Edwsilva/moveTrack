@@ -4,7 +4,7 @@ import {
   novoPedidoSchema,
   type NovoPedidoInput,
 } from "@/app/(dashboard)/pedidos/_domain/pedido.schema"
-import { erro, lerCorpo, verificarAdmin } from "./_shared"
+import { erro, lerCorpo, verificarAdmin } from "./_lib/respostas"
 
 interface PedidoCriado {
   id: string

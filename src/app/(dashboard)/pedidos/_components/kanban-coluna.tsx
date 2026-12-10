@@ -14,6 +14,7 @@ interface KanbanColunaProps {
   emptySubLabel?: string;
   emptyAction?: React.ReactNode;
   onPriorizar?: (pedido: PedidoCompleto) => void;
+  pedidosDoDia?: PedidoCompleto[];
 }
 
 const VARIANT_STYLES = {
@@ -57,6 +58,7 @@ export function KanbanColuna({
   emptySubLabel,
   emptyAction,
   onPriorizar,
+  pedidosDoDia,
 }: KanbanColunaProps) {
   const styles = VARIANT_STYLES[variant];
 
@@ -125,6 +127,7 @@ export function KanbanColuna({
               <PedidoCard
                 key={pedido.id}
                 pedido={pedido}
+                pedidosDoDia={pedidosDoDia}
                 onPriorizar={podeSerPriorizado(pedido) ? onPriorizar : undefined}
               />
             ))}

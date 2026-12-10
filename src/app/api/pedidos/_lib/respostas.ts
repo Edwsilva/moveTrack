@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { createClient } from "@/lib/supabase-server"
+import type { createClient } from "@/lib/supabase-server"
 
 export type SupabaseServer = Awaited<ReturnType<typeof createClient>>
 
