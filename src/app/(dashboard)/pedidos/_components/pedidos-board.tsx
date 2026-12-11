@@ -116,6 +116,7 @@ export function PedidosBoard({
           emptySubLabel={buscando ? undefined : `Não há pedidos agendados para ${dataFormatada}`}
           emptyAction={botaoNovoPedidoVazio}
           onPriorizar={setPedidoUrgente}
+          opcoes={opcoes}
         />
         <KanbanColuna
           titulo="Em Andamento"
@@ -123,6 +124,7 @@ export function PedidosBoard({
           total={colunas.em_andamento.length}
           variant="em_andamento"
           pedidosDoDia={pedidosDoDia}
+          opcoes={opcoes}
           emptyIcon={emptyIcon}
           emptyLabel={buscando ? "Nenhum pedido encontrado" : "Nenhum pedido em andamento"}
         />
@@ -131,6 +133,7 @@ export function PedidosBoard({
           pedidos={colunas.finalizado}
           total={colunas.finalizado.length}
           variant="finalizado"
+          opcoes={opcoes}
           emptyIcon={emptyIcon}
           emptyLabel={buscando ? "Nenhum pedido encontrado" : "Nenhum pedido finalizado"}
         />
@@ -139,6 +142,7 @@ export function PedidosBoard({
           pedidos={colunas.cancelado}
           total={colunas.cancelado.length}
           variant="cancelado"
+          opcoes={opcoes}
           emptyIcon={emptyIcon}
           emptyLabel={buscando ? "Nenhum pedido encontrado" : "Nenhum pedido cancelado"}
         />
