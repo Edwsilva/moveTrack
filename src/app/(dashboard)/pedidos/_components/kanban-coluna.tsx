@@ -2,6 +2,7 @@ import { XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { PedidoCompleto } from "@/lib/types";
 import { podeSerPriorizado } from "../_domain/pedido.filters";
+import type { OpcoesNovoPedido } from "../_domain/pedido.types";
 import { PedidoCard } from "./pedido-card";
 
 interface KanbanColunaProps {
@@ -15,6 +16,7 @@ interface KanbanColunaProps {
   emptyAction?: React.ReactNode;
   onPriorizar?: (pedido: PedidoCompleto) => void;
   pedidosDoDia?: PedidoCompleto[];
+  opcoes: OpcoesNovoPedido;
 }
 
 const VARIANT_STYLES = {
@@ -59,6 +61,7 @@ export function KanbanColuna({
   emptyAction,
   onPriorizar,
   pedidosDoDia,
+  opcoes,
 }: KanbanColunaProps) {
   const styles = VARIANT_STYLES[variant];
 
@@ -129,6 +132,7 @@ export function KanbanColuna({
                 pedido={pedido}
                 pedidosDoDia={pedidosDoDia}
                 onPriorizar={podeSerPriorizado(pedido) ? onPriorizar : undefined}
+                opcoes={opcoes}
               />
             ))}
             {total > pedidos.length && (

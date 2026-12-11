@@ -14,6 +14,8 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { PedidoCompleto } from "@/lib/types"
+import type { OpcoesNovoPedido } from "../_domain/pedido.types"
+import { AssociarMotoristaBotao } from "./associar-motorista-botao"
 import { ReagendarPedidoBotao } from "./reagendar-pedido-botao"
 import { PedidoAcoes } from "./pedido-acoes"
 
@@ -21,6 +23,7 @@ interface PedidoCardProps {
   pedido: PedidoCompleto
   onPriorizar?: (pedido: PedidoCompleto) => void
   pedidosDoDia?: PedidoCompleto[]
+  opcoes: OpcoesNovoPedido
 }
 
 const cardVariants = cva("space-y-2 rounded-lg border bg-card p-3 shadow-sm", {
@@ -46,7 +49,7 @@ function BadgeMotorista({ nome, iniciais, cor }: { nome: string; iniciais: strin
   )
 }
 
-export function PedidoCard({ pedido, pedidosDoDia = [], onPriorizar }: PedidoCardProps) {
+export function PedidoCard({ pedido, pedidosDoDia = [], onPriorizar, opcoes }: PedidoCardProps) {
   const totalLitros = pedido.volumeLitros.toLocaleString("pt-BR")
 
   return (
@@ -140,6 +143,7 @@ export function PedidoCard({ pedido, pedidosDoDia = [], onPriorizar }: PedidoCar
         ))}
       </div>
 
+      <AssociarMotoristaBotao pedido={pedido} opcoes={opcoes} />
       <ReagendarPedidoBotao pedido={pedido} />
       {onPriorizar && (
         <Button

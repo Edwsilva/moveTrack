@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server"
-import { createClient } from "@/lib/supabase-server"
+import { statusAoCriar } from "@/app/(dashboard)/pedidos/_domain/pedido.atribuicao"
 import {
   novoPedidoSchema,
   type NovoPedidoInput,
 } from "@/app/(dashboard)/pedidos/_domain/pedido.schema"
+import { createClient } from "@/lib/supabase-server"
 import { erro, lerCorpo, verificarAdmin } from "./_lib/respostas"
 
 interface PedidoCriado {
@@ -16,7 +17,7 @@ function montarPedido(input: NovoPedidoInput) {
     cliente_id: input.clienteId,
     motorista_id: input.motoristaId ?? null,
     veiculo_id: input.veiculoId ?? null,
-    status: "agendado",
+    status: statusAoCriar(input.motoristaId),
     data_entrega: input.dataEntrega,
     hora_entrega: input.horaEntrega || null,
     endereco: input.endereco,
