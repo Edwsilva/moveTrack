@@ -41,8 +41,7 @@ describe("statusAoCriar", () => {
 })
 
 describe("associarMotoristaSchema", () => {
-  it("aceita motorista com veículo opcional", () => {
-    expect(associarMotoristaSchema.safeParse({ motoristaId: UUID_VALIDO }).success).toBe(true)
+  it("aceita motorista com veículo", () => {
     expect(
       associarMotoristaSchema.safeParse({ motoristaId: UUID_VALIDO, veiculoId: UUID_VALIDO })
         .success,
@@ -50,10 +49,18 @@ describe("associarMotoristaSchema", () => {
   })
 
   it("rejeita quando o motorista não é informado", () => {
-    expect(associarMotoristaSchema.safeParse({}).success).toBe(false)
+    expect(associarMotoristaSchema.safeParse({ veiculoId: UUID_VALIDO }).success).toBe(false)
+  })
+
+  it("rejeita quando o veículo não é informado", () => {
+    const resultado = associarMotoristaSchema.safeParse({ motoristaId: UUID_VALIDO })
+    expect(resultado.success).toBe(false)
   })
 
   it("rejeita motorista que não é um uuid", () => {
-    expect(associarMotoristaSchema.safeParse({ motoristaId: "nao-e-uuid" }).success).toBe(false)
+    expect(
+      associarMotoristaSchema.safeParse({ motoristaId: "nao-e-uuid", veiculoId: UUID_VALIDO })
+        .success,
+    ).toBe(false)
   })
 })

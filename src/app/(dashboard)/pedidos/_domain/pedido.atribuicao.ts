@@ -5,7 +5,7 @@ export const STATUS_ATRIBUIVEIS = ["novo", "agendado"] as const satisfies readon
 
 export const associarMotoristaSchema = z.object({
   motoristaId: z.uuid({ error: "Selecione um motorista" }),
-  veiculoId: z.uuid({ error: "Veículo inválido" }).optional(),
+  veiculoId: z.uuid({ error: "Selecione um veículo" }),
 })
 
 export type AssociarMotoristaInput = z.infer<typeof associarMotoristaSchema>

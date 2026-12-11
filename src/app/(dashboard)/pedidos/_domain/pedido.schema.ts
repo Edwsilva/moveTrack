@@ -43,6 +43,15 @@ export const novoPedidoSchema = z
       })
     }
   })
+  .superRefine(({ motoristaId, veiculoId }, ctx) => {
+    if (motoristaId && !veiculoId) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["veiculoId"],
+        message: "Selecione um veículo para o motorista",
+      })
+    }
+  })
 
 export type NovoPedidoInput = z.infer<typeof novoPedidoSchema>
 

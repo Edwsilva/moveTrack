@@ -5,6 +5,7 @@ import {
   type NovoPedidoInput,
 } from "@/app/(dashboard)/pedidos/_domain/pedido.schema"
 import { createClient } from "@/lib/supabase-server"
+import { viagemEmAndamentoDoMotorista } from "./_lib/motorista"
 import { erro, lerCorpo, verificarAdmin } from "./_lib/respostas"
 
 interface PedidoCriado {
@@ -41,6 +42,17 @@ export async function POST(request: Request) {
 
   const input = parsed.data
 
+  if (input.motoristaId) {
+    const emAndamento = await viagemEmAndamentoDoMotorista(supabase, input.motoristaId)
+    if (emAndamento) {
+      return erro(
+        "Este motorista já está em outra viagem em andamento",
+        409,
+        `Viagem #${emAndamento.numero}`,
+      )
+    }
+  }
+
   const { data: pedido, error: pedidoError } = await supabase
     .from("pedidos")
     .insert(montarPedido(input))
@@ -48,6 +60,12 @@ export async function POST(request: Request) {
     .single<PedidoCriado>()
 
   if (pedidoError || !pedido) {
+    if (pedidoError?.code === "P0005") {
+      return erro("Este motorista já está em outra viagem em andamento", 409)
+    }
+    if (pedidoError?.code === "P0006") {
+      return erro("Este veículo já está em outra viagem em andamento", 409)
+    }
     return erro("Erro ao cadastrar pedido", 500, pedidoError?.message)
   }
 

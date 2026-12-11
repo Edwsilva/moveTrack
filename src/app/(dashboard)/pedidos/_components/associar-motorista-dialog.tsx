@@ -27,8 +27,6 @@ import type { OpcoesNovoPedido } from "../_domain/pedido.types"
 import { useAssociarMotorista } from "../_hooks/use-associar-motorista"
 import { CampoFormulario, erroId } from "./campo-formulario"
 
-const NENHUM = "__nenhum__"
-
 interface PedidoAssociar {
   id: string
   numero: string
@@ -112,20 +110,16 @@ function AssociarMotoristaForm({
           />
         </CampoFormulario>
 
-        <CampoFormulario id={idVeiculo} label="Veículo" erro={errors.veiculoId?.message}>
+        <CampoFormulario id={idVeiculo} label="Veículo" obrigatorio erro={errors.veiculoId?.message}>
           <Controller
             control={control}
             name="veiculoId"
             render={({ field }) => (
-              <Select
-                value={field.value ?? NENHUM}
-                onValueChange={(valor) => field.onChange(valor === NENHUM ? undefined : valor)}
-              >
+              <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger id={idVeiculo} {...ariaErro(idVeiculo, errors.veiculoId?.message)}>
-                  <SelectValue placeholder="Sem veículo" />
+                  <SelectValue placeholder="Selecione o veículo" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={NENHUM}>Sem veículo</SelectItem>
                   {opcoes.veiculos.map((veiculo) => (
                     <SelectItem key={veiculo.id} value={veiculo.id}>
                       {veiculo.nome} ({veiculo.placa})

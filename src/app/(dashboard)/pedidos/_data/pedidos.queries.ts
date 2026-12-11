@@ -112,12 +112,43 @@ async function buscarVeiculos(): Promise<OpcaoVeiculo[]> {
   return data ?? []
 }
 
+interface OcupadosEmAndamento {
+  motoristas: Set<string>
+  veiculos: Set<string>
+}
+
+async function buscarOcupadosEmAndamento(): Promise<OcupadosEmAndamento> {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from("pedidos")
+    .select("motorista_id, veiculo_id")
+    .eq("status", "em_andamento")
+    .returns<{ motorista_id: string | null; veiculo_id: string | null }[]>()
+
+  if (error) console.error("[pedidos] erro ao buscar viagens em andamento:", error.message)
+
+  const motoristas = new Set<string>()
+  const veiculos = new Set<string>()
+
+  for (const linha of data ?? []) {
+    if (linha.motorista_id) motoristas.add(linha.motorista_id)
+    if (linha.veiculo_id) veiculos.add(linha.veiculo_id)
+  }
+
+  return { motoristas, veiculos }
+}
+
 export async function buscarOpcoesNovoPedido(): Promise<OpcoesNovoPedido> {
-  const [clientes, motoristas, veiculos] = await Promise.all([
+  const [clientes, motoristas, veiculos, ocupados] = await Promise.all([
     buscarClientes(),
     buscarMotoristas(),
     buscarVeiculos(),
+    buscarOcupadosEmAndamento(),
   ])
 
-  return { clientes, motoristas, veiculos }
+  return {
+    clientes,
+    motoristas: motoristas.filter((motorista) => !ocupados.motoristas.has(motorista.id)),
+    veiculos: veiculos.filter((veiculo) => !ocupados.veiculos.has(veiculo.id)),
+  }
 }
