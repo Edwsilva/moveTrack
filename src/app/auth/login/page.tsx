@@ -1,73 +1,131 @@
 "use client"
 
 import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
+import { Droplets, Loader2, Mail, Phone } from "lucide-react"
+import { toast } from "sonner"
 import { createClient } from "@/lib/supabase"
+import { normalizePhone } from "@/lib/auth-utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Droplets, Fingerprint } from "lucide-react"
-import { toast } from "sonner"
-import Link from "next/link"
+
+const schema = z
+  .object({
+    metodo: z.enum(["email", "telefone"] as const),
+    identificador: z.string().min(1, "Informe seu e-mail ou telefone"),
+    password: z.string().min(1, "Informe sua senha"),
+  })
+  .superRefine((data, ctx) => {
+    if (
+      data.metodo === "email" &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.identificador.trim())
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["identificador"],
+        message: "Informe um e-mail válido",
+      })
+    }
+
+    if (
+      data.metodo === "telefone" &&
+      normalizePhone(data.identificador).length < 10
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["identificador"],
+        message: "Informe um telefone válido",
+      })
+    }
+  })
+
+type FormData = z.infer<typeof schema>
+
+function mensagemLogin(mensagem: string): string {
+  if (mensagem.includes("Invalid login credentials")) {
+    return "E-mail ou senha inválidos"
+  }
+
+  return mensagem
+}
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
   const router = useRouter()
   const supabase = createClient()
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    clearErrors,
+    formState: { errors },
+  } = useForm<FormData>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      metodo: "email",
+      identificador: "",
+      password: "",
+    },
+  })
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    })
+  const metodo = watch("metodo")
 
-    if (error) {
-      toast.error(error.message)
-      setLoading(false)
-      return
-    }
-
-    router.push("/")
-    router.refresh()
+  function selecionarMetodo(novoMetodo: FormData["metodo"]) {
+    setValue("metodo", novoMetodo)
+    setValue("identificador", "")
+    clearErrors("identificador")
   }
 
-  const handleForgotPassword = async () => {
-    if (!email) {
-      toast.error("Digite seu email primeiro")
-      return
-    }
-
+  async function onSubmit(data: FormData) {
     setLoading(true)
 
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback`,
-    })
+    if (data.metodo === "email") {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: data.identificador.trim(),
+        password: data.password,
+      })
 
-    if (error) {
-      const isRateLimit = error.message.includes("rate limit")
-
-      if (isRateLimit && process.env.NODE_ENV === "development") {
-        toast.success("Modo dev: redirecionando para redefinição de senha")
+      if (error) {
+        toast.error(mensagemLogin(error.message))
         setLoading(false)
-        router.push("/auth/update-password")
         return
       }
 
-      toast.error(
-        isRateLimit
-          ? "Muitas tentativas. Aguarde um minuto e tente novamente."
-          : error.message
-      )
-      setLoading(false)
+      router.push("/")
+      router.refresh()
       return
     }
 
-    toast.success("Email de recuperação enviado! Verifique sua caixa de entrada.")
-    setLoading(false)
+    try {
+      const response = await fetch("/api/auth/telefone", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          telefone: normalizePhone(data.identificador),
+          password: data.password,
+        }),
+      })
+
+      const result = await response.json()
+
+      if (!response.ok) {
+        toast.error(result.error || "Telefone ou senha inválidos")
+        setLoading(false)
+        return
+      }
+
+      toast.success(`Bem-vindo, ${result.user.nome}!`)
+      window.location.href = "/"
+    } catch {
+      toast.error("Erro de conexão")
+      setLoading(false)
+    }
   }
 
   return (
@@ -83,62 +141,93 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-4">
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => selecionarMetodo("email")}
+            aria-pressed={metodo === "email"}
+            className={`inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-all ${
+              metodo === "email"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-input text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            }`}
+          >
+            <Mail className="h-4 w-4" />
+            E-mail
+          </button>
+          <button
+            type="button"
+            onClick={() => selecionarMetodo("telefone")}
+            aria-pressed={metodo === "telefone"}
+            className={`inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-all ${
+              metodo === "telefone"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-input text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            }`}
+          >
+            <Phone className="h-4 w-4" />
+            Telefone
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-2">
-            <label className="text-sm font-medium" htmlFor="email">
-              Email
+            <label className="text-sm font-medium" htmlFor="identificador">
+              {metodo === "email" ? "E-mail" : "Telefone"}
             </label>
             <Input
-              id="email"
-              type="email"
-              placeholder="seu@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
+              id="identificador"
+              type={metodo === "email" ? "email" : "tel"}
+              placeholder={
+                metodo === "email" ? "seu@email.com" : "(21) 99999-9999"
+              }
+              autoComplete={metodo === "email" ? "email" : "tel"}
+              className={errors.identificador ? "border-destructive" : ""}
+              {...register("identificador")}
             />
+            {errors.identificador && (
+              <p className="text-xs text-destructive">
+                {errors.identificador.message}
+              </p>
+            )}
           </div>
+
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="text-sm font-medium" htmlFor="password">
                 Senha
               </label>
-              <button
-                type="button"
-                onClick={handleForgotPassword}
+              <Link
+                href="/auth/forgot-password"
                 className="text-xs text-muted-foreground hover:text-primary transition-colors"
               >
                 Esqueceu a senha?
-              </button>
+              </Link>
             </div>
             <Input
               id="password"
               type="password"
               placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
+              autoComplete="current-password"
+              className={errors.password ? "border-destructive" : ""}
+              {...register("password")}
             />
+            {errors.password && (
+              <p className="text-xs text-destructive">{errors.password.message}</p>
+            )}
           </div>
+
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Entrando..." : "Entrar"}
+            {loading ? (
+              <span className="inline-flex items-center gap-2">
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Entrando...
+              </span>
+            ) : (
+              "Entrar"
+            )}
           </Button>
         </form>
-
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <span className="w-full border-t" />
-          </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-background px-2 text-muted-foreground">ou</span>
-          </div>
-        </div>
-
-        <Link href="/auth/pin">
-          <Button variant="outline" className="w-full" type="button">
-            <Fingerprint className="mr-2 h-4 w-4" />
-            Entrar com PIN
-          </Button>
-        </Link>
       </div>
     </div>
   )

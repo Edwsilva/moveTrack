@@ -3,19 +3,17 @@ import { createClient } from "@/lib/supabase-server"
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
-  console.log("searchParams", searchParams.toString())
-  console.log("origin", origin)
   const code = searchParams.get("code")
   const type = searchParams.get("type")
-  const next = searchParams.get("next") ?? "/"
+  const nextParam = searchParams.get("next") ?? "/"
+  const next = nextParam.startsWith("/") ? nextParam : "/"
 
   if (code) {
     const supabase = await createClient()
     const { error } = await supabase.auth.exchangeCodeForSession(code)
 
-    console.log("error", error)
     if (!error) {
-      if (type === "recovery") {
+      if (type === "recovery" || type === "invite") {
         return NextResponse.redirect(`${origin}/auth/update-password`)
       }
       return NextResponse.redirect(`${origin}${next}`)

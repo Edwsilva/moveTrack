@@ -29,16 +29,22 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const publicAuthRoutes = ["/auth/login", "/auth/pin", "/auth/callback", "/auth/update-password"]
-  const isAuthPage = publicAuthRoutes.includes(request.nextUrl.pathname)
+  const publicAuthRoutes = [
+    "/auth/login",
+    "/auth/forgot-password",
+    "/auth/callback",
+    "/auth/update-password",
+  ]
+  const redirectAuthenticatedRoutes = ["/auth/login", "/auth/forgot-password"]
+  const pathname = request.nextUrl.pathname
 
-  if (!user && !isAuthPage) {
+  if (!user && !publicAuthRoutes.includes(pathname)) {
     const url = request.nextUrl.clone()
     url.pathname = "/auth/login"
     return NextResponse.redirect(url)
   }
 
-  if (user && isAuthPage) {
+  if (user && redirectAuthenticatedRoutes.includes(pathname)) {
     const url = request.nextUrl.clone()
     url.pathname = "/"
     return NextResponse.redirect(url)

@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { toast } from "sonner"
-import { UserPlus, Loader2, Truck, DollarSign, ShieldCheck, User, Mail, Phone, Tag, Lock } from "lucide-react"
+import { UserPlus, Loader2, Truck, DollarSign, ShieldCheck, User, Mail, Phone, Tag } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -17,6 +17,7 @@ import {
   DialogFooter,
   DialogDescription,
 } from "@/components/ui/dialog"
+import { normalizePhone } from "@/lib/auth-utils"
 import type { PerfilUsuario, StatusUsuario } from "@/lib/types"
 
 const PERFIS_CONFIG: { value: PerfilUsuario; label: string; icon: React.ReactNode; className: string; activeClassName: string }[] = [
@@ -74,15 +75,28 @@ const STATUS_CONFIG: { value: StatusUsuario; label: string; dot: string; classNa
   },
 ]
 
-const schema = z.object({
-  nome: z.string().min(2, "Nome deve ter ao menos 2 caracteres"),
-  apelido: z.string().optional(),
-  email: z.string().email("E-mail inválido").optional().or(z.literal("")),
-  telefone: z.string().min(10, "Telefone é obrigatório para login por PIN"),
-  status: z.enum(["ativo", "inativo", "convidado"] as const),
-  perfis: z.array(z.enum(["motorista", "financas", "admin", "user"] as const)).min(1, "Selecione ao menos um perfil"),
-  pin: z.string().length(4, "PIN deve ter 4 dígitos").regex(/^\d+$/, "PIN deve conter apenas números"),
-})
+const schema = z
+  .object({
+    nome: z.string().min(2, "Nome deve ter ao menos 2 caracteres"),
+    apelido: z.string().optional(),
+    email: z.string().email("E-mail inválido"),
+    telefone: z.string().optional(),
+    metodoLogin: z.enum(["email", "telefone"] as const),
+    status: z.enum(["ativo", "inativo", "convidado"] as const),
+    perfis: z.array(z.enum(["motorista", "financas", "admin", "user"] as const)).min(1, "Selecione ao menos um perfil"),
+  })
+  .superRefine((data, ctx) => {
+    if (
+      data.metodoLogin === "telefone" &&
+      normalizePhone(data.telefone ?? "").length < 10
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["telefone"],
+        message: "Telefone é obrigatório para login por telefone",
+      })
+    }
+  })
 
 type FormData = z.infer<typeof schema>
 
@@ -118,10 +132,12 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
     watch,
     setValue,
     reset,
+    clearErrors,
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
+      metodoLogin: "email",
       status: "convidado",
       perfis: ["user"],
     },
@@ -129,6 +145,12 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
 
   const perfisAtivos = watch("perfis")
   const statusAtivo = watch("status")
+  const metodoLogin = watch("metodoLogin")
+
+  function selecionarMetodoLogin(metodo: FormData["metodoLogin"]) {
+    setValue("metodoLogin", metodo)
+    clearErrors("telefone")
+  }
 
   function togglePerfil(perfil: PerfilUsuario) {
     const atual = perfisAtivos ?? []
@@ -149,13 +171,13 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
       body: JSON.stringify({
         nome: data.nome,
         apelido: data.apelido || null,
-        email: data.email || null,
-        telefone: data.telefone,
+        email: data.email,
+        telefone: data.telefone ? normalizePhone(data.telefone) : null,
+        metodoLogin: data.metodoLogin,
         status: data.status,
         perfis: data.perfis,
         iniciais: gerarIniciais(data.nome),
         cor: corAleatoria(),
-        pin: data.pin,
       }),
     })
 
@@ -168,7 +190,7 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
       return
     }
 
-    toast.success("Usuário cadastrado com sucesso!")
+    toast.success("Usuário cadastrado! Convite de acesso enviado por e-mail.")
     reset()
     setOpen(false)
     onSuccess()
@@ -183,7 +205,7 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="max-w-lg">
+      <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center gap-3 mb-1">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
@@ -234,16 +256,26 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
               <div className="space-y-1.5">
                 <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
                   <Phone className="h-3.5 w-3.5 text-muted-foreground" />
-                  Telefone / Login
+                  Telefone
+                  {metodoLogin === "telefone" && (
+                    <span className="text-destructive">*</span>
+                  )}
                 </label>
-                <Input {...register("telefone")} placeholder="21999999999" />
+                <Input
+                  {...register("telefone")}
+                  placeholder="(21) 99999-9999"
+                  className={errors.telefone ? "border-destructive" : ""}
+                />
+                {errors.telefone && (
+                  <p className="text-xs text-destructive">{errors.telefone.message}</p>
+                )}
               </div>
 
               {/* E-mail */}
               <div className="col-span-2 space-y-1.5">
                 <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
                   <Mail className="h-3.5 w-3.5 text-muted-foreground" />
-                  E-mail
+                  E-mail <span className="text-destructive">*</span>
                 </label>
                 <Input
                   {...register("email")}
@@ -251,8 +283,12 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
                   placeholder="joao@empresa.com"
                   className={errors.email ? "border-destructive" : ""}
                 />
-                {errors.email && (
+                {errors.email ? (
                   <p className="text-xs text-destructive">{errors.email.message}</p>
+                ) : (
+                  <p className="text-xs text-muted-foreground">
+                    Usado para enviar o convite e recuperar a senha.
+                  </p>
                 )}
               </div>
             </div>
@@ -261,31 +297,44 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
           {/* Separador */}
           <div className="border-t" />
 
-          {/* PIN */}
-          <div className="space-y-3">
+          {/* Forma de login */}
+          <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Acesso por PIN
+              Forma de login
             </p>
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
-                <Lock className="h-3.5 w-3.5 text-muted-foreground" />
-                PIN de 4 dígitos <span className="text-destructive">*</span>
-              </label>
-              <Input
-                {...register("pin")}
-                type="password"
-                inputMode="numeric"
-                maxLength={4}
-                placeholder="••••"
-                className={`max-w-[140px] text-center text-lg tracking-[0.5em] font-bold ${errors.pin ? "border-destructive" : ""}`}
-              />
-              {errors.pin && (
-                <p className="text-xs text-destructive">{errors.pin.message}</p>
-              )}
-              <p className="text-xs text-muted-foreground">
-                O motorista usará este PIN para acessar o app
-              </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => selecionarMetodoLogin("email")}
+                aria-pressed={metodoLogin === "email"}
+                className={`inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-all ${
+                  metodoLogin === "email"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-input text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                }`}
+              >
+                <Mail className="h-4 w-4" />
+                E-mail
+              </button>
+              <button
+                type="button"
+                onClick={() => selecionarMetodoLogin("telefone")}
+                aria-pressed={metodoLogin === "telefone"}
+                className={`inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-all ${
+                  metodoLogin === "telefone"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-input text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                }`}
+              >
+                <Phone className="h-4 w-4" />
+                Telefone
+              </button>
             </div>
+            <p className="text-xs text-muted-foreground">
+              {metodoLogin === "email"
+                ? "O usuário receberá um convite no e-mail para definir a senha e acessará com e-mail e senha."
+                : "O usuário acessará com telefone e senha. O convite para definir a senha será enviado para o e-mail informado."}
+            </p>
           </div>
 
           {/* Separador */}
