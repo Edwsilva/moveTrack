@@ -2,10 +2,39 @@
 
 import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
-import { Search, Users, Truck, DollarSign, ShieldCheck, User, X } from "lucide-react"
+import {
+  Search,
+  Users,
+  Truck,
+  DollarSign,
+  ShieldCheck,
+  User,
+  X,
+  MoreVertical,
+  Pencil,
+  Trash2,
+  Loader2,
+} from "lucide-react"
+import { toast } from "sonner"
 import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { NovoUsuarioForm } from "./novo-usuario-form"
+import { UsuarioForm } from "./usuario-form"
 import type { PerfilUsuario, StatusUsuario, Usuario } from "@/lib/types"
 
 const PERFIL_CONFIG: Record<PerfilUsuario, { label: string; className: string; icon: React.ReactNode }> = {
@@ -53,6 +82,14 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
   const router = useRouter()
   const [, startTransition] = useTransition()
   const [busca, setBusca] = useState("")
+  const [formOpen, setFormOpen] = useState(false)
+  const [usuarioEditando, setUsuarioEditando] = useState<Usuario | null>(null)
+  const [dialogStatus, setDialogStatus] = useState(false)
+  const [usuarioStatus, setUsuarioStatus] = useState<Usuario | null>(null)
+  const [mudandoStatus, setMudandoStatus] = useState(false)
+  const [dialogExcluir, setDialogExcluir] = useState(false)
+  const [usuarioExcluindo, setUsuarioExcluindo] = useState<Usuario | null>(null)
+  const [excluindo, setExcluindo] = useState(false)
 
   const filtrados = usuarios.filter((u) => {
     const termo = busca.toLowerCase()
@@ -68,6 +105,76 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
     startTransition(() => {
       router.refresh()
     })
+  }
+
+  function handleEdit(usuario: Usuario) {
+    setUsuarioEditando(usuario)
+    setFormOpen(true)
+  }
+
+  function handleDialogFormClose(open: boolean) {
+    setFormOpen(open)
+    if (!open) setUsuarioEditando(null)
+  }
+
+  function handleToggleStatusClick(usuario: Usuario) {
+    setUsuarioStatus(usuario)
+    setDialogStatus(true)
+  }
+
+  async function handleConfirmToggleStatus() {
+    if (!usuarioStatus) return
+
+    setMudandoStatus(true)
+
+    const reativando = usuarioStatus.status === "inativo"
+    const res = await fetch("/api/usuarios", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: usuarioStatus.id,
+        status: reativando ? "ativo" : "inativo",
+      }),
+    })
+
+    if (!res.ok) {
+      const data = await res.json()
+      toast.error(data.error || `Erro ao ${reativando ? "reativar" : "desativar"} usuário`)
+      setMudandoStatus(false)
+      return
+    }
+
+    toast.success(reativando ? "Usuário reativado!" : "Usuário desativado!")
+    setDialogStatus(false)
+    setUsuarioStatus(null)
+    setMudandoStatus(false)
+    handleSuccess()
+  }
+
+  function handleDeleteClick(usuario: Usuario) {
+    setUsuarioExcluindo(usuario)
+    setDialogExcluir(true)
+  }
+
+  async function handleConfirmDelete() {
+    if (!usuarioExcluindo) return
+
+    setExcluindo(true)
+
+    const res = await fetch(`/api/usuarios?id=${usuarioExcluindo.id}`, { method: "DELETE" })
+
+    if (!res.ok) {
+      const data = await res.json()
+      toast.error(data.error || "Erro ao excluir usuário")
+      setExcluindo(false)
+      return
+    }
+
+    toast.success("Usuário excluído permanentemente!")
+    setDialogExcluir(false)
+    setUsuarioExcluindo(null)
+    setExcluindo(false)
+    handleSuccess()
   }
 
   return (
@@ -197,11 +304,115 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
                     {status.label}
                   </span>
                 </div>
+
+                {/* Menu */}
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0 sm:h-8 sm:w-8">
+                      <MoreVertical className="h-4 w-4" />
+                      <span className="sr-only">Ações de {usuario.nome}</span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem onClick={() => handleEdit(usuario)}>
+                      <Pencil className="mr-2 h-4 w-4" />
+                      Editar
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => handleToggleStatusClick(usuario)}
+                      className={usuario.status === "ativo" ? "text-red-600 focus:text-red-600" : ""}
+                    >
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      {usuario.status === "ativo" ? "Desativar" : "Ativar"}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => handleDeleteClick(usuario)}
+                      className="text-red-600 focus:text-red-600"
+                    >
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      Excluir
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             )
           })}
         </div>
       )}
+
+      {/* Formulário de edição */}
+      <UsuarioForm
+        open={formOpen}
+        onOpenChange={handleDialogFormClose}
+        usuario={usuarioEditando}
+        onSuccess={handleSuccess}
+      />
+
+      {/* Dialog de confirmação de ativar/desativar */}
+      <Dialog open={dialogStatus} onOpenChange={setDialogStatus}>
+        <DialogContent className="w-[calc(100%-2rem)] sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>
+              {usuarioStatus?.status === "ativo" ? "Desativar Usuário" : "Reativar Usuário"}
+            </DialogTitle>
+            <DialogDescription>
+              {usuarioStatus?.status === "ativo"
+                ? `Tem certeza que deseja desativar o usuário ${usuarioStatus.nome}? Ele não poderá mais fazer login no sistema.`
+                : `Tem certeza que deseja reativar o usuário ${usuarioStatus?.nome}? Ele voltará a ter acesso ao sistema.`}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDialogStatus(false)} disabled={mudandoStatus}>
+              Cancelar
+            </Button>
+            <Button
+              variant={usuarioStatus?.status === "ativo" ? "destructive" : "default"}
+              onClick={handleConfirmToggleStatus}
+              disabled={mudandoStatus}
+            >
+              {mudandoStatus ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                  {usuarioStatus?.status === "ativo" ? "Desativando..." : "Reativando..."}
+                </>
+              ) : usuarioStatus?.status === "ativo" ? (
+                "Desativar"
+              ) : (
+                "Reativar"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog de exclusão permanente */}
+      <Dialog open={dialogExcluir} onOpenChange={setDialogExcluir}>
+        <DialogContent className="w-[calc(100%-2rem)] sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Excluir Usuário</DialogTitle>
+            <DialogDescription>
+              Tem certeza que deseja excluir permanentemente o usuário{" "}
+              <strong>{usuarioExcluindo?.nome}</strong>? A conta de acesso também será
+              removida. Esta ação não pode ser desfeita.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDialogExcluir(false)} disabled={excluindo}>
+              Cancelar
+            </Button>
+            <Button variant="destructive" onClick={handleConfirmDelete} disabled={excluindo}>
+              {excluindo ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                  Excluindo...
+                </>
+              ) : (
+                "Excluir"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
