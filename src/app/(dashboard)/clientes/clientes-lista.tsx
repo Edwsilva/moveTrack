@@ -155,7 +155,7 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
           placeholder="Pesquisar por nome, CPF, CNPJ, telefone ou email..."
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          className="pl-9 pr-9 h-10"
+          className="pl-9 pr-3 sm:pr-9 h-10"
         />
       </div>
 
@@ -179,7 +179,7 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
           {filtrados.map((cliente) => (
             <div
               key={cliente.id}
-              className="flex items-center gap-4 px-5 py-4 hover:bg-gray-50/80 transition-colors"
+              className="flex flex-wrap items-center gap-2 px-3 py-4 sm:flex-nowrap sm:gap-4 sm:px-5 hover:bg-gray-50/80 transition-colors"
             >
               {/* Avatar */}
               <div className={`flex h-11 w-11 items-center justify-center rounded-xl shrink-0 ${
@@ -198,7 +198,7 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
                   <p className="font-semibold text-gray-900 truncate text-sm">
                     {cliente.nome}
                   </p>
-                  <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${
+                  <span className={`shrink-0 text-[10px] font-medium px-1.5 py-0.5 rounded ${
                     cliente.tipo_cliente === "PJ"
                       ? "bg-purple-100 text-purple-700"
                       : "bg-blue-100 text-blue-700"
@@ -206,9 +206,9 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
                     {cliente.tipo_cliente === "PJ" ? "CNPJ" : "CPF"}
                   </span>
                 </div>
-                <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1 text-xs text-muted-foreground">
                   {cliente.telefone && (
-                    <span className="flex items-center gap-1">
+                    <span className="flex min-w-0 items-center gap-1 truncate">
                       <Phone className="h-3 w-3" />
                       {cliente.telefone}
                     </span>
@@ -231,7 +231,7 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
               )}
 
               {/* Status */}
-              <div className="shrink-0">
+              <div className="hidden shrink-0 sm:inline-flex">
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${
                     cliente.ativo
@@ -247,7 +247,7 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
               {/* Menu */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0">
+                  <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0 sm:h-8 sm:w-8">
                     <MoreVertical className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -287,7 +287,7 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
 
       {/* Dialog de exclusão permanente */}
       <Dialog open={dialogDeletePermanente} onOpenChange={setDialogDeletePermanente}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="w-[calc(100%-2rem)] sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Excluir Cliente</DialogTitle>
             <DialogDescription>
@@ -315,7 +315,7 @@ export function ClientesLista({ clientes, total }: ClientesListaProps) {
 
       {/* Dialog de confirmação de ativar/desativar */}
       <Dialog open={dialogExcluir} onOpenChange={setDialogExcluir}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="w-[calc(100%-2rem)] sm:max-w-md">
           <DialogHeader>
             <DialogTitle>
               {clienteExcluindo?.ativo ? "Desativar Cliente" : "Reativar Cliente"}

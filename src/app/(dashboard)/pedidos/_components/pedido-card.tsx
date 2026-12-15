@@ -38,13 +38,13 @@ const cardVariants = cva("space-y-2 rounded-lg border bg-card p-3 shadow-sm", {
 function BadgeMotorista({ nome, iniciais, cor }: { nome: string; iniciais: string; cor: string }) {
   return (
     <div
-      className="flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium text-white"
+      className="flex min-w-0 max-w-[110px] items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium text-white"
       style={{ backgroundColor: cor }}
     >
       <span className="h-4 w-4 rounded-full bg-white/30 text-center text-[10px] leading-4">
         {iniciais.charAt(0)}
       </span>
-      {nome}
+      <span className="truncate">{nome}</span>
     </div>
   )
 }
@@ -63,8 +63,8 @@ export function PedidoCard({ pedido, pedidosDoDia = [], onPriorizar, opcoes }: P
 
       {/* Linha 1: cliente + motorista */}
       <div className="flex items-start justify-between gap-2">
-        <span className="text-sm font-semibold leading-tight">{pedido.cliente}</span>
-        <div className="flex items-center gap-1">
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold leading-tight">{pedido.cliente}</span>
+        <div className="flex shrink-0 items-center gap-1">
           {pedido.motorista && (
             <BadgeMotorista
               nome={pedido.motorista.nome}
@@ -93,7 +93,7 @@ export function PedidoCard({ pedido, pedidosDoDia = [], onPriorizar, opcoes }: P
       {/* Linha 3: endereço */}
       <div className="flex items-start gap-1 text-xs text-muted-foreground">
         <MapPin className="mt-0.5 h-3 w-3 shrink-0" />
-        <span className="leading-tight">{pedido.endereco}</span>
+        <span className="min-w-0 break-words leading-tight">{pedido.endereco}</span>
       </div>
 
       {/* Complemento ou observação */}
@@ -103,14 +103,14 @@ export function PedidoCard({ pedido, pedidosDoDia = [], onPriorizar, opcoes }: P
       {pedido.observacao && (
         <div className="flex items-center gap-1 text-xs text-amber-600">
           <AlertTriangle className="h-3 w-3 shrink-0" />
-          <span>{pedido.observacao}</span>
+          <span className="min-w-0 break-words">{pedido.observacao}</span>
         </div>
       )}
 
       {pedido.motivoCancelamento && (
         <div className="flex items-start gap-1 rounded-md bg-red-50 px-2 py-1 text-xs text-red-700 dark:bg-red-950 dark:text-red-300">
           <XCircle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
-          <span>Cancelado: {pedido.motivoCancelamento}</span>
+          <span className="min-w-0 break-words">Cancelado: {pedido.motivoCancelamento}</span>
         </div>
       )}
 
@@ -118,7 +118,9 @@ export function PedidoCard({ pedido, pedidosDoDia = [], onPriorizar, opcoes }: P
       {pedido.reagendamentos !== undefined && pedido.reagendamentos > 0 && (
         <div className="flex items-center gap-1 rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700 dark:bg-amber-950 dark:text-amber-300">
           <RefreshCw className="h-3 w-3" />
-          {pedido.reagendamentos} Reagendamento{pedido.reagendamentos > 1 ? "s" : ""}
+          <span className="min-w-0 break-words">
+            {pedido.reagendamentos} Reagendamento{pedido.reagendamentos > 1 ? "s" : ""}
+          </span>
         </div>
       )}
 
@@ -149,7 +151,7 @@ export function PedidoCard({ pedido, pedidosDoDia = [], onPriorizar, opcoes }: P
         <Button
           size="sm"
           variant="destructive"
-          className="w-full gap-1.5"
+          className="h-10 w-full gap-1.5 sm:h-8"
           onClick={() => onPriorizar(pedido)}
           aria-label={`Priorizar pedido urgente #${pedido.numero}`}
         >

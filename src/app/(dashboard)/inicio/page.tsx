@@ -121,7 +121,9 @@ export default async function InicioPage() {
     <div className="space-y-6">
       {/* Saudação */}
       <div className="rounded-xl border bg-card p-6 shadow-sm">
-        <h1 className="text-2xl font-bold">Bem-vindo(a), {nomeUsuario}! 👋</h1>
+        <h1 className="break-words text-2xl font-bold">
+          Bem-vindo(a), {nomeUsuario}! 👋
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Gerencie seus Abastecimentos de forma inteligente
         </p>
@@ -138,12 +140,12 @@ export default async function InicioPage() {
       {/* Card de pedidos */}
       <Card>
         <CardHeader className="pb-2">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <ClipboardList className="h-4 w-4" />
             </div>
-            <div>
-              <CardTitle className="text-base">
+            <div className="min-w-0">
+              <CardTitle className="line-clamp-2 text-base">
                 Status Pedidos - {totalHoje} Pedido{totalHoje !== 1 ? "s" : ""}{" "}
                 para hoje
               </CardTitle>
@@ -153,7 +155,7 @@ export default async function InicioPage() {
 
           {pedidosNovos > 0 && (
             <CardAction>
-              <div className="flex items-center gap-1.5 rounded-full border border-primary px-2.5 py-0.5 text-xs font-medium text-primary">
+              <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-primary px-2.5 py-0.5 text-xs font-medium text-primary">
                 <CalendarClock className="h-3 w-3" />
                 {pedidosNovos} ({percentualNovos}%)
               </div>

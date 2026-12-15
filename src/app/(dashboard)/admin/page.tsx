@@ -102,15 +102,15 @@ function SectionCard({
   children,
 }: SectionCardProps) {
   return (
-    <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-5">
-      <div className="flex items-start justify-between">
-        <div className="flex items-center gap-4">
+    <div className="rounded-2xl border bg-white p-4 shadow-sm space-y-5 sm:p-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex min-w-0 items-center gap-4">
           <div
-            className={`flex h-12 w-12 items-center justify-center rounded-xl ${iconBg}`}
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${iconBg}`}
           >
             {icon}
           </div>
-          <div>
+          <div className="min-w-0">
             <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
             <p className="text-sm text-muted-foreground">{description}</p>
           </div>
@@ -118,7 +118,7 @@ function SectionCard({
         {href && (
           <Link
             href={href}
-            className="flex items-center gap-1 text-sm text-muted-foreground hover:text-gray-900 transition-colors"
+            className="flex shrink-0 items-center gap-1 text-sm text-muted-foreground hover:text-gray-900 transition-colors"
           >
             Ver tudo
             <ArrowRight className="h-4 w-4" />
@@ -209,7 +209,7 @@ export default async function AdminPage() {
         description="Gerencie a frota de veículos da empresa"
         href="/veiculos"
       >
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="flex flex-col items-center gap-2 rounded-xl border bg-gray-50 py-5">
             <CheckCircle2 className="h-6 w-6 text-emerald-500" />
             <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">

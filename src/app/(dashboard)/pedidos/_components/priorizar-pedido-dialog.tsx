@@ -146,7 +146,7 @@ export function PriorizarPedidoDialog({
 }: PriorizarPedidoDialogProps) {
   return (
     <Dialog open={pedidoUrgente !== null} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg">
+      <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-destructive/10">

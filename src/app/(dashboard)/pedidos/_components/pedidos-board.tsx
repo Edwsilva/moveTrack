@@ -71,7 +71,7 @@ export function PedidosBoard({
   }
 
   const botaoNovoPedidoVazio = buscando ? undefined : (
-    <Button size="sm" className="mt-1 gap-1.5" onClick={() => setNovoPedidoAberto(true)}>
+    <Button size="sm" className="mt-1 h-10 gap-1.5 sm:h-8" onClick={() => setNovoPedidoAberto(true)}>
       <Plus className="h-4 w-4" aria-hidden="true" />
       Novo Pedido
     </Button>
@@ -82,19 +82,19 @@ export function PedidosBoard({
       <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
         <AbasPedidos ativa={abaAtiva} onChange={setAbaAtiva} />
 
-        <div className="order-last flex w-full justify-center lg:order-none lg:flex-1">
+        <div className="order-last flex w-full justify-start lg:order-none lg:flex-1 lg:justify-center">
           <NavDatas dias={dias} dataSelecionada={dataSelecionada} onSelect={selecionarData} />
         </div>
 
-        <div className="ml-auto flex flex-1 items-center gap-2 sm:flex-none">
+        <div className="ml-auto flex min-w-0 flex-1 flex-wrap items-center gap-2 sm:flex-nowrap sm:flex-none">
           <BuscaPedidos valor={busca} onChange={setBusca} />
           <AgendadosFuturosSheet pedidos={agendadosFuturos} onSelecionarData={selecionarData} />
-          <Button size="icon" variant="outline" className="h-8 w-8 shrink-0" aria-label="Filtros">
+          <Button size="icon" variant="outline" className="h-10 w-10 shrink-0 sm:h-8 sm:w-8" aria-label="Filtros">
             <SlidersHorizontal className="h-3.5 w-3.5" />
           </Button>
           <Button
             size="sm"
-            className="shrink-0 gap-1.5"
+            className="h-10 shrink-0 gap-1.5 sm:h-8"
             onClick={() => setNovoPedidoAberto(true)}
             aria-label="Novo Pedido"
           >

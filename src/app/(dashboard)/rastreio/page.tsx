@@ -113,7 +113,7 @@ export default function RastreioPage() {
     }));
 
   return (
-    <div className="flex h-full flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <div>
         <h1 className="text-2xl font-bold">Rastreio</h1>
         <p className="text-sm text-muted-foreground">
@@ -121,13 +121,13 @@ export default function RastreioPage() {
         </p>
       </div>
 
-      <div className="relative flex flex-1 gap-4 overflow-hidden">
-        <div className="relative flex-1 overflow-hidden rounded-xl border">
+      <div className="flex flex-1 flex-col gap-4 xl:flex-row">
+        <div className="relative isolate min-h-[45vh] flex-1 overflow-hidden rounded-xl border xl:min-h-[520px]">
           <Mapa marcadores={marcadores} />
         </div>
 
-        <div className="hidden w-64 shrink-0 xl:block">
-          <ScrollArea className="h-full rounded-xl border">
+        <div className="w-full shrink-0 xl:w-64">
+          <ScrollArea className="h-[40vh] rounded-xl border xl:h-full">
             <div className="p-3">
               <h3 className="mb-2 px-1 text-xs font-semibold uppercase text-muted-foreground">
                 Motoristas ({motoristas.length})

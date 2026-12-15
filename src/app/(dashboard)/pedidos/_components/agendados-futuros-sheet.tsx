@@ -85,7 +85,7 @@ export function AgendadosFuturosSheet({ pedidos, onSelecionarData }: AgendadosFu
         <Button
           size="sm"
           variant="outline"
-          className="shrink-0 gap-1.5"
+          className="h-10 shrink-0 gap-1.5 sm:h-8"
           aria-label={`Viagens agendadas: ${total}`}
         >
           <CalendarClock className="h-4 w-4" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function AgendadosFuturosSheet({ pedidos, onSelecionarData }: AgendadosFu
         </Button>
       </SheetTrigger>
 
-      <SheetContent className="flex w-full flex-col gap-4 sm:max-w-md">
+      <SheetContent className="flex w-full flex-col gap-4 overflow-hidden sm:max-w-md">
         <SheetHeader>
           <SheetTitle>Viagens agendadas</SheetTitle>
           <SheetDescription>

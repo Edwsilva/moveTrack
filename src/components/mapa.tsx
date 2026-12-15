@@ -18,6 +18,7 @@ interface MapaProps {
   centro?: [number, number]
   zoom?: number
   altura?: string
+  alturaMinima?: number
 }
 
 const iconePadrao = L.icon({
@@ -49,6 +50,7 @@ export function Mapa({
   centro = [-22.744, -42.859],
   zoom = 13,
   altura = "100%",
+  alturaMinima = 320,
 }: MapaProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapaRef = useRef<L.Map | null>(null);
@@ -79,7 +81,12 @@ export function Mapa({
     mapaRef.current = mapa;
     const marcadoresAtuais = marcadoresRef.current;
 
+    const elemento = containerRef.current;
+    const observador = new ResizeObserver(() => mapa.invalidateSize());
+    observador.observe(elemento);
+
     return () => {
+      observador.disconnect();
       mapa.remove();
       mapaRef.current = null;
       marcadoresAtuais.clear();
@@ -128,5 +135,15 @@ export function Mapa({
     });
   }, [marcadores]);
 
-  return <div ref={containerRef} style={{ width: "100%", height: altura }} />;
+  return (
+    <div
+      ref={containerRef}
+      style={{
+        width: "100%",
+        height: altura,
+        minHeight: alturaMinima,
+        isolation: "isolate",
+      }}
+    />
+  );
 }

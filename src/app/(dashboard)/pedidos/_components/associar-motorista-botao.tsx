@@ -32,7 +32,7 @@ export function AssociarMotoristaBotao({ pedido, opcoes }: AssociarMotoristaBota
         type="button"
         size="sm"
         variant="default"
-        className="h-7 w-full gap-1.5 text-xs"
+        className="h-9 w-full gap-1.5 text-xs sm:h-7"
         onClick={() => setAberto(true)}
         aria-label={`Associar motorista ao pedido #${pedido.numero}`}
       >

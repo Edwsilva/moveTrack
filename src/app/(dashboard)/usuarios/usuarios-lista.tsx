@@ -106,7 +106,8 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
         {busca && (
           <button
             onClick={() => setBusca("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-gray-700 transition-colors"
+            aria-label="Limpar busca"
+            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-muted-foreground hover:text-gray-700 transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -144,7 +145,7 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
             return (
               <div
                 key={usuario.id}
-                className="flex items-center gap-4 px-5 py-4 hover:bg-gray-50/80 transition-colors group"
+                className="flex flex-wrap items-center gap-2 px-3 py-4 sm:flex-nowrap sm:gap-4 sm:px-5 hover:bg-gray-50/80 transition-colors group"
               >
                 {/* Avatar */}
                 <Avatar className="h-11 w-11 shrink-0 ring-2 ring-white shadow-sm">
@@ -172,6 +173,19 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground truncate mt-0.5">{acessoLabel}</p>
+                  <div className="mt-1 flex flex-wrap gap-1 md:hidden">
+                    {usuario.perfis.map((p) => {
+                      const cfg = PERFIL_CONFIG[p]
+                      return (
+                        <span
+                          key={p}
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${cfg.className}`}
+                        >
+                          {cfg.icon}
+                        </span>
+                      )
+                    })}
+                  </div>
                 </div>
 
                 {/* Perfis */}
@@ -198,21 +212,6 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
                     <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
                     {status.label}
                   </span>
-                </div>
-
-                {/* Perfis (mobile) */}
-                <div className="flex md:hidden flex-wrap gap-1 mt-1">
-                  {usuario.perfis.map((p) => {
-                    const cfg = PERFIL_CONFIG[p]
-                    return (
-                      <span
-                        key={p}
-                        className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${cfg.className}`}
-                      >
-                        {cfg.icon}
-                      </span>
-                    )
-                  })}
                 </div>
               </div>
             )

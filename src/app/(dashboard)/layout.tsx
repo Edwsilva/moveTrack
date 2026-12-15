@@ -12,7 +12,7 @@ export default function DashboardLayout({
     <SidebarProvider>
       <div className="flex min-h-screen">
         {/* Desktop sidebar */}
-        <aside className="hidden md:block">
+        <aside className="hidden shrink-0 md:block">
           <Sidebar />
         </aside>
 
@@ -20,9 +20,9 @@ export default function DashboardLayout({
         <MobileSidebar />
 
         {/* Main area */}
-        <div className="flex flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col">
           <Header />
-          <main className="flex-1 p-4 md:p-6">{children}</main>
+          <main className="min-w-0 flex-1 p-4 md:p-6">{children}</main>
         </div>
       </div>
     </SidebarProvider>

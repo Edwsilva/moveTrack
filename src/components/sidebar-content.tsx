@@ -77,8 +77,8 @@ export function SidebarContent({ onNav }: { onNav?: () => void }) {
       {/* Logo / Brand */}
       <div
         className={cn(
-          "flex h-16 items-center border-b gap-2",
-          collapsed ? "justify-center px-2" : "px-4",
+          "flex h-16 shrink-0 items-center border-b gap-2",
+          collapsed ? "justify-center px-2" : "px-4 pr-12",
         )}
       >
         <Droplets className="h-6 w-6 shrink-0 text-primary" />
@@ -86,7 +86,7 @@ export function SidebarContent({ onNav }: { onNav?: () => void }) {
       </div>
 
       {/* Navigation */}
-      <ScrollArea className="px-3 py-2">
+      <ScrollArea className="min-h-0 flex-1 px-3 py-2">
         <nav className="flex flex-col gap-1">
           {filteredMenuItems.map((item) => {
             const Icon = item.icon;
@@ -126,10 +126,10 @@ export function SidebarContent({ onNav }: { onNav?: () => void }) {
         </nav>
       </ScrollArea>
 
-      <Separator />
+      <Separator className="shrink-0" />
 
       {/* User section */}
-      <div className={cn("p-4", collapsed && "flex justify-center")}>
+      <div className={cn("shrink-0 p-4", collapsed && "flex justify-center")}>
         <div className={cn("flex items-center gap-3", collapsed && "flex-col")}>
           <Avatar className="h-9 w-9 shrink-0">
             {avatarUrl && <AvatarImage src={avatarUrl} alt={displayName} />}

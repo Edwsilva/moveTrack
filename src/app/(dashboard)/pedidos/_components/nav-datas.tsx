@@ -45,7 +45,7 @@ export function NavDatas({ dias, dataSelecionada, onSelect }: NavDatasProps) {
           key={dia.data}
           onClick={() => onSelect(dia.data)}
           className={cn(
-            "relative flex min-w-[56px] flex-col items-center rounded-lg px-3 py-2 text-center transition-colors",
+            "relative flex min-w-[56px] shrink-0 flex-col items-center rounded-lg px-3 py-2 text-center transition-colors",
             dia.data === dataSelecionada && dia.isHoje
               ? "bg-foreground text-background"
               : dia.data === dataSelecionada
@@ -56,7 +56,7 @@ export function NavDatas({ dias, dataSelecionada, onSelect }: NavDatasProps) {
           {dia.total > 0 && (
             <span
               className={cn(
-                "absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white",
+                "absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white",
                 dia.isHoje && dia.data === dataSelecionada
                   ? "bg-primary"
                   : "bg-primary/80",
@@ -78,7 +78,7 @@ export function NavDatas({ dias, dataSelecionada, onSelect }: NavDatasProps) {
       <Popover>
         <PopoverTrigger asChild>
           <button
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/50"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/50 sm:h-9 sm:w-9"
             aria-label="Escolher data no calendário"
           >
             <MoreHorizontal className="h-4 w-4" />
@@ -97,7 +97,7 @@ export function NavDatas({ dias, dataSelecionada, onSelect }: NavDatasProps) {
       {/* Ícone Google Maps */}
       <button
         onClick={handleMapsClick}
-        className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/50"
+        className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/50 sm:h-9 sm:w-9"
         aria-label="Abrir Google Maps"
       >
         <Map className="h-4 w-4" />

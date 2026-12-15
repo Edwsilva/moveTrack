@@ -96,7 +96,7 @@ export function CamposCliente({ form, opcoes }: CamposComOpcoesProps) {
 }
 
 const modoVariants = cva(
-  "flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+  "flex min-w-[130px] flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors",
   {
     variants: {
       ativo: {
@@ -135,7 +135,7 @@ export function CamposAgenda({ form, hoje }: CamposAgendaProps) {
       <div
         role="radiogroup"
         aria-label="Quando será a viagem"
-        className="flex gap-1 rounded-lg border bg-muted/40 p-1"
+        className="flex flex-wrap gap-1 rounded-lg border bg-muted/40 p-1"
       >
         {MODOS.map(({ valor, label, icone: Icone }) => (
           <button
@@ -152,7 +152,7 @@ export function CamposAgenda({ form, hoje }: CamposAgendaProps) {
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <CampoFormulario id="dataEntrega" label="Data" obrigatorio erro={errors.dataEntrega?.message}>
           <Input
             id="dataEntrega"

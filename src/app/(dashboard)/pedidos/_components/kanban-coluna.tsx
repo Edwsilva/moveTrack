@@ -100,11 +100,11 @@ export function KanbanColuna({
           {variant === "cancelado" && (
             <XCircle className={cn("h-4 w-4", styles.iconColor)} />
           )}
-          <span className="text-sm font-semibold">{titulo}</span>
+          <span className="min-w-0 truncate text-sm font-semibold">{titulo}</span>
         </div>
         <span
           className={cn(
-            "rounded-full px-2 py-0.5 text-xs font-bold",
+            "shrink-0 rounded-full px-2 py-0.5 text-xs font-bold",
             styles.badge,
           )}
         >
@@ -113,10 +113,7 @@ export function KanbanColuna({
       </div>
 
       {/* Cards */}
-      <div
-        className="flex flex-col gap-2 overflow-y-auto p-3"
-        style={{ maxHeight: "calc(100vh - 220px)" }}
-      >
+      <div className="flex max-h-[45vh] flex-col gap-2 overflow-y-auto p-3 md:max-h-[calc(100vh-220px)]">
         {pedidos.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 py-12 text-center text-muted-foreground">
             {emptyIcon}

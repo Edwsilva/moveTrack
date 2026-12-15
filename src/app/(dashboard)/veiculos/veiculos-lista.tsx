@@ -137,7 +137,7 @@ export function VeiculosLista({ veiculos, motoristas, total }: VeiculosListaProp
           placeholder="Pesquisar por nome, placa, modelo ou motorista..."
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          className="pl-9 pr-9 h-10"
+          className="pl-9 pr-3 sm:pr-9 h-10"
         />
       </div>
 
@@ -161,7 +161,7 @@ export function VeiculosLista({ veiculos, motoristas, total }: VeiculosListaProp
           {filtrados.map((veiculo) => (
             <div
               key={veiculo.id}
-              className="flex items-center gap-4 px-5 py-4 hover:bg-gray-50/80 transition-colors"
+              className="flex flex-wrap items-center gap-2 px-3 py-4 sm:flex-nowrap sm:gap-4 sm:px-5 hover:bg-gray-50/80 transition-colors"
             >
               {/* Icon */}
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 shrink-0">
@@ -183,10 +183,13 @@ export function VeiculosLista({ veiculos, motoristas, total }: VeiculosListaProp
                 <p className="text-xs text-muted-foreground mt-0.5">
                   Placa: {veiculo.placa}
                 </p>
+                <p className="mt-0.5 truncate text-xs text-muted-foreground lg:hidden">
+                  {veiculo.motorista_nome ?? "Sem motorista"}
+                </p>
               </div>
 
               {/* Motorista */}
-              <div className="shrink-0">
+              <div className="hidden shrink-0 lg:inline-flex">
                 {veiculo.motorista_nome ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
                     <UserCheck className="h-3 w-3" />
@@ -219,7 +222,7 @@ export function VeiculosLista({ veiculos, motoristas, total }: VeiculosListaProp
                 variant="outline"
                 size="sm"
                 onClick={() => handleAssignClick(veiculo)}
-                className="shrink-0 gap-1.5"
+                className="h-10 shrink-0 gap-1.5 sm:h-8"
               >
                 Vincular
                 <ChevronDown className="h-3 w-3" />
@@ -231,7 +234,7 @@ export function VeiculosLista({ veiculos, motoristas, total }: VeiculosListaProp
 
       {/* Dialog de vinculação */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="w-[calc(100%-2rem)] sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Vincular Motorista</DialogTitle>
             <DialogDescription>

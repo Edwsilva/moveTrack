@@ -280,7 +280,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center gap-3 mb-1">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
@@ -305,7 +305,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
             <label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Tipo de Cliente <span className="text-destructive">*</span>
             </label>
-            <div className="flex gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <Button
                 type="button"
                 variant={isPF ? "default" : "outline"}
@@ -519,7 +519,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
             </div>
 
             {/* Número e Complemento */}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="space-y-1.5">
                 <label className="text-sm font-medium text-gray-700">
                   Número
@@ -529,7 +529,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
                   placeholder="Nº"
                 />
               </div>
-              <div className="col-span-2 space-y-1.5">
+              <div className="sm:col-span-2 space-y-1.5">
                 <label className="text-sm font-medium text-gray-700">
                   Complemento
                 </label>
@@ -552,7 +552,7 @@ export function ClienteForm({ open, onOpenChange, cliente, onSuccess }: ClienteF
             </div>
 
             {/* Latitude e Longitude */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-muted-foreground" />

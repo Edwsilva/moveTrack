@@ -69,6 +69,7 @@ export default function UpdatePasswordPage() {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                className="pr-10"
                 required
                 minLength={6}
               />

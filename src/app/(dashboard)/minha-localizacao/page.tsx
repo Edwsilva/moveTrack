@@ -315,8 +315,8 @@ export default function MinhaLocalizacaoPage() {
       }));
 
   return (
-    <div className="flex h-full flex-col gap-4">
-      <div className="flex items-center justify-between">
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold">Minha Localização</h1>
           <p className="text-sm text-muted-foreground">
@@ -324,12 +324,12 @@ export default function MinhaLocalizacaoPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {compartilhando ? (
             <Button
               size="sm"
               onClick={pararCompartilhamento}
-              className="gap-1.5"
+              className="h-10 gap-1.5 sm:h-8"
             >
               <LocateFixed className="h-4 w-4" />
               Parar Compartilhamento
@@ -338,7 +338,7 @@ export default function MinhaLocalizacaoPage() {
             <Button
               size="sm"
               onClick={() => iniciarCompartilhamento()}
-              className="gap-1.5"
+              className="h-10 gap-1.5 sm:h-8"
             >
               <Locate className="h-4 w-4" />
               Compartilhar Localização
@@ -359,7 +359,7 @@ export default function MinhaLocalizacaoPage() {
         </div>
       )}
 
-      <div className="relative flex-1 overflow-hidden rounded-xl border">
+      <div className="relative isolate min-h-[45vh] flex-1 overflow-hidden rounded-xl border">
         <Mapa
           marcadores={marcadores}
           centro={

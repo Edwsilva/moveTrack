@@ -38,7 +38,7 @@ export function PedidoAcoes({ pedido, pedidosDoDia }: PedidoAcoesProps) {
           <Button
             size="icon"
             variant="ghost"
-            className="h-6 w-6 shrink-0"
+            className="h-9 w-9 shrink-0 sm:h-8 sm:w-8"
             aria-label={`Ações do pedido #${pedido.numero}`}
           >
             <MoreVertical className="h-3.5 w-3.5" aria-hidden="true" />

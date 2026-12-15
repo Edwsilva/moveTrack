@@ -9,7 +9,7 @@ export function MobileSidebar() {
 
   return (
     <Sheet open={mobileOpen} onOpenChange={(open) => !open && closeMobile()}>
-      <SheetContent side="left" className="p-0 w-72">
+      <SheetContent side="left" className="max-w-[85vw] overflow-hidden p-0 w-72">
         <SidebarContent onNav={closeMobile} />
       </SheetContent>
     </Sheet>
