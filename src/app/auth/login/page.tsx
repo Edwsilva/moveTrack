@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
@@ -57,6 +57,16 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const router = useRouter()
   const supabase = createClient()
+
+  useEffect(() => {
+    const motivo = new URLSearchParams(window.location.search).get("motivo")
+
+    if (motivo === "inativo") {
+      toast.error("Sua conta está inativa", {
+        description: "Fale com um administrador para reativar o acesso.",
+      })
+    }
+  }, [])
 
   const {
     register,

@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { toast } from "sonner"
-import { UserPlus, Loader2, Truck, DollarSign, ShieldCheck, User, Mail, Phone, Tag } from "lucide-react"
+import { UserPlus, Loader2, Truck, DollarSign, ShieldCheck, User, Mail, Phone, Tag, Copy, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -118,6 +118,8 @@ interface NovoUsuarioFormProps {
 export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [senhaInicial, setSenhaInicial] = useState<string | null>(null)
+  const [senhaCopiada, setSenhaCopiada] = useState(false)
 
   const {
     register,
@@ -173,13 +175,34 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
       return
     }
 
-    toast.success("Usuário cadastrado! Convite de acesso enviado por e-mail.")
     reset()
     setOpen(false)
     onSuccess()
+
+    if (!result.senhaInicial) {
+      toast.error("Usuário cadastrado, mas a senha inicial não foi gerada", {
+        description: "Peça ao usuário para redefinir a senha pelo link 'Esqueci minha senha'.",
+      })
+      return
+    }
+
+    setSenhaCopiada(false)
+    setSenhaInicial(result.senhaInicial)
+  }
+
+  async function copiarSenha() {
+    if (!senhaInicial) return
+
+    try {
+      await navigator.clipboard.writeText(senhaInicial)
+      setSenhaCopiada(true)
+    } catch {
+      toast.error("Não foi possível copiar a senha")
+    }
   }
 
   return (
+    <>
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="icon" className="h-11 w-11 rounded-full shadow-md">
@@ -270,7 +293,7 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
                   <p className="text-xs text-destructive">{errors.email.message}</p>
                 ) : (
                   <p className="text-xs text-muted-foreground">
-                    Usado para enviar o convite e recuperar a senha.
+                    Usado para recuperar a senha.
                   </p>
                 )}
               </div>
@@ -315,8 +338,8 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
             </div>
             <p className="text-xs text-muted-foreground">
               {metodoLogin === "email"
-                ? "O usuário receberá um convite no e-mail para definir a senha e acessará com e-mail e senha."
-                : "O usuário acessará com telefone e senha. O convite para definir a senha será enviado para o e-mail informado."}
+                ? "O usuário fará login com e-mail e senha inicial, exibida após o cadastro."
+                : "O usuário fará login com telefone e senha inicial, exibida após o cadastro."}
             </p>
           </div>
 
@@ -400,5 +423,49 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
         </form>
       </DialogContent>
     </Dialog>
+
+    <Dialog
+      open={senhaInicial !== null}
+      onOpenChange={(aberto) => {
+        if (!aberto) setSenhaInicial(null)
+      }}
+    >
+      <DialogContent className="max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Usuário cadastrado</DialogTitle>
+          <DialogDescription>
+            Anote a senha inicial e repasse ao usuário. Ela não será exibida
+            novamente.
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted px-3 py-2.5">
+          <code className="break-all font-mono text-sm font-semibold tracking-widest">
+            {senhaInicial}
+          </code>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={copiarSenha}
+            className="shrink-0"
+          >
+            {senhaCopiada ? (
+              <Check className="mr-1.5 h-3.5 w-3.5" />
+            ) : (
+              <Copy className="mr-1.5 h-3.5 w-3.5" />
+            )}
+            {senhaCopiada ? "Copiada" : "Copiar"}
+          </Button>
+        </div>
+
+          <DialogFooter>
+            <Button type="button" onClick={() => setSenhaInicial(null)}>
+              Entendi
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }

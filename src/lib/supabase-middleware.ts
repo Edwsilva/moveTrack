@@ -38,6 +38,38 @@ export async function updateSession(request: NextRequest) {
   const redirectAuthenticatedRoutes = ["/auth/login", "/auth/forgot-password"]
   const pathname = request.nextUrl.pathname
 
+  if (user) {
+    const { data: perfil } = await supabase
+      .from("usuarios")
+      .select("status, senha_temporaria")
+      .eq("user_id", user.id)
+      .maybeSingle()
+
+    if (perfil?.status === "inativo") {
+      const url = request.nextUrl.clone()
+      url.pathname = "/auth/login"
+      url.searchParams.set("motivo", "inativo")
+
+      const resposta = NextResponse.redirect(url)
+      request.cookies
+        .getAll()
+        .filter(({ name }) => name.startsWith("sb-"))
+        .forEach(({ name }) => resposta.cookies.delete(name))
+
+      return resposta
+    }
+
+    const caminhoLivre = ["/auth/update-password", "/auth/callback"]
+
+    if (perfil?.senha_temporaria && !caminhoLivre.includes(pathname)) {
+      const url = request.nextUrl.clone()
+      url.pathname = "/auth/update-password"
+      url.searchParams.set("obrigatoria", "1")
+
+      return NextResponse.redirect(url)
+    }
+  }
+
   if (!user && !publicAuthRoutes.includes(pathname)) {
     const url = request.nextUrl.clone()
     url.pathname = "/auth/login"

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase-server"
 import { createAdminClient } from "@/lib/supabase-admin"
-import { normalizePhone } from "@/lib/auth-utils"
+import { gerarSenhaTemporaria, normalizePhone } from "@/lib/auth-utils"
 import type { PerfilUsuario, StatusUsuario } from "@/lib/types"
 
 type MetodoLogin = "email" | "telefone"
@@ -114,11 +114,14 @@ export async function POST(request: Request) {
     }
   }
 
-  const origin = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin
-  const redirectTo = `${origin}/auth/callback?next=${encodeURIComponent("/auth/update-password")}`
+  const senhaInicial = gerarSenhaTemporaria()
 
   const { data: authUser, error: authError } =
-    await admin.auth.admin.inviteUserByEmail(email, { redirectTo })
+    await admin.auth.admin.createUser({
+      email,
+      password: senhaInicial,
+      email_confirm: true,
+    })
 
   if (authError || !authUser.user) {
     const jaExiste = authError?.message.toLowerCase().includes("already")
@@ -144,6 +147,7 @@ export async function POST(request: Request) {
     perfis,
     iniciais,
     cor,
+    senha_temporaria: true,
   })
 
   if (dbError) {
@@ -155,5 +159,5 @@ export async function POST(request: Request) {
     )
   }
 
-  return NextResponse.json({ success: true })
+  return NextResponse.json({ success: true, senhaInicial })
 }

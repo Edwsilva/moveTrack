@@ -1,20 +1,20 @@
 "use client"
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
-import { createClient } from "@/lib/supabase"
+import { Suspense, useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Droplets, KeyRound, Eye, EyeOff } from "lucide-react"
 import { toast } from "sonner"
 
-export default function UpdatePasswordPage() {
+function FormularioSenha() {
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const router = useRouter()
-  const supabase = createClient()
+  const searchParams = useSearchParams()
+  const obrigatoria = searchParams.get("obrigatoria") === "1"
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -31,15 +31,24 @@ export default function UpdatePasswordPage() {
 
     setLoading(true)
 
-    const { error } = await supabase.auth.updateUser({ password })
+    const response = await fetch("/api/auth/trocar-senha", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    })
 
-    if (error) {
-      toast.error(error.message)
-      setLoading(false)
+    const result = await response.json()
+
+    setLoading(false)
+
+    if (!response.ok) {
+      toast.error(result.error || "Erro ao atualizar senha")
       return
     }
 
-    toast.success("Senha atualizada com sucesso!")
+    toast.success(
+      obrigatoria ? "Senha definida com sucesso!" : "Senha atualizada com sucesso!"
+    )
     router.push("/")
     router.refresh()
   }
@@ -49,11 +58,15 @@ export default function UpdatePasswordPage() {
       <div className="w-full max-w-sm space-y-6">
         <div className="flex flex-col items-center gap-2 text-center">
           <div className="rounded-full bg-primary/10 p-3">
-            <Droplets className="h-8 w-8 text-primary" />
+            <Droplets className="h-6 w-6 text-primary" />
           </div>
-          <h1 className="text-2xl font-bold">Redefinir senha</h1>
+          <h1 className="text-2xl font-bold">
+            {obrigatoria ? "Defina sua senha inicial" : "Redefinir senha"}
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Escolha uma nova senha para sua conta
+            {obrigatoria
+              ? "Por segurança, você precisa criar uma nova senha antes de continuar."
+              : "Escolha uma nova senha para sua conta"}
           </p>
         </div>
 
@@ -81,9 +94,9 @@ export default function UpdatePasswordPage() {
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? (
-                  <EyeOff className="h-4 w-4 text-muted-foreground" />
+                  <EyeOff className="h-4 w-4" />
                 ) : (
-                  <Eye className="h-4 w-4 text-muted-foreground" />
+                  <Eye className="h-4 w-4" />
                 )}
               </Button>
             </div>
@@ -98,16 +111,29 @@ export default function UpdatePasswordPage() {
               placeholder="••••••••"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
+              className="pr-10"
               required
               minLength={6}
             />
           </div>
           <Button type="submit" className="w-full" disabled={loading}>
             <KeyRound className="mr-2 h-4 w-4" />
-            {loading ? "Atualizando..." : "Redefinir senha"}
+            {loading
+              ? "Atualizando..."
+              : obrigatoria
+                ? "Definir senha e continuar"
+                : "Redefinir senha"}
           </Button>
         </form>
       </div>
     </div>
+  )
+}
+
+export default function UpdatePasswordPage() {
+  return (
+    <Suspense>
+      <FormularioSenha />
+    </Suspense>
   )
 }
