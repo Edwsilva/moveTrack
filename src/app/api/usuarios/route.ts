@@ -19,6 +19,8 @@ interface CriarUsuarioBody {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const STATUS_PERMITIDOS: StatusUsuario[] = ["ativo", "inativo"]
+const PERFIS_PERMITIDOS: PerfilUsuario[] = ["motorista", "financas", "admin", "user"]
 
 export async function POST(request: Request) {
   const body = (await request.json()) as CriarUsuarioBody
@@ -57,6 +59,17 @@ export async function POST(request: Request) {
   }
 
   const normalizedPhone = telefone ? normalizePhone(telefone) : ""
+
+  if (!STATUS_PERMITIDOS.includes(status)) {
+    return NextResponse.json({ error: "Status inválido" }, { status: 400 })
+  }
+
+  if (perfis.length !== 1 || !PERFIS_PERMITIDOS.includes(perfis[0])) {
+    return NextResponse.json(
+      { error: "Informe exatamente um perfil válido" },
+      { status: 400 },
+    )
+  }
 
   if (metodoLogin === "telefone" && normalizedPhone.length < 10) {
     return NextResponse.json(

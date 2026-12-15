@@ -11,7 +11,7 @@ Ele **corrige na branch em revisão**. Não abre um PR por achado nem empurra o 
 
 ## Como este repositório funciona (leia antes de tudo)
 
-- **O que é:** gestão de entregas (água) e rastreamento de veículos. Perfis em `usuarios.perfis`: `admin`, `motorista`, `financas`, `user`; `usuarios.status`: `ativo`, `inativo`, `convidado`.
+- **O que é:** gestão de entregas (água) e rastreamento de veículos. Perfis em `usuarios.perfis` (exatamente 1 por usuário): `admin`, `motorista`, `financas`, `user`; `usuarios.status`: `ativo`, `inativo`.
 - **Regras do projeto:** `CLAUDE.md` e `AGENTS.md` são a régua de padrões (DDD, TypeScript estrito sem `any`, shadcn + Tailwind + CVA, Lucide, react-hook-form + Zod, Sonner, Server Components por padrão, ordem de imports, funções curtas). **Nunca altere a autenticação nem troque bibliotecas**, nem para corrigir um achado: se a correção exigir isso, é decisão do usuário (§8a, grupo 3).
 - **Next 16.2** com App Router (o `AGENTS.md` diz 15; o `package.json` manda). Um achado sobre API do Next só vale depois de conferido em `node_modules/next/dist/docs/`. O middleware ainda é `src/middleware.ts`.
 - **pnpm:** `pnpm install --frozen-lockfile`, `pnpm dev`, `pnpm build`, `pnpm start`, `pnpm lint`, `pnpm exec tsc --noEmit`. Testes: `pnpm test` (Vitest) **se** o repositório já o tiver; hoje não tem.
@@ -199,7 +199,7 @@ Isto é **uso adversarial**: "o que quebra isto", não "o caminho feliz funciona
 | 1 | **Sem sessão** | Rota de `(dashboard)` vai para `/auth/login`; rota de API responde 401 (chame com `fetch` sem cookies) |
 | 2 | **Perfil errado** | `motorista`/`financas`/`user` abrindo a tela ou chamando a API de admin é barrado no servidor (403); corpo adulterado (`perfis`, `user_id`, id de outro) recusado ou ignorado |
 | 3 | **RLS direta** | Com a chave pública e a sessão de um motorista, `supabase.from(...)` no console não lê nem escreve o que não deve |
-| 4 | **Usuário inativo ou convidado** | Não age nem vê o que um ativo vê |
+| 4 | **Usuário inativo** | Não age nem vê o que um ativo vê |
 | 5 | **Entrada ruim** | Vazio, só espaços, muito longo, acentos e emoji, CPF/CNPJ/telefone/CEP inválidos, número negativo ou zero, data impossível, HTML/script (aparece como texto) |
 | 6 | **Clique duplo e reenvio** | Duplo envio, voltar e reenviar, recarregar no meio: nada duplicado |
 | 7 | **Falha do servidor ou de serviço externo** | Erro do Supabase, CEP fora do ar, sem variáveis: Sonner amigável, sem tela branca nem detalhe técnico |

@@ -1,7 +1,7 @@
 export type StatusPedido = "novo" | "em_andamento" | "finalizado" | "agendado" | "cancelado"
 
 export type PerfilUsuario = "motorista" | "financas" | "admin" | "user"
-export type StatusUsuario = "ativo" | "inativo" | "convidado"
+export type StatusUsuario = "ativo" | "inativo"
 
 export interface Usuario {
   id: string

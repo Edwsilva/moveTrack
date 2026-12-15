@@ -42,11 +42,6 @@ const STATUS_CONFIG: Record<StatusUsuario, { label: string; dot: string; classNa
     dot: "bg-red-500",
     className: "bg-red-50 text-red-600 border-red-200",
   },
-  convidado: {
-    label: "Convidado",
-    dot: "bg-gray-400",
-    className: "bg-gray-50 text-gray-500 border-gray-200",
-  },
 }
 
 interface UsuariosListaProps {
@@ -139,7 +134,8 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
       ) : (
         <div className="rounded-xl border bg-white overflow-hidden divide-y">
           {filtrados.map((usuario) => {
-            const status = STATUS_CONFIG[usuario.status]
+            const status = STATUS_CONFIG[usuario.status] ?? STATUS_CONFIG.ativo
+            const perfil = PERFIL_CONFIG[usuario.perfis[0] ?? "user"]
             const acessoLabel = usuario.email ?? usuario.telefone ?? "–"
 
             return (
@@ -174,34 +170,22 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
                   </div>
                   <p className="text-xs text-muted-foreground truncate mt-0.5">{acessoLabel}</p>
                   <div className="mt-1 flex flex-wrap gap-1 md:hidden">
-                    {usuario.perfis.map((p) => {
-                      const cfg = PERFIL_CONFIG[p]
-                      return (
-                        <span
-                          key={p}
-                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${cfg.className}`}
-                        >
-                          {cfg.icon}
-                        </span>
-                      )
-                    })}
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${perfil.className}`}
+                    >
+                      {perfil.icon}
+                    </span>
                   </div>
                 </div>
 
-                {/* Perfis */}
-                <div className="hidden md:flex flex-wrap gap-1.5 justify-end max-w-[220px]">
-                  {usuario.perfis.map((p) => {
-                    const cfg = PERFIL_CONFIG[p]
-                    return (
-                      <span
-                        key={p}
-                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${cfg.className}`}
-                      >
-                        {cfg.icon}
-                        {cfg.label}
-                      </span>
-                    )
-                  })}
+                {/* Perfil */}
+                <div className="hidden md:flex gap-1.5 justify-end max-w-[220px]">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${perfil.className}`}
+                  >
+                    {perfil.icon}
+                    {perfil.label}
+                  </span>
                 </div>
 
                 {/* Status */}

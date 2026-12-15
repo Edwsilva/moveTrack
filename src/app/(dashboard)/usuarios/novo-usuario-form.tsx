@@ -60,18 +60,11 @@ const STATUS_CONFIG: { value: StatusUsuario; label: string; dot: string; classNa
     activeClassName: "bg-emerald-600 border-emerald-600 text-white",
   },
   {
-    value: "convidado",
-    label: "Convidado",
-    dot: "bg-gray-400",
-    className: "border-gray-200 text-gray-600 hover:bg-gray-50",
-    activeClassName: "bg-gray-500 border-gray-500 text-white",
-  },
-  {
     value: "inativo",
     label: "Inativo",
     dot: "bg-red-500",
     className: "border-red-200 text-red-600 hover:bg-red-50",
-    activeClassName: "bg-red-500 border-red-500 text-white",
+    activeClassName: "bg-red-600 border-red-600 text-white",
   },
 ]
 
@@ -82,8 +75,8 @@ const schema = z
     email: z.string().email("E-mail inválido"),
     telefone: z.string().optional(),
     metodoLogin: z.enum(["email", "telefone"] as const),
-    status: z.enum(["ativo", "inativo", "convidado"] as const),
-    perfis: z.array(z.enum(["motorista", "financas", "admin", "user"] as const)).min(1, "Selecione ao menos um perfil"),
+    status: z.enum(["ativo", "inativo"] as const),
+    perfil: z.enum(["motorista", "financas", "admin", "user"] as const),
   })
   .superRefine((data, ctx) => {
     if (
@@ -138,28 +131,18 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
     resolver: zodResolver(schema),
     defaultValues: {
       metodoLogin: "email",
-      status: "convidado",
-      perfis: ["user"],
+      status: "ativo",
+      perfil: "user",
     },
   })
 
-  const perfisAtivos = watch("perfis")
+  const perfilAtivo = watch("perfil")
   const statusAtivo = watch("status")
   const metodoLogin = watch("metodoLogin")
 
   function selecionarMetodoLogin(metodo: FormData["metodoLogin"]) {
     setValue("metodoLogin", metodo)
     clearErrors("telefone")
-  }
-
-  function togglePerfil(perfil: PerfilUsuario) {
-    const atual = perfisAtivos ?? []
-    if (atual.includes(perfil)) {
-      if (atual.length === 1) return
-      setValue("perfis", atual.filter((p) => p !== perfil), { shouldValidate: true })
-    } else {
-      setValue("perfis", [...atual, perfil], { shouldValidate: true })
-    }
   }
 
   async function onSubmit(data: FormData) {
@@ -175,7 +158,7 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
         telefone: data.telefone ? normalizePhone(data.telefone) : null,
         metodoLogin: data.metodoLogin,
         status: data.status,
-        perfis: data.perfis,
+        perfis: [data.perfil],
         iniciais: gerarIniciais(data.nome),
         cor: corAleatoria(),
       }),
@@ -345,7 +328,7 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Status
             </p>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {STATUS_CONFIG.map((s) => {
                 const selected = statusAtivo === s.value
                 return (
@@ -365,19 +348,20 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
             </div>
           </div>
 
-          {/* Perfis */}
+          {/* Perfil */}
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Perfis <span className="text-destructive normal-case">*</span>
+              Perfil <span className="text-destructive normal-case">*</span>
             </p>
             <div className="grid grid-cols-2 gap-2">
               {PERFIS_CONFIG.map((p) => {
-                const selected = perfisAtivos?.includes(p.value)
+                const selected = perfilAtivo === p.value
                 return (
                   <button
                     key={p.value}
                     type="button"
-                    onClick={() => togglePerfil(p.value)}
+                    aria-pressed={selected}
+                    onClick={() => setValue("perfil", p.value)}
                     className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-2.5 text-sm font-medium transition-all sm:px-3 ${
                       selected ? p.activeClassName : p.className
                     }`}
@@ -391,9 +375,6 @@ export function NovoUsuarioForm({ onSuccess }: NovoUsuarioFormProps) {
                 )
               })}
             </div>
-            {errors.perfis && (
-              <p className="text-xs text-destructive">{errors.perfis.message}</p>
-            )}
           </div>
 
           <DialogFooter className="pt-1">
