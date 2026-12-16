@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { useState, useTransition } from "react"
-import { useRouter } from "next/navigation"
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import {
   Search,
   Users,
@@ -14,11 +14,11 @@ import {
   Pencil,
   Trash2,
   Loader2,
-} from "lucide-react"
-import { toast } from "sonner"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+} from "lucide-react";
+import { toast } from "sonner";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Dialog,
   DialogContent,
@@ -26,18 +26,21 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
+} from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { NovoUsuarioForm } from "./novo-usuario-form"
-import { UsuarioForm } from "./usuario-form"
-import type { PerfilUsuario, StatusUsuario, Usuario } from "@/lib/types"
+} from "@/components/ui/dropdown-menu";
+import { NovoUsuarioForm } from "./novo-usuario-form";
+import { UsuarioForm } from "./usuario-form";
+import type { PerfilUsuario, StatusUsuario, Usuario } from "@/lib/types";
 
-const PERFIL_CONFIG: Record<PerfilUsuario, { label: string; className: string; icon: React.ReactNode }> = {
+const PERFIL_CONFIG: Record<
+  PerfilUsuario,
+  { label: string; className: string; icon: React.ReactNode }
+> = {
   motorista: {
     label: "Motorista",
     className: "bg-blue-100 text-blue-700 border-blue-200",
@@ -58,9 +61,12 @@ const PERFIL_CONFIG: Record<PerfilUsuario, { label: string; className: string; i
     className: "bg-slate-100 text-slate-600 border-slate-200",
     icon: <User className="h-3 w-3" />,
   },
-}
+};
 
-const STATUS_CONFIG: Record<StatusUsuario, { label: string; dot: string; className: string }> = {
+const STATUS_CONFIG: Record<
+  StatusUsuario,
+  { label: string; dot: string; className: string }
+> = {
   ativo: {
     label: "Ativo",
     dot: "bg-emerald-500",
@@ -71,63 +77,67 @@ const STATUS_CONFIG: Record<StatusUsuario, { label: string; dot: string; classNa
     dot: "bg-red-500",
     className: "bg-red-50 text-red-600 border-red-200",
   },
-}
+};
 
 interface UsuariosListaProps {
-  usuarios: Usuario[]
-  total: number
+  usuarios: Usuario[];
+  total: number;
 }
 
 export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
-  const router = useRouter()
-  const [, startTransition] = useTransition()
-  const [busca, setBusca] = useState("")
-  const [formOpen, setFormOpen] = useState(false)
-  const [usuarioEditando, setUsuarioEditando] = useState<Usuario | null>(null)
-  const [dialogStatus, setDialogStatus] = useState(false)
-  const [usuarioStatus, setUsuarioStatus] = useState<Usuario | null>(null)
-  const [mudandoStatus, setMudandoStatus] = useState(false)
-  const [dialogExcluir, setDialogExcluir] = useState(false)
-  const [usuarioExcluindo, setUsuarioExcluindo] = useState<Usuario | null>(null)
-  const [excluindo, setExcluindo] = useState(false)
+  console.log("Usuários ", usuarios);
+  console.log("Total ", total);
+  const router = useRouter();
+  const [, startTransition] = useTransition();
+  const [busca, setBusca] = useState("");
+  const [formOpen, setFormOpen] = useState(false);
+  const [usuarioEditando, setUsuarioEditando] = useState<Usuario | null>(null);
+  const [dialogStatus, setDialogStatus] = useState(false);
+  const [usuarioStatus, setUsuarioStatus] = useState<Usuario | null>(null);
+  const [mudandoStatus, setMudandoStatus] = useState(false);
+  const [dialogExcluir, setDialogExcluir] = useState(false);
+  const [usuarioExcluindo, setUsuarioExcluindo] = useState<Usuario | null>(
+    null,
+  );
+  const [excluindo, setExcluindo] = useState(false);
 
   const filtrados = usuarios.filter((u) => {
-    const termo = busca.toLowerCase()
+    const termo = busca.toLowerCase();
     return (
       u.nome.toLowerCase().includes(termo) ||
       (u.apelido?.toLowerCase().includes(termo) ?? false) ||
       (u.email?.toLowerCase().includes(termo) ?? false) ||
       (u.telefone?.includes(termo) ?? false)
-    )
-  })
+    );
+  });
 
   function handleSuccess() {
     startTransition(() => {
-      router.refresh()
-    })
+      router.refresh();
+    });
   }
 
   function handleEdit(usuario: Usuario) {
-    setUsuarioEditando(usuario)
-    setFormOpen(true)
+    setUsuarioEditando(usuario);
+    setFormOpen(true);
   }
 
   function handleDialogFormClose(open: boolean) {
-    setFormOpen(open)
-    if (!open) setUsuarioEditando(null)
+    setFormOpen(open);
+    if (!open) setUsuarioEditando(null);
   }
 
   function handleToggleStatusClick(usuario: Usuario) {
-    setUsuarioStatus(usuario)
-    setDialogStatus(true)
+    setUsuarioStatus(usuario);
+    setDialogStatus(true);
   }
 
   async function handleConfirmToggleStatus() {
-    if (!usuarioStatus) return
+    if (!usuarioStatus) return;
 
-    setMudandoStatus(true)
+    setMudandoStatus(true);
 
-    const reativando = usuarioStatus.status === "inativo"
+    const reativando = usuarioStatus.status === "inativo";
     const res = await fetch("/api/usuarios", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -135,46 +145,51 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
         id: usuarioStatus.id,
         status: reativando ? "ativo" : "inativo",
       }),
-    })
+    });
 
     if (!res.ok) {
-      const data = await res.json()
-      toast.error(data.error || `Erro ao ${reativando ? "reativar" : "desativar"} usuário`)
-      setMudandoStatus(false)
-      return
+      const data = await res.json();
+      toast.error(
+        data.error ||
+          `Erro ao ${reativando ? "reativar" : "desativar"} usuário`,
+      );
+      setMudandoStatus(false);
+      return;
     }
 
-    toast.success(reativando ? "Usuário reativado!" : "Usuário desativado!")
-    setDialogStatus(false)
-    setUsuarioStatus(null)
-    setMudandoStatus(false)
-    handleSuccess()
+    toast.success(reativando ? "Usuário reativado!" : "Usuário desativado!");
+    setDialogStatus(false);
+    setUsuarioStatus(null);
+    setMudandoStatus(false);
+    handleSuccess();
   }
 
   function handleDeleteClick(usuario: Usuario) {
-    setUsuarioExcluindo(usuario)
-    setDialogExcluir(true)
+    setUsuarioExcluindo(usuario);
+    setDialogExcluir(true);
   }
 
   async function handleConfirmDelete() {
-    if (!usuarioExcluindo) return
+    if (!usuarioExcluindo) return;
 
-    setExcluindo(true)
+    setExcluindo(true);
 
-    const res = await fetch(`/api/usuarios?id=${usuarioExcluindo.id}`, { method: "DELETE" })
+    const res = await fetch(`/api/usuarios?id=${usuarioExcluindo.id}`, {
+      method: "DELETE",
+    });
 
     if (!res.ok) {
-      const data = await res.json()
-      toast.error(data.error || "Erro ao excluir usuário")
-      setExcluindo(false)
-      return
+      const data = await res.json();
+      toast.error(data.error || "Erro ao excluir usuário");
+      setExcluindo(false);
+      return;
     }
 
-    toast.success("Usuário excluído permanentemente!")
-    setDialogExcluir(false)
-    setUsuarioExcluindo(null)
-    setExcluindo(false)
-    handleSuccess()
+    toast.success("Usuário excluído permanentemente!");
+    setDialogExcluir(false);
+    setUsuarioExcluindo(null);
+    setExcluindo(false);
+    handleSuccess();
   }
 
   return (
@@ -188,9 +203,13 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
           <div>
             <h1 className="text-2xl font-bold text-gray-900 leading-tight">
               Usuários
-              <span className="ml-2 text-base font-medium text-muted-foreground">({total})</span>
+              <span className="ml-2 text-base font-medium text-muted-foreground">
+                ({total})
+              </span>
             </h1>
-            <p className="text-sm text-muted-foreground">Gerencie usuários e permissões</p>
+            <p className="text-sm text-muted-foreground">
+              Gerencie usuários e permissões
+            </p>
           </div>
         </div>
         <NovoUsuarioForm onSuccess={handleSuccess} />
@@ -219,7 +238,8 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
       {/* Resultado da busca */}
       {busca && (
         <p className="text-sm text-muted-foreground -mt-2">
-          {filtrados.length} resultado{filtrados.length !== 1 ? "s" : ""} para &quot;{busca}&quot;
+          {filtrados.length} resultado{filtrados.length !== 1 ? "s" : ""} para
+          &quot;{busca}&quot;
         </p>
       )}
 
@@ -231,19 +251,29 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
           </div>
           <div className="text-center">
             <p className="text-sm font-medium text-gray-700">
-              {busca ? "Nenhum usuário encontrado" : "Nenhum usuário cadastrado"}
+              {busca
+                ? "Nenhum usuário encontrado"
+                : "Nenhum usuário cadastrado"}
             </p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              {busca ? "Tente outros termos de busca" : "Clique em + para adicionar o primeiro usuário"}
+              {busca
+                ? "Tente outros termos de busca"
+                : "Clique em + para adicionar o primeiro usuário"}
             </p>
           </div>
         </div>
       ) : (
         <div className="rounded-xl border bg-white overflow-hidden divide-y">
           {filtrados.map((usuario) => {
-            const status = STATUS_CONFIG[usuario.status] ?? STATUS_CONFIG.ativo
-            const perfil = PERFIL_CONFIG[usuario.perfis[0] ?? "user"]
-            const acessoLabel = usuario.email ?? usuario.telefone ?? "–"
+            const statususuario = STATUS_CONFIG[usuario.status];
+            console.log("status usuário ", statususuario);
+            const status = STATUS_CONFIG[usuario.status] ?? STATUS_CONFIG.ativo;
+            console.log("status ", status);
+            // const perfil = PERFIL_CONFIG[usuario.perfis[0] ?? "user"];
+            const perfil =
+              PERFIL_CONFIG[usuario.perfis[0] as PerfilUsuario] ??
+              PERFIL_CONFIG.user;
+            const acessoLabel = usuario.email ?? usuario.telefone ?? "–";
 
             return (
               <div
@@ -275,7 +305,9 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-muted-foreground truncate mt-0.5">{acessoLabel}</p>
+                  <p className="text-xs text-muted-foreground truncate mt-0.5">
+                    {acessoLabel}
+                  </p>
                   <div className="mt-1 flex flex-wrap gap-1 md:hidden">
                     <span
                       className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${perfil.className}`}
@@ -300,7 +332,9 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${status.className}`}
                   >
-                    <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${status.dot}`}
+                    />
                     {status.label}
                   </span>
                 </div>
@@ -308,7 +342,11 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
                 {/* Menu */}
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0 sm:h-8 sm:w-8">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-10 w-10 shrink-0 sm:h-8 sm:w-8"
+                    >
                       <MoreVertical className="h-4 w-4" />
                       <span className="sr-only">Ações de {usuario.nome}</span>
                     </Button>
@@ -320,7 +358,11 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       onClick={() => handleToggleStatusClick(usuario)}
-                      className={usuario.status === "ativo" ? "text-red-600 focus:text-red-600" : ""}
+                      className={
+                        usuario.status === "ativo"
+                          ? "text-red-600 focus:text-red-600"
+                          : ""
+                      }
                     >
                       <Trash2 className="mr-2 h-4 w-4" />
                       {usuario.status === "ativo" ? "Desativar" : "Ativar"}
@@ -335,7 +377,7 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
-            )
+            );
           })}
         </div>
       )}
@@ -353,7 +395,9 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
         <DialogContent className="w-[calc(100%-2rem)] sm:max-w-md">
           <DialogHeader>
             <DialogTitle>
-              {usuarioStatus?.status === "ativo" ? "Desativar Usuário" : "Reativar Usuário"}
+              {usuarioStatus?.status === "ativo"
+                ? "Desativar Usuário"
+                : "Reativar Usuário"}
             </DialogTitle>
             <DialogDescription>
               {usuarioStatus?.status === "ativo"
@@ -362,18 +406,26 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDialogStatus(false)} disabled={mudandoStatus}>
+            <Button
+              variant="outline"
+              onClick={() => setDialogStatus(false)}
+              disabled={mudandoStatus}
+            >
               Cancelar
             </Button>
             <Button
-              variant={usuarioStatus?.status === "ativo" ? "destructive" : "default"}
+              variant={
+                usuarioStatus?.status === "ativo" ? "destructive" : "default"
+              }
               onClick={handleConfirmToggleStatus}
               disabled={mudandoStatus}
             >
               {mudandoStatus ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  {usuarioStatus?.status === "ativo" ? "Desativando..." : "Reativando..."}
+                  {usuarioStatus?.status === "ativo"
+                    ? "Desativando..."
+                    : "Reativando..."}
                 </>
               ) : usuarioStatus?.status === "ativo" ? (
                 "Desativar"
@@ -392,15 +444,23 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
             <DialogTitle>Excluir Usuário</DialogTitle>
             <DialogDescription>
               Tem certeza que deseja excluir permanentemente o usuário{" "}
-              <strong>{usuarioExcluindo?.nome}</strong>? A conta de acesso também será
-              removida. Esta ação não pode ser desfeita.
+              <strong>{usuarioExcluindo?.nome}</strong>? A conta de acesso
+              também será removida. Esta ação não pode ser desfeita.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDialogExcluir(false)} disabled={excluindo}>
+            <Button
+              variant="outline"
+              onClick={() => setDialogExcluir(false)}
+              disabled={excluindo}
+            >
               Cancelar
             </Button>
-            <Button variant="destructive" onClick={handleConfirmDelete} disabled={excluindo}>
+            <Button
+              variant="destructive"
+              onClick={handleConfirmDelete}
+              disabled={excluindo}
+            >
               {excluindo ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin mr-2" />
@@ -414,5 +474,5 @@ export function UsuariosLista({ usuarios, total }: UsuariosListaProps) {
         </DialogContent>
       </Dialog>
     </div>
-  )
+  );
 }
