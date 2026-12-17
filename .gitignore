@@ -42,3 +42,4 @@ pedi.tsx
 next-env.d.ts
 
 certificates
+*.jpeg
