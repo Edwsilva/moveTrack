@@ -85,7 +85,7 @@ async function buscarClientes(): Promise<OpcaoCliente[]> {
   return data ?? []
 }
 
-async function buscarMotoristas(): Promise<OpcaoMotorista[]> {
+export async function buscarMotoristasAtivos(): Promise<OpcaoMotorista[]> {
   const supabase = await createClient()
   const { data, error } = await supabase
     .from("usuarios")
@@ -141,7 +141,7 @@ async function buscarOcupadosEmAndamento(): Promise<OcupadosEmAndamento> {
 export async function buscarOpcoesNovoPedido(): Promise<OpcoesNovoPedido> {
   const [clientes, motoristas, veiculos, ocupados] = await Promise.all([
     buscarClientes(),
-    buscarMotoristas(),
+    buscarMotoristasAtivos(),
     buscarVeiculos(),
     buscarOcupadosEmAndamento(),
   ])

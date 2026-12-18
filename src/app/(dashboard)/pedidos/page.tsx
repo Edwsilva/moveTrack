@@ -1,5 +1,6 @@
 import {
   buscarAgendadosFuturos,
+  buscarMotoristasAtivos,
   buscarOpcoesNovoPedido,
   buscarPedidos,
 } from "./_data/pedidos.queries"
@@ -17,10 +18,11 @@ export default async function PedidosPage({ searchParams }: PedidosPageProps) {
   const dataSelecionada = isDataValida(data) ? data : hoje
   const { inicio, fim } = intervaloNavegacao(hoje)
 
-  const [pedidos, agendadosFuturos, opcoes] = await Promise.all([
+  const [pedidos, agendadosFuturos, opcoes, motoristas] = await Promise.all([
     buscarPedidos({ inicio, fim, dataSelecionada }),
     buscarAgendadosFuturos(fim),
     buscarOpcoesNovoPedido(),
+    buscarMotoristasAtivos(),
   ])
 
   const dias = montarDiasNavegacao(hoje, contarPorData(pedidos))
@@ -34,6 +36,7 @@ export default async function PedidosPage({ searchParams }: PedidosPageProps) {
       hoje={hoje}
       agendadosFuturos={agendadosFuturos}
       opcoes={opcoes}
+      motoristas={motoristas}
     />
   )
 }

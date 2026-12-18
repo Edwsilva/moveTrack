@@ -27,6 +27,10 @@ function parseDateStr(str: string): Date {
   return new Date(str + "T12:00:00");
 }
 
+function diaDoMes(dataISO: string): string {
+  return dataISO.slice(8, 10);
+}
+
 export function NavDatas({ dias, dataSelecionada, onSelect }: NavDatasProps) {
   function handleCalendarSelect(date: Date | undefined) {
     if (!date) return;
@@ -34,45 +38,55 @@ export function NavDatas({ dias, dataSelecionada, onSelect }: NavDatasProps) {
   }
 
   function handleMapsClick() {
-    window.open("https://www.openstreetmap.org", "_blank", "noopener,noreferrer");
+    window.open(
+      "https://www.openstreetmap.org",
+      "_blank",
+      "noopener,noreferrer",
+    );
   }
 
   return (
-    <div className="flex items-center gap-1 overflow-x-auto py-1.5">
+    <div className="flex items-center gap-1.5 overflow-x-auto px-1.5 pb-2 pt-3">
       {/* Dias fixos */}
-      {dias.map((dia) => (
-        <button
-          key={dia.data}
-          onClick={() => onSelect(dia.data)}
-          className={cn(
-            "relative flex min-w-[56px] shrink-0 flex-col items-center rounded-lg px-3 py-2 text-center transition-colors",
-            dia.data === dataSelecionada && dia.isHoje
-              ? "bg-foreground text-background"
-              : dia.data === dataSelecionada
-                ? "bg-muted text-foreground"
-                : "text-muted-foreground hover:bg-muted/50",
-          )}
-        >
-          {dia.total > 0 && (
+      {dias.map((dia) => {
+        const selecionado = dia.data === dataSelecionada;
+        const diaMes = diaDoMes(dia.data);
+
+        return (
+          <button
+            key={dia.data}
+            type="button"
+            onClick={() => onSelect(dia.data)}
+            aria-pressed={selecionado}
+            aria-label={`${dia.abrev}, dia ${diaMes}${
+              dia.total > 0 ? `, ${dia.total} pedidos` : ""
+            }`}
+            className={cn(
+              "relative flex min-w-[60px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-3 py-2 text-center transition-colors",
+              selecionado
+                ? "bg-foreground text-background shadow-sm"
+                : "bg-muted/60 text-muted-foreground hover:bg-muted",
+            )}
+          >
+            {dia.total > 0 && (
+              <span className="absolute -right-1 -top-2 flex h-5 min-w-5 items-center justify-center rounded-sm bg-destructive px-1 text-[10px] font-bold leading-none text-destructive-foreground shadow-sm">
+                {dia.total}
+              </span>
+            )}
             <span
               className={cn(
-                "absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white",
-                dia.isHoje && dia.data === dataSelecionada
-                  ? "bg-primary"
-                  : "bg-primary/80",
+                "text-lg font-bold leading-none",
+                !selecionado && "text-foreground",
               )}
             >
-              {dia.total}
+              {diaMes}
             </span>
-          )}
-          <span className="text-xs font-medium">{dia.abrev}</span>
-          {dia.isHoje && (
-            <span className="text-[10px] font-bold">
-              {parseDateStr(dia.data).getDate().toString().padStart(2, "0")}
+            <span className="text-[10px] font-medium uppercase leading-none tracking-wide">
+              {dia.abrev}
             </span>
-          )}
-        </button>
-      ))}
+          </button>
+        );
+      })}
 
       {/* ... abre calendário */}
       <Popover>
