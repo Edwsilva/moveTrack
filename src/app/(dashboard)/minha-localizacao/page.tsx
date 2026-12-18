@@ -60,17 +60,27 @@ export default function MinhaLocalizacaoPage() {
   const basesRef = useRef<Base[]>([]);
 
   const enviarLocalizacao = useCallback(
-    async (lat: number, lng: number, precisao: number | null) => {
-      if (!veiculoId || !usuario) return;
+    async (
+      veiculo: string,
+      lat: number,
+      lng: number,
+      precisao: number | null,
+    ) => {
+      if (!usuario) return;
 
       try {
-        await supabase.rpc("upsert_localizacao", {
-          p_veiculo_id: veiculoId,
+        const { error } = await supabase.rpc("upsert_localizacao", {
+          p_veiculo_id: veiculo,
           p_latitude: lat,
           p_longitude: lng,
           p_precisao: precisao,
           p_usuario_id: usuario.id,
         });
+
+        if (error) {
+          setErro("Erro ao enviar localização.");
+          return;
+        }
 
         for (const base of basesRef.current) {
           const dist = haversine(lat, lng, base.latitude, base.longitude);
@@ -78,14 +88,14 @@ export default function MinhaLocalizacaoPage() {
 
           if (dist < base.raio_metros && estado !== "inside") {
             await supabase.rpc("registrar_entrada_base", {
-              p_veiculo_id: veiculoId,
+              p_veiculo_id: veiculo,
               p_base_id: base.id,
               p_usuario_id: usuario.id,
             });
             geofenceStateRef.current.set(base.id, "inside");
           } else if (dist >= base.raio_metros && estado === "inside") {
             await supabase.rpc("registrar_saida_base", {
-              p_veiculo_id: veiculoId,
+              p_veiculo_id: veiculo,
               p_base_id: base.id,
             });
             geofenceStateRef.current.set(base.id, "outside");
@@ -95,7 +105,7 @@ export default function MinhaLocalizacaoPage() {
         setErro("Erro ao enviar localização.");
       }
     },
-    [veiculoId, usuario, supabase],
+    [usuario, supabase],
   );
 
   const carregarBases = useCallback(async () => {
@@ -161,7 +171,7 @@ export default function MinhaLocalizacaoPage() {
           precisao: pos.coords.accuracy,
         };
         setPosicao(p);
-        enviarLocalizacao(p.latitude, p.longitude, p.precisao);
+        enviarLocalizacao(veiculo, p.latitude, p.longitude, p.precisao);
 
         if (p.precisao && p.precisao > 500) {
           setAvisoGps(
