@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import { cva } from "class-variance-authority"
-import { ShoppingCart, Truck, type LucideIcon } from "lucide-react"
+import { cva } from "class-variance-authority";
+import { ShoppingCart, Truck, type LucideIcon } from "lucide-react";
 
-export type AbaPedidos = "pedidos" | "motoristas"
+export type AbaPedidos = "pedidos" | "motoristas";
 
 const abaVariants = cva(
   "flex items-center gap-1.5 rounded-md px-3 py-2.5 text-sm font-medium transition-colors sm:py-1.5",
@@ -15,21 +15,24 @@ const abaVariants = cva(
       },
     },
   },
-)
+);
 
 const ABAS: { valor: AbaPedidos; label: string; icone: LucideIcon }[] = [
   { valor: "pedidos", label: "Pedidos", icone: ShoppingCart },
   { valor: "motoristas", label: "Motoristas", icone: Truck },
-]
+];
 
 interface AbasPedidosProps {
-  ativa: AbaPedidos
-  onChange: (aba: AbaPedidos) => void
+  ativa: AbaPedidos;
+  onChange: (aba: AbaPedidos) => void;
 }
 
 export function AbasPedidos({ ativa, onChange }: AbasPedidosProps) {
   return (
-    <div role="tablist" className="flex shrink-0 items-center gap-1 rounded-lg border bg-muted/40 p-1">
+    <div
+      role="tablist"
+      className="flex shrink-0 items-center gap-1 rounded-lg border bg-muted/40 p-1"
+    >
       {ABAS.map(({ valor, label, icone: Icone }) => (
         <button
           key={valor}
@@ -45,5 +48,5 @@ export function AbasPedidos({ ativa, onChange }: AbasPedidosProps) {
         </button>
       ))}
     </div>
-  )
+  );
 }

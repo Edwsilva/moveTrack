@@ -176,7 +176,9 @@ export function PedidosBoard({
             opcoes={opcoes}
             emptyIcon={emptyIcon}
             emptyLabel={
-              buscando ? "Nenhum pedido encontrado" : "Nenhum pedido em andamento"
+              buscando
+                ? "Nenhum pedido encontrado"
+                : "Nenhum pedido em andamento"
             }
           />
           <KanbanColuna

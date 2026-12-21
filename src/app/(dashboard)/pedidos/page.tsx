@@ -16,7 +16,7 @@ export default async function PedidosPage({ searchParams }: PedidosPageProps) {
   const { data } = await searchParams
   const hoje = hojeISO()
   const dataSelecionada = isDataValida(data) ? data : hoje
-  const { inicio, fim } = intervaloNavegacao(hoje)
+  const { inicio, fim } = intervaloNavegacao(dataSelecionada)
 
   const [pedidos, agendadosFuturos, opcoes, motoristas] = await Promise.all([
     buscarPedidos({ inicio, fim, dataSelecionada }),
@@ -25,7 +25,7 @@ export default async function PedidosPage({ searchParams }: PedidosPageProps) {
     buscarMotoristasAtivos(),
   ])
 
-  const dias = montarDiasNavegacao(hoje, contarPorData(pedidos))
+  const dias = montarDiasNavegacao(dataSelecionada, contarPorData(pedidos))
   const pedidosDoDia = pedidos.filter((pedido) => pedido.dataEntrega === dataSelecionada)
 
   return (
